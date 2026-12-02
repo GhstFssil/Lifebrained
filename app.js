@@ -131,9 +131,20 @@ function normalize(s){
     if(!b.paid||typeof b.paid!=='object')b.paid={};
     if(!b.from){b.from=monthKey();MIGRATED=true}
     if(b.catId===undefined)b.catId=billsCat;
+    /* v4: bills repeat monthly (default), weekly or yearly, every N */
+    if(b.freq!=='week'&&b.freq!=='year')b.freq='month';
+    if(b.freq!=='month'&&!b.start)b.freq='month';
+    if(!b.every)b.every=1;
+    if(!b.day)b.day=b.start?Number(b.start.slice(8)):1;
     for(var ym in b.paid){var tx=byId(e.txns,b.paid[ym]);if(tx&&!tx.billId)tx.billId=b.id}
   });
   e.goals.forEach(function(g){if(!Array.isArray(g.contribs))g.contribs=[]});
+  /* v4: time entries carry the to do's category and project; older ones are matched by title */
+  e.times.forEach(function(r){
+    if(r.catId!==undefined)return;
+    var m=e.tasks.filter(function(t){return nkey(t.title)===r.key}),t=m.find(function(x){return x.done})||m[0];
+    r.catId=t&&t.catId||null;r.projId=t&&t.projId||null;MIGRATED=true;
+  });
   return e;
 }
 function sample(){
@@ -430,12 +441,47 @@ function stats(ym){
   });
   return {income:inc,spent:out,by:by,left:inc-out};
 }
+/* Bills repeat every N months (key = 'YYYY-MM', as before), weeks or years (key = due date 'YYYY-MM-DD').
+   o.ym holds the key; b.paid is keyed by it. */
+function billEvery(b){return Math.max(1,parseInt(b.every,10)||1)}
+function addMonthsYm(ym,n){return addMonthsDs(ym+'-01',n).slice(0,7)}
+function monthsBetween(a,b){var p=a.split('-').map(Number),q=b.split('-').map(Number);return (q[0]-p[0])*12+q[1]-p[1]}
+function billOccs(b,from,to){
+  var out=[],n=billEvery(b),g=0;
+  if(from>to)return out;
+  if(b.freq==='week'){
+    var step=7*n,d=b.start;if(!d)return out;
+    if(from>d)d=addDays(d,Math.ceil(diffDays(from,d)/step)*step);
+    while(d<=to&&g++<600){out.push({bill:b,ym:d,date:d});d=addDays(d,step)}
+  }else if(b.freq==='year'){
+    if(!b.start)return out;
+    var p=b.start.split('-').map(Number),y=p[0],fy=Number(from.slice(0,4));
+    if(fy>y)y+=Math.floor((fy-y)/n)*n;
+    while(g++<200){var dy=y+'-'+pad(p[1])+'-'+pad(Math.min(p[2],daysIn(y,p[1])));if(dy>to)break;if(dy>=from&&dy>=b.start)out.push({bill:b,ym:dy,date:dy});y+=n}
+  }else{
+    var ym=b.from||monthKey(),fm=from.slice(0,7);
+    if(fm>ym)ym=addMonthsYm(ym,Math.floor(monthsBetween(ym,fm)/n)*n);
+    while(ym<=to.slice(0,7)&&g++<600){var dm=billDate(b,ym);if(dm>=from&&dm<=to)out.push({bill:b,ym:ym,date:dm});ym=addMonthsYm(ym,n)}
+  }
+  return out;
+}
+function keyDate(b,key){return key.length===7?billDate(b,key):key}
+/* an earlier period: a past month for monthly bills, a past due date otherwise */
+function keyPast(key){return key.length===7?key<monthKey():key<todayStr()}
+function billPeriod(key){return key.length===7?monthName(key):dateY(key)}
+function billDesc(b){
+  var n=billEvery(b);
+  if(b.freq==='week'&&b.start)return (n===1?'Weekly':'Every '+n+' weeks')+' on '+DN[parse(b.start).getDay()];
+  if(b.freq==='year'&&b.start)return (n===1?'Yearly':'Every '+n+' years')+' on '+short(b.start);
+  return (n===1?'Monthly':'Every '+n+' months')+' on the '+ord(b.day);
+}
 function occurrences(){
-  var cur=monthKey(),nxt=nextMonthKey(cur),out=[];
-  [cur,nxt].forEach(function(ym){state.bills.forEach(function(b){if(!b.paid[ym])out.push({bill:b,ym:ym,date:billDate(b,ym)})})});
+  var cur=monthKey(),end=addMonthsYm(cur,1),out=[];
+  end=billDate({day:31},end);
+  state.bills.forEach(function(b){billOccs(b,cur+'-01',end).forEach(function(o){if(!b.paid[o.ym])out.push(o)})});
   return out.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
 }
-function billsOn(ds){var ym=ds.slice(0,7);return state.bills.filter(function(b){return billDate(b,ym)===ds&&(!b.from||ym>=b.from)}).map(function(b){return {bill:b,ym:ym,date:ds}})}
+function billsOn(ds){var out=[];state.bills.forEach(function(b){out=out.concat(billOccs(b,ds,ds))});return out}
 function billDue(date,paid){
   if(paid)return 'Paid';
   var d=diffDays(date,todayStr());
@@ -454,7 +500,7 @@ function billStats(b){
   return {n:tx.length,avg:r2(sum/tx.length),last:last.amount};
 }
 function payBill(b,ym,amt,acct,date){
-  var tx=addTx({date:date||(ym<monthKey()?billDate(b,ym):todayStr()),amount:amt,type:'out',catId:b.catId||null,acct:acctOf(acct)?acct:(acctOf(b.acct)?b.acct:defAcct()),billId:b.id,note:b.name+' (bill)'});
+  var tx=addTx({date:date||(keyPast(ym)?keyDate(b,ym):todayStr()),amount:amt,type:'out',catId:b.catId||null,acct:acctOf(acct)?acct:(acctOf(b.acct)?b.acct:defAcct()),billId:b.id,note:b.name+' (bill)'});
   b.paid[ym]=tx.id;
 }
 function unpayBill(b,ym){var tid=b.paid[ym];state.txns=state.txns.filter(function(t){return t.id!==tid});delete b.paid[ym]}
@@ -486,8 +532,7 @@ function winEnd(){
 function billOccTo(end){
   var out=[];
   state.bills.forEach(function(b){
-    var ym=b.from||monthKey(),g=0;
-    while(ym<=end.slice(0,7)&&g++<120){if(!b.paid[ym]){var d=billDate(b,ym);if(d<=end)out.push({bill:b,ym:ym,date:d})}ym=nextMonthKey(ym)}
+    billOccs(b,'0000-01-01',end).forEach(function(o){if(!b.paid[o.ym])out.push(o)});
   });
   return out.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
 }
@@ -585,11 +630,7 @@ var asked=false,askQ=[],askTotal=0;
 function overdueBills(){
   var t=todayStr(),cur=monthKey(),out=[];
   state.bills.forEach(function(b){
-    var ym=b.from||cur,guard=0;
-    while(ym<=cur&&guard++<36){
-      if(!b.paid[ym]){var d=billDate(b,ym);if(d<t)out.push({bill:b,ym:ym,date:d})}
-      ym=nextMonthKey(ym);
-    }
+    billOccs(b,'0000-01-01',addDays(t,-1)).forEach(function(o){if(!b.paid[o.ym])out.push(o)});
   });
   return out.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:a.bill.name.localeCompare(b.bill.name)});
 }
@@ -882,7 +923,7 @@ function nextDue(t){
 }
 function completeOne(t){
   var ms=elapsed(t),next=null;
-  if(ms>=1000)state.times.push({id:uid(),key:nkey(t.title),name:t.title,ms:ms,date:todayStr()});
+  if(ms>=1000)state.times.push({id:uid(),key:nkey(t.title),name:t.title,ms:ms,date:todayStr(),taskId:t.id,catId:t.catId||null,projId:t.projId||null});
   t.timer={status:'idle',acc:0,startedAt:null};t.done=true;t.doneAt=todayStr();
   if(t.repeat&&!t.spawned){
     next={id:uid(),title:t.title,due:nextDue(t),est:t.est,catId:t.catId||null,projId:t.projId||null,repeat:JSON.parse(JSON.stringify(t.repeat)),order:t.order};
@@ -1022,7 +1063,7 @@ function billRow(o,withEdit){
   var b=o.bill,paidId=b.paid[o.ym],paid=!!paidId,late=!paid&&o.date<todayStr();
   var tx=paid?byId(state.txns,paidId):null,st=billStats(b);
   var line1='<span class="'+(late?'warn':'')+'">'+esc(paid?'Paid'+(tx?' '+relPast(tx.date):''):billDue(o.date,false))+'</span>'+(state.accounts.length>1?' · '+esc(acctName(tx?tx.acct:(b.acct||defAcct()))):'');
-  var line2='Planned '+money(b.amount)+(st?' · avg '+money(st.avg)+(st.n>1?' ('+st.n+')':'')+' · last '+money(st.last):'');
+  var line2=(b.freq&&b.freq!=='month'||billEvery(b)>1?esc(billDesc(b))+' · ':'')+'Planned '+money(b.amount)+(st?' · avg '+money(st.avg)+(st.n>1?' ('+st.n+')':'')+' · last '+money(st.last):'');
   var name=withEdit?'<button class="tbtn" data-act="editBill" data-id="'+b.id+'" aria-label="Edit '+esc(b.name)+'">'+esc(b.name)+'</button>':esc(b.name);
   return '<li class="row"><div class="paidbox"><button class="chk" data-act="payBill" data-id="'+b.id+'" data-ym="'+o.ym+'" aria-pressed="'+paid+'" aria-label="'+(paid?'Mark unpaid: ':'Mark paid: ')+esc(b.name)+'"></button><span class="cap">Paid</span></div>'+
     '<div class="grow"><div class="ttl">'+name+'</div><div class="sub">'+line1+'</div><div class="sub">'+line2+'</div></div>'+
@@ -1224,7 +1265,9 @@ function moneyPlans(){
       '<select id="f-winu" aria-label="Unit">'+WINU.map(function(x){return opt(x[0],x[1],w.unit)}).join('')+'</select></div></div>';
   var pl=state.planned.slice().sort(function(a,b){var x=a.date||'9999',y=b.date||'9999';return x<y?-1:x>y?1:a.name.localeCompare(b.name)});
   h+='<section class="blk"><h2>Planned purchases · '+money(plannedAll())+'<button data-act="addKind" data-kind="planned">Add</button></h2>'+list(pl.map(plannedRow),'Add something you expect to buy. It does not count as spending until you mark it spent.')+'</section>';
-  var bills=state.bills.slice().sort(function(a,b){return a.day-b.day}).map(function(b){return {bill:b,ym:ym,date:billDate(b,ym)}});
+  var m0=ym+'-01',m1=billDate({day:31},ym),bills=[];
+  state.bills.forEach(function(b){var oc=billOccs(b,m0,m1);if(!oc.length)oc=billOccs(b,m0,addDays(m0,1500)).slice(0,1);if(!oc.length)oc=[{bill:b,ym:b.start||ym,date:b.start||m0}];bills=bills.concat(oc)});
+  bills.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:a.bill.name.localeCompare(b.bill.name)});
   h+='<section class="blk"><h2>Bills · '+esc(monthName(ym))+'<button data-act="addKind" data-kind="bill">Add bill</button></h2>'+list(bills.map(function(o){return billRow(o,true)}),'No bills yet.')+'<p class="sub hint2">Unpaid bills count toward your planned total until you mark them paid.</p></section>';
   h+='<section class="blk"><h2>Expected income<button data-act="addKind" data-kind="income">Add</button></h2>'+list(state.incomes.map(incRow),'Add a paycheck or other regular income. You confirm each one when it arrives.')+'</section>';
   h+='<section class="blk"><h2>Goals<button data-act="addKind" data-kind="goal">Add goal</button></h2>'+list(state.goals.map(goalRow),'Set a savings target. Track it with money you set aside, or by an account’s balance.')+'</section>';
@@ -1368,18 +1411,24 @@ function guideHTML(){
   ];
   return '<div class="oblk guide"><h4>User guide</h4>'+g.map(function(x){return '<details><summary>'+esc(x[0])+'</summary><div class="gbody">'+x[1]+'</div></details>'}).join('')+'</div>';
 }
+/* done to dos and logged time for a category or project; match(x) tests catId/projId */
+function trackSub(match){
+  var d=state.tasks.filter(function(t){return t.done&&match(t)}).length;
+  var ms=state.times.reduce(function(s,r){return s+(match(r)?r.ms:0)},0);
+  return (d?' · '+d+' done':'')+(ms>=60000?' · '+fmtMins(ms/60000)+' logged':'');
+}
 function organizeHTML(){
   var h='<h3>Settings</h3>'+accountHTML();
   var cr=catsSorted().map(function(c){
     var n=state.tasks.filter(function(t){return !t.done&&t.catId===c.id}).length;
-    return '<li class="row"><div class="grow"><div class="ttl">'+esc(c.name)+'</div><div class="sub">'+(c.budget>0?money(c.budget)+' a month':'No budget')+' · '+n+' open to do'+(n===1?'':'s')+'</div></div><button class="tb sm" data-act="editCat" data-id="'+c.id+'" data-back="organize" aria-label="Edit '+esc(c.name)+'">Edit</button></li>';
+    return '<li class="row"><div class="grow"><div class="ttl">'+esc(c.name)+'</div><div class="sub">'+(c.budget>0?money(c.budget)+' a month':'No budget')+' · '+n+' open to do'+(n===1?'':'s')+trackSub(function(x){return x.catId===c.id})+'</div></div><button class="tb sm" data-act="editCat" data-id="'+c.id+'" data-back="organize" aria-label="Edit '+esc(c.name)+'">Edit</button></li>';
   });
   h+='<div class="oblk"><h4>Categories<button class="lnk" data-act="newCat">Add</button></h4><p class="sub">One list for both to dos and money.</p>'+list(cr,'No categories yet.')+'</div>';
   var pr=projSorted().map(function(r){
     var ids=projDesc(r.p.id),n=state.tasks.filter(function(t){return !t.done&&ids.indexOf(t.projId)>=0}).length;
     var spent=r2(state.txns.reduce(function(s,t){return s+(t.type==='out'&&ids.indexOf(t.projId)>=0?t.amount:0)},0));
     var planned=r2(state.planned.reduce(function(s,p){return s+(ids.indexOf(p.projId)>=0?p.amount:0)},0));
-    return '<li class="row" style="padding-left:'+(14+r.depth*18)+'px"><div class="grow"><div class="ttl">'+(r.depth?'<span class="sub">› </span>':'')+esc(r.p.name)+'</div><div class="sub">'+n+' open to do'+(n===1?'':'s')+' · '+money(spent)+' spent'+(planned?' · '+money(planned)+' planned':'')+'</div></div>'+
+    return '<li class="row" style="padding-left:'+(14+r.depth*18)+'px"><div class="grow"><div class="ttl">'+(r.depth?'<span class="sub">› </span>':'')+esc(r.p.name)+'</div><div class="sub">'+n+' open to do'+(n===1?'':'s')+trackSub(function(x){return ids.indexOf(x.projId)>=0})+' · '+money(spent)+' spent'+(planned?' · '+money(planned)+' planned':'')+'</div></div>'+
       '<div class="rbtns"><button class="tb sm" data-act="editProj" data-id="'+r.p.id+'" data-back="organize" aria-label="Edit '+esc(r.p.name)+'">Edit</button><button class="tb sm" data-act="newProj" data-parent="'+r.p.id+'" aria-label="Add a sub-project under '+esc(r.p.name)+'">+ Sub</button></div></li>';
   });
   h+='<div class="oblk"><h4>Projects<button class="lnk" data-act="newProj">Add</button></h4><p class="sub">Group to dos and expenses. Counts include sub-projects.</p>'+list(pr,'No projects yet.')+'</div>';
@@ -1470,7 +1519,7 @@ function renderSheet(){
   if(k==='restore'){$('#sheet').innerHTML=h+restoreHTML()+'</div>';return}
   if(k==='cloudbk'){$('#sheet').innerHTML=h+cloudHTML()+'</div>';return}
   var editing=!!sheet.id;
-  var titles={task:editing?'Edit to do':(sheet.pre&&sheet.pre.parentId&&!sheet.pre.title?'New subtask':sheet.pre?'Do again':'New to do'),spend:editing?'Edit entry':sheet.plannedId?'Record planned expense':sheet.type==='in'?'New income':sheet.type==='xfer'?'Transfer':'New expense',bill:editing?'Edit bill':'New monthly bill',event:editing?'Edit event':'New event',routine:editing?'Edit regular event':'New regular event',plan:'Day plan',est:'Time estimate',income:editing?'Edit expected income':'Recurring income',
+  var titles={task:editing?'Edit to do':(sheet.pre&&sheet.pre.parentId&&!sheet.pre.title?'New subtask':sheet.pre?'Do again':'New to do'),spend:editing?'Edit entry':sheet.plannedId?'Record planned expense':sheet.type==='in'?'New income':sheet.type==='xfer'?'Transfer':'New expense',bill:editing?'Edit bill':'New bill',event:editing?'Edit event':'New event',routine:editing?'Edit regular event':'New regular event',plan:'Day plan',est:'Time estimate',income:editing?'Edit expected income':'Recurring income',
     cat:editing?'Edit category':'New category',proj:editing?'Edit project':'New project',acct:editing?'Edit account':'New account',planned:editing?'Edit planned purchase':'New planned purchase',debt:editing?'Edit debt':'New debt',debtpay:'Log a payment',goal:editing?'Edit goal':'New goal',goaladd:'Add money to goal',time:'Edit time entry',filter:'Filter to dos',bulk:'Edit selected to dos',billpay:'Mark bill paid',sbcfg:'Set up accounts',signin:sheet.mode==='up'?'Create account':'Sign in',newpass:'Set a new password'};
   h+='<h3>'+titles[k]+'</h3>';
   if(!NOCHIPS[k]&&!editing&&!sheet.pre&&!sheet.plannedId){
@@ -1527,14 +1576,18 @@ function renderSheet(){
     if(editing)extra='<button type="button" class="btn ghost" data-act="sheetDel">Delete</button>';
   }else if(k==='bill'){
     var bb=editing?byId(state.bills,sheet.id):null,bc=state.categories.find(function(c){return c.name==='Bills'});
-    h+=field('Bill name','<input id="f-name" name="name" autocomplete="off" required value="'+esc(bb?bb.name:'')+'">')+'<div class="two-f">'+field('Planned amount',moneyInput('amount',bb?bb.amount:''))+field('Due day of month','<input id="f-day" name="day" type="number" inputmode="numeric" min="1" max="31" placeholder="1–31" value="'+(bb?bb.day:'')+'">')+'</div>';
+    h+=field('Bill name','<input id="f-name" name="name" autocomplete="off" required value="'+esc(bb?bb.name:'')+'">')+'<div class="two-f">'+field('Planned amount',moneyInput('amount',bb?bb.amount:''))+'</div>';
+    var bf=bb&&bb.freq||'month',bn=bb?billEvery(bb):1,bu={month:'months',week:'weeks',year:'years'};
+    h+='<div class="two-f">'+field('Repeats','<select id="f-bfreq" name="bfreq">'+opt('month','Monthly',bf)+opt('week','Weekly',bf)+opt('year','Yearly',bf)+'</select>')+field('Every how many <span id="u-every">'+bu[bf]+'</span>','<input id="f-every" name="every" type="number" inputmode="numeric" min="1" max="52" value="'+bn+'">')+'</div>';
+    h+='<div id="g-bday"'+(bf==='month'?'':' hidden')+'>'+field('Due day of month','<input id="f-day" name="day" type="number" inputmode="numeric" min="1" max="31" placeholder="1–31" value="'+(bb&&bb.day?bb.day:'')+'">')+'</div>';
+    h+='<div id="g-bstart"'+(bf==='month'?' hidden':'')+'>'+field('First due date','<input id="f-bstart" name="bstart" type="date" value="'+esc(bb&&bb.start||todayStr())+'">')+'<p class="sub help">Repeats from this date on the same weekday (weekly) or the same day of the year (yearly).</p></div>';
     h+='<div class="two-f">'+field('Category','<select id="f-cat" name="cat">'+catOptions(bb?bb.catId:(bc?bc.id:''))+'</select>')+field('Paid from','<select id="f-acct" name="acct">'+acctOptions(bb&&acctOf(bb.acct)?bb.acct:defAcct())+'</select>')+'</div>';
     if(bb){var bs=billStats(bb);h+='<p class="sub help">'+(bs?'Paid '+bs.n+' time'+(bs.n===1?'':'s')+' · average '+money(bs.avg)+' · last '+money(bs.last)+'. Changing the planned amount does not change past payments.':'No payments recorded yet.')+'</p>';extra='<button type="button" class="btn ghost" data-act="sheetDel">Delete</button>'}
-    else h+='<label class="chkrow"><input type="checkbox" id="f-paid" name="paid"> Already paid for this month (no expense is logged)</label>';
+    else h+='<label class="chkrow" id="g-bpaid"><input type="checkbox" id="f-paid" name="paid"> Already paid for this month (no expense is logged)</label>';
   }else if(k==='billpay'){
-    var bp=byId(state.bills,sheet.id),bst=billStats(bp),bdate=billDate(bp,sheet.ym);
-    h+='<p class="sub help">'+esc(bp.name)+' for '+esc(monthName(sheet.ym))+' · planned '+money(bp.amount)+(bst?' · average '+money(bst.avg):'')+'</p>';
-    h+='<div class="two-f">'+field('Amount paid',moneyInput('amount',bp.amount))+field('Date paid','<input id="f-date" name="date" type="date" value="'+(sheet.ym<monthKey()?bdate:todayStr())+'">')+'</div>';
+    var bp=byId(state.bills,sheet.id),bst=billStats(bp),bdate=keyDate(bp,sheet.ym);
+    h+='<p class="sub help">'+esc(bp.name)+' for '+esc(billPeriod(sheet.ym))+' · planned '+money(bp.amount)+(bst?' · average '+money(bst.avg):'')+'</p>';
+    h+='<div class="two-f">'+field('Amount paid',moneyInput('amount',bp.amount))+field('Date paid','<input id="f-date" name="date" type="date" value="'+(keyPast(sheet.ym)?bdate:todayStr())+'">')+'</div>';
     h+=field('Paid from','<select id="f-acct" name="acct">'+acctOptions(acctOf(bp.acct)?bp.acct:defAcct())+'</select>');
     submit='Mark paid';
   }else if(k==='event'){
@@ -1723,15 +1776,19 @@ function submitSheet(f){
     if(editing)Object.assign(byId(state.planned,sheet.id),po);else state.planned.push(Object.assign({id:uid()},po));
     if(!editing){tab='money';ui.msub='plans'}
   }else if(k==='bill'){
-    var ba=num(v('amount')),day=parseInt(v('day'),10);
+    var ba=num(v('amount')),day=parseInt(v('day'),10),bfq=v('bfreq')||'month',bev=parseInt(v('every'),10),bst=v('bstart');
     if(!v('name'))return err('Give the bill a name.');
     if(!(ba>0))return err('Enter the planned amount.');
-    if(!(day>=1&&day<=31))return err('Due day must be between 1 and 31.');
-    if(editing){var be=byId(state.bills,sheet.id);be.name=v('name');be.amount=r2(ba);be.day=day;be.catId=v('cat')||null;be.acct=v('acct')||defAcct()}
+    if(!(bev>=1&&bev<=52))return err('Repeat every 1 to 52 '+(bfq==='week'?'weeks':bfq==='year'?'years':'months')+'.');
+    if(bfq==='month'&&!(day>=1&&day<=31))return err('Due day must be between 1 and 31.');
+    if(bfq!=='month'&&!/^\d{4}-\d{2}-\d{2}$/.test(bst))return err('Pick the next due date.');
+    var sched={freq:bfq,every:bev};
+    if(bfq==='month')sched.day=day;else{sched.start=bst;sched.day=Number(bst.slice(8))}
+    if(editing){var be=byId(state.bills,sheet.id);be.name=v('name');be.amount=r2(ba);Object.assign(be,sched);if(bfq==='month'&&!be.from)be.from=monthKey();be.catId=v('cat')||null;be.acct=v('acct')||defAcct()}
     else{
       var bpd={};
-      if(f.elements.paid&&f.elements.paid.checked)bpd[monthKey()]='manual';
-      state.bills.push({id:uid(),name:v('name'),amount:r2(ba),day:day,from:monthKey(),paid:bpd,catId:v('cat')||null,acct:v('acct')||defAcct()});
+      if(bfq==='month'&&f.elements.paid&&f.elements.paid.checked)bpd[monthKey()]='manual';
+      state.bills.push(Object.assign({id:uid(),name:v('name'),amount:r2(ba),from:monthKey(),paid:bpd,catId:v('cat')||null,acct:v('acct')||defAcct()},sched));
     }
   }else if(k==='billpay'){
     var bpb=byId(state.bills,sheet.id),bam=num(v('amount'));
@@ -2141,6 +2198,11 @@ document.addEventListener('change',function(e){
   if(id==='f-rep'){$('#g-repn').hidden=!tg.value||tg.value==='wdays';$('#g-repd').hidden=tg.value!=='wdays'}
   if(id==='f-gmode'){$('#g-gacct').hidden=tg.value!=='account'}
   if(id==='f-bdue'){$('#g-bdate').hidden=tg.value!=='set'}
+  if(id==='f-bfreq'){
+    var bm=tg.value==='month';$('#g-bday').hidden=!bm;$('#g-bstart').hidden=bm;
+    var gp=$('#g-bpaid');if(gp)gp.hidden=!bm;
+    $('#u-every').textContent={month:'months',week:'weeks',year:'years'}[tg.value];
+  }
   if(id==='f-freq'){
     var fq=tg.value;
     $('#g-anchor').hidden=fq!=='biweekly';
