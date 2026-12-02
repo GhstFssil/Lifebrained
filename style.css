@@ -239,6 +239,9 @@ nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1
 .sortbar select{flex:1;min-width:0;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);padding:0 10px;font-size:15px}
 .hint2{margin:-4px 0 12px}
 section.blk .hint2{margin:8px 2px 0}
+.dayh{font:600 14px/1.2 var(--display);color:var(--ink);margin:14px 2px 8px;display:flex;justify-content:space-between;align-items:baseline}
+.dayh:first-of-type{margin-top:0}
+.dayh span{font:500 12px var(--body);color:var(--muted)}
 details.grp{background:var(--surface);border-radius:14px;box-shadow:var(--shadow);margin-bottom:8px;overflow:hidden}
 details.grp>summary{display:flex;align-items:center;gap:10px;padding:12px 14px;min-height:52px;cursor:pointer;list-style:none}
 details.grp>summary::-webkit-details-marker{display:none}

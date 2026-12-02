@@ -49,6 +49,7 @@ function rel(ds){
   if(d<7)return parse(ds).toLocaleDateString('en-US',{weekday:'long'});
   return dateY(ds);
 }
+function upDay(ds){var n=diffDays(ds,todayStr()),md=dateY(ds);if(n===1)return 'Tomorrow, '+md;if(n<7)return parse(ds).toLocaleDateString('en-US',{weekday:'long'})+', '+md;return parse(ds).toLocaleDateString('en-US',{weekday:'short'})+', '+md}
 function relInline(ds){var r=rel(ds);return r==='Today'||r==='Tomorrow'?r.toLowerCase():r}
 function relPast(ds){var d=diffDays(todayStr(),ds);if(d===0)return 'today';if(d===1)return 'yesterday';return dateY(ds)}
 function nameSort(a,b){return a.name.localeCompare(b.name)}
@@ -1150,7 +1151,11 @@ function viewTasks(){
   if(s==='dur')return h+sect('Shortest first',shown.slice().sort(function(a,b){return baseEst(a)-baseEst(b)||byDueOrder(a,b)}));
   if(s==='manual')return h+'<p class="sub hint2">Drag the handle to set the order. The day plan works through same-day to dos in this order.</p>'+sect('Your order',shown.slice().sort(function(a,b){return (a.order||0)-(b.order||0)}),true);
   var groups=[['Overdue',function(x){var d=topDue(x);return d&&d<t}],['Today',function(x){return topDue(x)===t}],['Upcoming',function(x){var d=topDue(x);return d&&d>t}],['No date',function(x){return !topDue(x)}]];
-  groups.forEach(function(g){var items=shown.filter(g[1]).sort(function(a,b){var x=topDue(a)||'9999',y=topDue(b)||'9999';return x<y?-1:x>y?1:(a.order||0)-(b.order||0)});if(items.length)h+=sect(g[0],items)});
+  groups.forEach(function(g){var items=shown.filter(g[1]).sort(function(a,b){var x=topDue(a)||'9999',y=topDue(b)||'9999';return x<y?-1:x>y?1:(a.order||0)-(b.order||0)});if(!items.length)return;
+    if(g[0]!=='Upcoming'){h+=sect(g[0],items);return}
+    var days=[],by={};
+    items.forEach(function(x){var d=topDue(x);if(!by[d]){by[d]=[];days.push(d)}by[d].push(x)});
+    h+='<section class="blk"><h2>Upcoming</h2>'+days.map(function(d){return '<h3 class="dayh">'+esc(upDay(d))+'<span>'+by[d].length+'</span></h3><ul class="list">'+by[d].map(function(x){return taskTree(x,{},kidF(x))}).join('')+'</ul>'}).join('')+'</section>'});
   return h;
 }
 function doneBucket(ds){

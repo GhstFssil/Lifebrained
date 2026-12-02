@@ -3,7 +3,7 @@ Either of us adds items here (bugs, ideas, questions). Newest at the top of each
 Format: `- [ ] (who, YYYY-MM-DD) short description; where/how to reproduce`
 
 ## Unsorted Improvements
-- [ ] (Ricky, 2026-12-01) Have the upcoming section on to dos segregated by each day.
+_none_
 
 ## Bugs
 _none logged yet_
