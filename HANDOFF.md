@@ -1,35 +1,31 @@
 # Handoff
-Last updated 2026-11-25 (evening). Overwrite each time; keep under 40 lines. Change record: HISTORY.md (don't read unless asked).
+Last updated 2026-12-01. Overwrite each time; keep under 40 lines. Change record: HISTORY.md (don't read unless asked).
 
 ## Goal
 Lifebrained: one phone-first place for to dos, money and calendar, synced per person through Supabase accounts. Never assume for Ricky (bills paid / income received only when he confirms).
 
 ## Done
-- Shipped 0.1 to 0.5 (0.4 = Supabase accounts, sync, cloud backups; 0.5 = edit events, money entries, regular events).
-- Repo GhstFssil/Lifebrained created (private); 0.4 imported to `main` (commit e7a2b4c). Tag `v0.4` could not be pushed (403); create it on GitHub as a release or tag.
-- 2026-11-20: docs aligned with the other Ricky repos (common CLAUDE.md sections, HISTORY.md started, unified Supabase setup wording in README).
-- 2026-11-20: User guide added to Settings (collapsible sections, `guideHTML()` in app.js); version 1 pushed to `main` (not tagged, not published). Guide wording is a first draft; Ricky will send edits.
-
-- 2026-11-23: published as version 2 (`next` pushed to `main`): Plans Look ahead shows "Expected income in window" (from today to window end, unconfirmed only, never in the planned total; from 2026-11-25 added to Plans "Accounts after planned"); the schedule shows each supertask's back-to-back subtasks as one block, subtasks listed when tapped (an event splits it). BACKLOG cleared, watch items removed at Ricky's request.
-- 2026-11-25: published as version 3: "Accounts after planned" (Plans and Overview) adds expected income in the window; Overview also shows an "Expected income in window" line. Headline "Planned through" still bills + purchases only.
+- Shipped 0.1 to 0.5, then versions 1 to 3 (0.4 = Supabase accounts, sync, cloud backups; 0.5 = edit events, money entries, regular events; 1 = user guide in Settings; 2 = Look ahead expected income, supertask schedule blocks; 3 = expected income in "Accounts after planned" on Plans and Overview).
+- 2026-12-01: backlog reviewed (nothing stale); docs cleaned up; merged `edit-entries` branch deleted.
 
 ## In progress
 - Nothing.
 
 ## Decisions
-- Repo is private. Supabase "Confirm email" is off. Initial import went straight to `main`.
-- Ship (tag, Publish deploy) only when Ricky asks. Every push to `main` except a docs-only one bumps `APP_VERSION` and `CACHE` (CLAUDE.md, Shipping).
+- Repo is private. Supabase "Confirm email" is off.
+- Ship only when Ricky asks. Every push to `main` except a docs-only one bumps `APP_VERSION` and `CACHE`; the release workflow makes the `vN` tag (CLAUDE.md, Shipping).
 - Netlify auto publishing is stopped: pushes to `main` build but go live only when Ricky presses Publish deploy. May move to a `release` production branch later.
+- User guide wording (`guideHTML()` in app.js) is a first draft; Ricky may send edits.
 
 ## Next steps
-1. Ricky: open the app once online so the 0.5 service worker installs; check the LB icon and an edit on each of events, money, regular events.
-2. Ricky: press Publish deploy on Netlify for v3, then check "Accounts after planned" on Plans and Overview.
-3. New requests go in BACKLOG.md; ship only when asked.
+1. Ricky: press Publish deploy on Netlify for v3 if not done, then check "Accounts after planned" on Plans and Overview.
+2. Backlog has 4 open items (BACKLOG.md); work on them only when Ricky asks.
 
 ## Gotchas
-- Version is now 3; the next non-docs push to `main` makes it 4.
-- Real Supabase sign-in, sync and backup restore verified; the two-device conflict prompt is untested (no longer tracked in BACKLOG).
+- Version is 3; the next non-docs push to `main` makes it 4.
+- Logged time (`state.times`) records title only, not category or project; matters for the backlog's tracking and Pattern View items.
+- Real Supabase sign-in, sync and backup restore verified; the two-device conflict prompt is untested.
 - iPhone never updates the icon of an app already on the home screen.
-- Netlify team protection blocked the icon fetch (iPhone kept the old icon); site is now public. Check Visitor access if assets ever 302 to a Netlify login.
+- Netlify team protection once blocked the icon fetch; site is now public. Check Visitor access if assets ever 302 to a Netlify login.
 - Password-reset emails open in Safari, not the home-screen app.
 - `vendor/591.supabase.js` is a lazy chunk loaded by `supabase.js`, not dead code: keep it.

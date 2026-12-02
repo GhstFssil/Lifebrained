@@ -3,15 +3,15 @@ Either of us adds items here (bugs, ideas, questions). Newest at the top of each
 Format: `- [ ] (who, YYYY-MM-DD) short description; where/how to reproduce`
 
 ## Unsorted Improvements
-- [ ] Do projects and categories continue tracking on completed to do items? If not, they should.
-- [ ] Ability to switch bills/recurring expenses between weekly, monthly, and yearly.
+- [ ] (Ricky, 2026-12-01) Do projects and categories continue tracking on completed to do items? If not, they should. Claude, 2026-12-01: done to-dos keep catId/projId, but Organize counts open to-dos only, and logged time (`state.times`) stores the title only, no category or project.
+- [ ] (Ricky, 2026-12-01) Ability to switch bills/recurring expenses between weekly, monthly, and yearly.
 
 ## Bugs
 _none logged yet_
 
 ## Ideas
-- [ ] Vacation Packing Checklist, with standard sets (that can be set and edited by the user, and titled; e.g. "Camping", "Europe") and trip-specific custom items that can be added a la carte. And it can have separate sections for each piece of luggage.
-- [ ] Pattern View charts for spending and time tracking by category and project over various periods of time.
+- [ ] (Ricky, 2026-11-29) Vacation Packing Checklist, with standard sets (that can be set and edited by the user, and titled; e.g. "Camping", "Europe") and trip-specific custom items that can be added a la carte. And it can have separate sections for each piece of luggage.
+- [ ] (Ricky, 2026-12-01) Pattern View charts for spending and time tracking by category and project over various periods of time.
 
 ## Watch (untested)
 _none_

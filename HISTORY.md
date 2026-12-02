@@ -22,3 +22,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-11-25 14:17 | next | Plans: "Accounts after planned" now adds expected income in the window (balance − bills − purchases + expected income)
 - 2026-11-25 14:22 | next | Overview: "Accounts after planned" adds expected income in the window, with an "Expected income in window" line above it (matches Plans)
 - 2026-11-25 18:34 | v3 | Published version 3: expected income in window added to "Accounts after planned" on Plans and Overview
+- 2026-12-01 20:51 | main (docs) | HANDOFF.md refreshed; BACKLOG.md entries tagged with who/date plus a note on completed to-do tracking; deleted merged edit-entries branch
