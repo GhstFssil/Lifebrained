@@ -4,6 +4,7 @@ Format: `- [ ] (who, YYYY-MM-DD) short description; where/how to reproduce`
 
 ## Unsorted Improvements
 - [ ] Do projects and categories continue tracking on completed to do items? If not, they should.
+- [ ] Ability to switch bills/recurring expenses between weekly, monthly, and yearly.
 
 ## Bugs
 _none logged yet_
