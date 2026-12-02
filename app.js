@@ -9,9 +9,10 @@ var ICONS={
   today:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>',
   tasks:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>',
   money:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/><path d="M6 6l9-2.5"/></svg>',
-  calendar:'<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>'
+  calendar:'<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
+  patterns:'<svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-4M12 16V6M17 16v-7"/></svg>'
 };
-var TABS=[['today','Today'],['tasks','To do'],['money','Money'],['calendar','Calendar']];
+var TABS=[['today','Today'],['tasks','To do'],['money','Money'],['calendar','Calendar'],['patterns','Patterns']];
 var SORTS=[['due','Due date'],['cat','Category'],['proj','Project'],['az','A to Z'],['dur','Duration'],['manual','Manual']];
 var LOGSORTS=[['new','Newest first'],['old','Oldest first'],['fast','Fastest first'],['slow','Slowest first']];
 var MSUBS=[['overview','Overview'],['accounts','Accounts'],['plans','Plans']];
@@ -213,6 +214,7 @@ var PENDING={},SEL=null,KIDS={},drag=null;
 (function(){var d=new Date();calY=d.getFullYear();calM=d.getMonth()})();
 function loadUI(){try{var u=JSON.parse(localStorage.getItem(LSUI)||'{}');if(u&&typeof u==='object')return u}catch(e){}return {}}
 var ui=Object.assign({tf:'open',sort:'due',msub:'overview',logSort:'new',open:{},flt:null},loadUI());
+ui.pat=Object.assign({meas:'spend',by:'cat',per:'month'},ui.pat);ui.pat.off=0;
 if(!ui.open||typeof ui.open!=='object')ui.open={};
 function emptyFlt(){return {due:[],dur:[],cat:[],proj:[],mode:'show'}}
 if(!ui.flt||typeof ui.flt!=='object')ui.flt=emptyFlt();
@@ -1324,17 +1326,52 @@ function render(){
   var t=new Date();
   if(tab==='today'){$('#h-title').textContent=t.toLocaleDateString('en-US',{weekday:'long'});$('#h-sub').textContent=t.toLocaleDateString('en-US',{month:'long',day:'numeric'})}
   else{
-    $('#h-title').textContent={tasks:'To do',money:'Money',calendar:'Calendar'}[tab];
-    $('#h-sub').textContent=tab==='tasks'?state.tasks.filter(function(x){return !x.done&&!isSuper(x)}).length+' open':tab==='money'?t.toLocaleDateString('en-US',{month:'long',year:'numeric'}):'';
+    $('#h-title').textContent={tasks:'To do',money:'Money',calendar:'Calendar',patterns:'Patterns'}[tab];
+    $('#h-sub').textContent=tab==='tasks'?state.tasks.filter(function(x){return !x.done&&!isSuper(x)}).length+' open':tab==='money'?t.toLocaleDateString('en-US',{month:'long',year:'numeric'}):tab==='patterns'?patRange(ui.pat.per,ui.pat.off).label:'';
   }
   $('#banner').innerHTML=state.examples?'<div class="note"><span>These are example entries so you can see how it works.</span><button data-act="clearExamples">Clear them</button></div>':'';
-  var v={today:viewToday,tasks:viewTasks,money:viewMoney,calendar:viewCalendar}[tab]();
+  var v={today:viewToday,tasks:viewTasks,money:viewMoney,calendar:viewCalendar,patterns:viewPatterns}[tab]();
+  $('.fab').style.display=tab==='patterns'?'none':'';
   $('#view').innerHTML=v;
   renderNow();
   renderOverdue();
   renderIncomeBar();
   renderSelBar();
   $('#tabs').innerHTML=TABS.map(function(x){return '<button data-act="tab" data-tab="'+x[0]+'"'+(tab===x[0]?' aria-current="page"':'')+'>'+ICONS[x[0]]+x[1]+'</button>'}).join('');
+}
+
+/* ---------- Pattern View ---------- */
+function patFmt(meas,v){if(meas==='spend')return money(v);if(meas==='time')return fmtMins(v);var n=Math.round(v*10)/10;return n+(meas==='done'?(n===1?' to do':' to dos'):'')}
+function patChange(cur,prev){
+  if(!prev)return cur?'New this period':'No change';
+  var pc=Math.round((cur-prev)/prev*100);
+  return pc===0?'Same as before':(pc>0?'▲ ':'▼ ')+Math.abs(pc)+'%';
+}
+function viewPatterns(){
+  var P=ui.pat,D=patData(P),m=P.meas;
+  var h='<div class="seg" role="group" aria-label="Measure">'+PMEAS.map(function(x){return '<button data-act="pmeas" data-v="'+x[0]+'" aria-pressed="'+(m===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>';
+  h+='<div class="seg pseg" role="group" aria-label="Period">'+PPER.map(function(x){return '<button data-act="pper" data-v="'+x[0]+'" aria-pressed="'+(P.per===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>';
+  h+='<div class="sortbar"><label class="vh" for="f-pby">Group by</label><select id="f-pby" data-change="pby" aria-label="Group by">'+opt('cat','By category',D.by)+opt('proj','By project',D.by)+'</select>'+
+    '<button class="tb" data-act="pstep" data-d="1" aria-label="Previous period">‹</button>'+
+    '<button class="tb" data-act="pstep" data-d="-1" aria-label="Next period"'+(P.off?'':' disabled')+'>›</button></div>';
+  var avgLbl=P.per==='week'||P.per==='month'?'a day':'a week',avg=P.per==='week'||P.per==='month'?D.perDay:D.perDay*7;
+  h+='<div class="ptiles"><div class="ptile"><span class="pk">Total</span><span class="pv">'+esc(patFmt(m,D.total))+'</span><span class="ps">'+(function(){var n=D.rows.reduce(function(a,r){return a+r.n},0);return n+' '+(m==='time'?(n===1?'timer':'timers'):m==='done'?'finished':(n===1?'entry':'entries'))})()+'</span></div>'+
+    '<div class="ptile"><span class="pk">Vs last '+({week:'week',month:'month',q:'3 months',year:'year'}[P.per])+'</span><span class="pv">'+esc(patChange(D.total,D.prevTotal))+'</span><span class="ps">'+esc(patFmt(m,D.prevTotal))+' then</span></div>'+
+    '<div class="ptile"><span class="pk">Average</span><span class="pv">'+esc(patFmt(m==='done'?'n':m,avg))+'</span><span class="ps">'+avgLbl+(D.range.off===0&&D.elapsed<D.range.days?' so far':'')+'</span></div></div>';
+  h+='<section class="blk"><h2>'+(D.by==='cat'?'By category':'By project')+'</h2>';
+  if(!D.rows.length){
+    var none={spend:'No spending logged',time:'No time logged',done:'No to dos finished'}[m];
+    return h+'<div class="list"><p class="empty">'+none+' in this period. Use ‹ to look further back.</p></div></section>';
+  }
+  var max=D.rows.reduce(function(a,r){return Math.max(a,r.v,r.budget||0)},0)||1;
+  h+='<ul class="list pbars">'+D.rows.map(function(r){
+    var w=r.v/max*100,bud=r.budget?'<span class="pbud" style="left:'+(r.budget/max*100).toFixed(2)+'%" title="Budget '+esc(money(r.budget))+'"></span>':'';
+    var sub=Math.round(r.share*100)+'% of total · '+(r.prev||r.v?'last time '+patFmt(m,r.prev):'')+(r.budget?(r.v>r.budget?' · over budget of ':' · budget ')+money(r.budget):'');
+    return '<li class="prow"><div class="ptop"><span class="pn">'+esc(r.label)+'</span><span class="pval">'+esc(patFmt(m,r.v))+'</span></div>'+
+      '<div class="ptrack" aria-hidden="true"><span class="pfill'+(r.budget&&r.v>r.budget?' over':'')+'" style="width:'+(r.v?Math.max(w,1.5).toFixed(2):0)+'%"></span>'+bud+'</div>'+
+      '<div class="sub">'+esc(sub)+'</div></li>';
+  }).join('')+'</ul></section>';
+  return h;
 }
 
 /* ---------- drag to reorder (manual sort) ---------- */
@@ -2150,6 +2187,9 @@ document.addEventListener('click',function(e){
   if(a==='importData'){var fi=$('#f-import');if(fi){fi.value='';fi.click()}return}
   if(a==='restoreYes'){restoreBackup();return}
   if(a==='delContrib'){var g=byId(state.goals,sheet&&sheet.id);if(g){g.contribs=g.contribs.filter(function(c){return c.id!==id});persist();render();renderSheet()}return}
+  if(a==='pmeas'){ui.pat.meas=d.v;saveUI();render();return}
+  if(a==='pper'){ui.pat.per=d.v;ui.pat.off=0;saveUI();render();return}
+  if(a==='pstep'){ui.pat.off=Math.max(0,ui.pat.off+Number(d.d));render();return}
   if(a==='msub'){ui.msub=d.s;saveUI();render();return}
   if(a==='tlsel'){var was=b.classList.contains('sel');document.querySelectorAll('.tbk.sel').forEach(function(x){x.classList.remove('sel')});if(!was)b.classList.add('sel');return}
   if(a==='filter'){openSheet('filter',{f:JSON.parse(JSON.stringify(ui.flt))});return}
@@ -2249,6 +2289,7 @@ document.addEventListener('change',function(e){
   var tg=e.target,id=tg.id;
   if(id==='f-import'){if(tg.files&&tg.files[0])readBackup(tg.files[0]);return}
   if(tg.dataset&&tg.dataset.change==='sort'){ui.sort=tg.value;saveUI();render();return}
+  if(tg.dataset&&tg.dataset.change==='pby'){ui.pat.by=tg.value==='proj'?'proj':'cat';saveUI();render();return}
   if(tg.dataset&&tg.dataset.change==='logSort'){ui.logSort=tg.value;saveUI();render();return}
   if(id==='f-winu'||id==='f-winn'||id==='f-wind'){
     var w=state.settings.planWin;
@@ -2286,7 +2327,7 @@ document.addEventListener('change',function(e){
 
 /* ---------- boot ---------- */
 function boot(){
-  try{var t=localStorage.getItem(LSTAB);if(t&&{today:1,tasks:1,money:1,calendar:1}[t])tab=t}catch(e){}
+  try{var t=localStorage.getItem(LSTAB);if(t&&{today:1,tasks:1,money:1,calendar:1,patterns:1}[t])tab=t}catch(e){}
   if(ui.tf==='done')ui.tf='logs';
   state=loadLocal()||sample();
   render();updateStatus();
