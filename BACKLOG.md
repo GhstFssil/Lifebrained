@@ -5,6 +5,7 @@ Format: `- [ ] (who, YYYY-MM-DD) short description; where/how to reproduce`
 ## Unsorted Improvements
 - [ ] (Ricky, 2026-12-01) Do projects and categories continue tracking on completed to do items? If not, they should. Claude, 2026-12-01: done to-dos keep catId/projId, but Organize counts open to-dos only, and logged time (`state.times`) stores the title only, no category or project.
 - [ ] (Ricky, 2026-12-01) Ability to switch bills/recurring expenses between weekly, monthly, and yearly.
+- [ ] (Ricky, 2026-12-01) Have the upcoming section on to dos segregated by each day.
 
 ## Bugs
 _none logged yet_
