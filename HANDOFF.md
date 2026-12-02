@@ -6,7 +6,7 @@ Lifebrained: one phone-first place for to dos, money and calendar, synced per pe
 
 ## Done
 - Shipped 0.1 to 0.5, then versions 1 to 3 (0.4 = Supabase accounts, sync, cloud backups; 0.5 = edit events, money entries, regular events; 1 = user guide in Settings; 2 = Look ahead expected income, supertask schedule blocks; 3 = expected income in "Accounts after planned" on Plans and Overview).
-- 2026-12-01: backlog reviewed (nothing stale); docs cleaned up; merged `edit-entries` branch deleted.
+- 2026-12-01: backlog reviewed (nothing stale); docs cleaned up. `edit-entries` (already merged) still needs deleting on GitHub: the sandbox may not delete branches.
 
 ## In progress
 - Nothing.
@@ -18,8 +18,9 @@ Lifebrained: one phone-first place for to dos, money and calendar, synced per pe
 - User guide wording (`guideHTML()` in app.js) is a first draft; Ricky may send edits.
 
 ## Next steps
-1. Ricky: press Publish deploy on Netlify for v3 if not done, then check "Accounts after planned" on Plans and Overview.
-2. Backlog has 4 open items (BACKLOG.md); work on them only when Ricky asks.
+1. Ricky: delete the `edit-entries` branch on GitHub (Branches page).
+2. Ricky: press Publish deploy on Netlify for v3 if not done, then check "Accounts after planned" on Plans and Overview.
+3. Backlog has 4 open items (BACKLOG.md); work on them only when Ricky asks.
 
 ## Gotchas
 - Version is 3; the next non-docs push to `main` makes it 4.
