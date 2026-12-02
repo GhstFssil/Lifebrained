@@ -10,7 +10,7 @@ Lifebrained: one phone-first place for to dos, money and calendar, synced per pe
 - 2026-12-01: backlog reviewed (nothing stale); docs cleaned up. `edit-entries` (already merged) still needs deleting on GitHub: the sandbox may not delete branches.
 
 ## In progress
-- Pattern View planned, not started: Spending / Time logged / To dos done, by category or project (sub-projects roll up and can be expanded), for a week, month, 3 months or year with arrows to step through periods. Charts: breakdown bars (with change from the previous period and the budget line), trend columns (tap a bar to filter), totals strip. Plain SVG, no library. Steps: data layer; breakdown and totals; trend and tap-to-filter; To dos done and project drill-down; then the 390px check. Ships as v5.
+- Pattern View planned, not started: Spending / Time logged / To dos done, by category or project (sub-projects roll up and can be expanded), for a week, month, 3 months or year with arrows to step through periods. Charts: breakdown bars (with change from the previous period and the budget line), trend columns (tap a bar to filter), totals strip. Plain SVG, no library. Steps: data layer (done on `next`: `patData()` in app.js returns totals, rows and trend; weeks start Sunday; week budget = monthly x 7/30.44); breakdown and totals; trend and tap-to-filter; To dos done and project drill-down; then the 390px check. Ships as v5.
 
 ## Decisions
 - Repo is private. Supabase "Confirm email" is off.

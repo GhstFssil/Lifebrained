@@ -29,3 +29,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-02 09:15 | v4 | Version 4: bumped APP_VERSION and CACHE; publishes finished to dos tracking, weekly/monthly/yearly bills, Upcoming by day
 - 2026-12-02 09:17 | main | CLAUDE.md: new rule, unpublished work on next also pushes its HANDOFF/BACKLOG changes to main
 - 2026-12-02 11:44 | main | HANDOFF: Pattern View plan and decisions (5th tab; Clear all unchanged)
+- 2026-12-02 11:47 | next | Pattern View step 1: data layer (patRange, patRecs, patKey, patData) in app.js; no UI yet

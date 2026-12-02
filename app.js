@@ -1416,6 +1416,74 @@ function guideHTML(){
   ];
   return '<div class="oblk guide"><h4>User guide</h4>'+g.map(function(x){return '<details><summary>'+esc(x[0])+'</summary><div class="gbody">'+x[1]+'</div></details>'}).join('')+'</div>';
 }
+/* ---------- Pattern View data ---------- */
+var PMEAS=[['spend','Spending'],['time','Time'],['done','To dos done']];
+var PPER=[['week','Week'],['month','Month'],['q','3 months'],['year','Year']];
+/* a period stepped back off times (0 = current); weeks start Sunday like the calendar. Buckets feed the trend chart. */
+function patRange(per,off){
+  off=off||0;var t=parse(todayStr()),from,to,b=[],lbl,i,d;
+  function mon(y,m){var a=new Date(y,m,1);return {from:ymd(a),to:ymd(new Date(a.getFullYear(),a.getMonth()+1,0))}}
+  if(per==='week'){
+    from=addDays(todayStr(),-t.getDay()-7*off);to=addDays(from,6);
+    for(i=0;i<7;i++){d=addDays(from,i);b.push({from:d,to:d,label:parse(d).toLocaleDateString('en-US',{weekday:'narrow'})})}
+    lbl=short(from)+' – '+short(to);
+  }else if(per==='month'){
+    var r=mon(t.getFullYear(),t.getMonth()-off);from=r.from;to=r.to;
+    d=from;while(d<=to){var e=addDays(d,6-parse(d).getDay());if(e>to)e=to;b.push({from:d,to:e,label:short(d)});d=addDays(e,1)}
+    lbl=parse(from).toLocaleDateString('en-US',{month:'long',year:'numeric'});
+  }else{
+    var n=per==='year'?12:3,y=per==='year'?t.getFullYear()-off:t.getFullYear(),m0=per==='year'?0:t.getMonth()-2-3*off;
+    for(i=0;i<n;i++){var mr=mon(y,m0+i);b.push({from:mr.from,to:mr.to,label:parse(mr.from).toLocaleDateString('en-US',{month:per==='year'?'narrow':'short'})})}
+    from=b[0].from;to=b[n-1].to;
+    lbl=per==='year'?String(y):monthLabel(from)+' – '+monthLabel(to);
+  }
+  return {per:per,off:off,from:from,to:to,label:lbl,buckets:b,days:diffDays(to,from)+1};
+}
+/* every record for a measure as {date,v,catId,projId}; spending in dollars (money out only), time in minutes, done to dos count 1 each */
+function patRecs(meas){
+  if(meas==='spend')return state.txns.filter(function(x){return x.type==='out'&&x.date}).map(function(x){return {date:x.date,v:x.amount,catId:x.catId,projId:x.projId}});
+  if(meas==='time')return state.times.filter(function(r){return r.date}).map(function(r){return {date:r.date,v:r.ms/60000,catId:r.catId,projId:r.projId}});
+  return state.tasks.filter(function(x){return x.done&&x.doneAt}).map(function(x){return {date:x.doneAt,v:1,catId:x.catId,projId:x.projId}});
+}
+/* group key: category id, or the top-level project (or, inside parent, the parent's direct child or the parent itself); '' = none */
+function patKey(r,by,parent){
+  if(by==='cat')return catOf(r.catId)?r.catId:'';
+  var p=projOf(r.projId),g=0;if(!p)return '';
+  if(parent){while(p&&p.id!==parent&&p.parentId!==parent&&g++<20)p=projOf(p.parentId);return p?p.id:''}
+  while(p&&projOf(p.parentId)&&g++<20)p=projOf(p.parentId);
+  return p?p.id:'';
+}
+function patLabel(k,by,parent){
+  if(!k)return by==='cat'?'No category':'No project';
+  if(by==='cat')return catName(k);
+  return k===parent?projOf(k).name+' (itself)':projOf(k).name;
+}
+/* everything Pattern View draws. o: {meas,by,per,off,parent,focus}; focus limits the trend to one group key */
+function patData(o){
+  var rg=patRange(o.per,o.off),pv=patRange(o.per,(o.off||0)+1),by=o.by||'cat',parent=by==='proj'&&o.parent&&projOf(o.parent)?o.parent:null;
+  var recs=patRecs(o.meas);
+  if(parent){var ds=projDesc(parent);recs=recs.filter(function(r){return ds.indexOf(r.projId)>=0})}
+  var g={},total=0,prevTotal=0;
+  function grp(k){return g[k]||(g[k]={key:k,label:patLabel(k,by,parent),v:0,prev:0,n:0})}
+  recs.forEach(function(r){
+    if(r.date>=rg.from&&r.date<=rg.to){var x=grp(patKey(r,by,parent));x.v+=r.v;x.n++;total+=r.v}
+    else if(r.date>=pv.from&&r.date<=pv.to){grp(patKey(r,by,parent)).prev+=r.v;prevTotal+=r.v}
+  });
+  var scale={week:7/30.44,month:1,q:3,year:12}[o.per]||1;
+  var rows=Object.keys(g).map(function(k){
+    var x=g[k];x.share=total?x.v/total:0;
+    if(o.meas==='spend'&&by==='cat'&&k){var c=catOf(k);if(c&&c.budget>0)x.budget=r2(c.budget*scale)}
+    if(by==='proj'&&k&&k!==parent)x.kids=state.projects.some(function(p){return p.parentId===k});
+    return x;
+  }).filter(function(x){return x.v||x.prev}).sort(function(a,b){return b.v-a.v||b.prev-a.prev||(a.key?0:1)-(b.key?0:1)});
+  var focus=o.focus!=null&&g[o.focus]?o.focus:null;
+  var trend=rg.buckets.map(function(bk){
+    var v=0;recs.forEach(function(r){if(r.date>=bk.from&&r.date<=bk.to&&(focus===null||patKey(r,by,parent)===focus))v+=r.v});
+    return {label:bk.label,from:bk.from,to:bk.to,v:v};
+  });
+  var elapsed=rg.to>todayStr()?Math.max(1,diffDays(todayStr(),rg.from)+1):rg.days;
+  return {range:rg,prevRange:pv,meas:o.meas,by:by,parent:parent,focus:focus,total:total,prevTotal:prevTotal,perDay:total/elapsed,elapsed:elapsed,rows:rows,trend:trend};
+}
 /* done to dos and logged time for a category or project; match(x) tests catId/projId */
 function trackSub(match){
   var d=state.tasks.filter(function(t){return t.done&&match(t)}).length;
