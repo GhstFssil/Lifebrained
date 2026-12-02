@@ -10,12 +10,13 @@ Lifebrained: one phone-first place for to dos, money and calendar, synced per pe
 - 2026-12-01: backlog reviewed (nothing stale); docs cleaned up. `edit-entries` (already merged) still needs deleting on GitHub: the sandbox may not delete branches.
 
 ## In progress
-- Nothing.
+- Pattern View planned, not started: Spending / Time logged / To dos done, by category or project (sub-projects roll up and can be expanded), for a week, month, 3 months or year with arrows to step through periods. Charts: breakdown bars (with change from the previous period and the budget line), trend columns (tap a bar to filter), totals strip. Plain SVG, no library. Steps: data layer; breakdown and totals; trend and tap-to-filter; To dos done and project drill-down; then the 390px check. Ships as v5.
 
 ## Decisions
 - Repo is private. Supabase "Confirm email" is off.
 - Ship only when Ricky asks. Every push to `main` except a docs-only one bumps `APP_VERSION` and `CACHE`; the release workflow makes the `vN` tag (CLAUDE.md, Shipping).
 - Netlify auto publishing is stopped: pushes to `main` build but go live only when Ricky presses Publish deploy. May move to a `release` production branch later.
+- Pattern View is a 5th bottom tab. "Clear all" in Logs stays as is (cleared to dos drop out of the To dos done charts).
 - User guide wording (`guideHTML()` in app.js) is a first draft; Ricky may send edits.
 
 ## Next steps
