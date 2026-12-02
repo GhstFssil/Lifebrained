@@ -14,6 +14,7 @@ Don't edit this file without Ricky's approval. Keep it under ~25 lines of rules.
 ## Docs
 - Stable project facts live in ARCHITECTURE.md, not in conversation. Read only the section you need.
 - HANDOFF.md (repo root; overwrite each time; Goal, Done, In progress, Decisions, Next steps, Gotchas; under 40 lines): update after each completed step or major decision. If the session gets long, off-topic or cluttered, say so in one line, update HANDOFF.md first, then recommend a fresh session.
+- When a session ends with unpublished work on `next`, also push its HANDOFF.md and BACKLOG.md changes to `main` (docs-only push).
 - BACKLOG.md: either of us logs bugs and ideas as `- [ ] (who, YYYY-MM-DD) text`. Don't act on entries unasked. Delete an entry when it's done.
 - HISTORY.md: append-only record of every change since 2026-11-20. In the same commit as each change, add one line: `echo '- YYYY-MM-DD HH:MM | branch or version | what changed' >> HISTORY.md` (America/Chicago time). Never edit or delete earlier lines (correct with a new line). It is long, so don't read it unless Ricky asks.
 

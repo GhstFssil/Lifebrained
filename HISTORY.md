@@ -27,3 +27,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-01 21:00 | next | finished to dos keep category/project tracking (Organize: done count, time logged; time entries store catId/projId/taskId, older matched by title); bills repeat monthly, weekly or yearly every N; bill sheet title 'New bill'
 - 2026-12-02 09:15 | next | To dos Upcoming section split into one group per day (date heading and count)
 - 2026-12-02 09:15 | v4 | Version 4: bumped APP_VERSION and CACHE; publishes finished to dos tracking, weekly/monthly/yearly bills, Upcoming by day
+- 2026-12-02 09:17 | main | CLAUDE.md: new rule, unpublished work on next also pushes its HANDOFF/BACKLOG changes to main
