@@ -214,7 +214,8 @@ var PENDING={},SEL=null,KIDS={},drag=null;
 (function(){var d=new Date();calY=d.getFullYear();calM=d.getMonth()})();
 function loadUI(){try{var u=JSON.parse(localStorage.getItem(LSUI)||'{}');if(u&&typeof u==='object')return u}catch(e){}return {}}
 var ui=Object.assign({tf:'open',sort:'due',msub:'overview',logSort:'new',open:{},flt:null},loadUI());
-ui.pat=Object.assign({meas:'spend',by:'cat',per:'month'},ui.pat);ui.pat.off=0;
+ui.pat=Object.assign({meas:'spend',by:'cat',per:'month'},ui.pat);ui.pat.off=0;ui.pat.focus=null;
+var PSEL=null; /* tapped trend column (index), cleared when the view changes */
 if(!ui.open||typeof ui.open!=='object')ui.open={};
 function emptyFlt(){return {due:[],dur:[],cat:[],proj:[],mode:'show'}}
 if(!ui.flt||typeof ui.flt!=='object')ui.flt=emptyFlt();
@@ -1343,10 +1344,35 @@ function render(){
 /* ---------- Pattern View ---------- */
 function patFmt(meas,v){if(meas==='spend')return money(v);if(meas==='time')return fmtMins(v);var n=Math.round(v*10)/10;return n+(meas==='done'?(n===1?' to do':' to dos'):'')}
 function patChange(cur,prev){
-  if(!prev)return cur?'New this period':'No change';
+  if(!prev)return cur?'New':'No change';
   var pc=Math.round((cur-prev)/prev*100);
   return pc===0?'Same as before':(pc>0?'▲ ':'▼ ')+Math.abs(pc)+'%';
 }
+/* a round axis top a little above v */
+function niceMax(v){if(v<=0)return 1;var e=Math.pow(10,Math.floor(Math.log10(v))),f=v/e;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e}
+/* column chart of D.trend (single series). Tap a column to read its value in the caption; future columns are left empty. */
+function patTrend(D,m){
+  var T=D.trend,n=T.length,W=358,H=150,L=44,R=6,TOP=8,B=22,pw=W-L-R,ph=H-TOP-B,today=todayStr();
+  var max=niceMax(Math.max.apply(null,T.map(function(t){return t.v}))),slot=pw/n,bw=Math.min(28,slot*0.62),y0=TOP+ph;
+  var fl=D.focus===null?'':' — '+patLabel(D.focus,D.by,D.parent);
+  var h='<section class="blk"><h2>Over time'+esc(fl)+(D.focus!==null?'<button data-act="pfocus" data-k="'+esc(D.focus)+'">Show all</button>':'')+'</h2><div class="list ptrend">';
+  var svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc('Column chart of '+PMEAS.filter(function(x){return x[0]===m})[0][1].toLowerCase()+fl+' for '+D.range.label)+'">';
+  [0,.5,1].forEach(function(f){var y=(y0-ph*f).toFixed(1),v=max*f;
+    svg+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" class="'+(f?'pgrid':'pbase')+'"/><text x="'+(L-6)+'" y="'+(Number(y)+4)+'" text-anchor="end" class="ptick">'+esc(patAxis(m,v))+'</text>'});
+  T.forEach(function(t,i){
+    var cx=L+slot*i+slot/2,bh=t.v?Math.max(2,t.v/max*ph):0,x=cx-bw/2,y=y0-bh,fut=t.from>today,sel=PSEL===i;
+    var r=Math.min(4,bw/2,bh);
+    if(bh)svg+='<path class="pcol'+(PSEL!==null&&!sel?' dim':'')+'" d="M'+x.toFixed(1)+' '+y0+'V'+(y+r).toFixed(1)+'Q'+x.toFixed(1)+' '+y.toFixed(1)+' '+(x+r).toFixed(1)+' '+y.toFixed(1)+'H'+(x+bw-r).toFixed(1)+'Q'+(x+bw).toFixed(1)+' '+y.toFixed(1)+' '+(x+bw).toFixed(1)+' '+(y+r).toFixed(1)+'V'+y0+'Z"/>';
+    if(n<=12||i%2===0)svg+='<text x="'+cx.toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle" class="ptick'+(sel?' on':'')+'">'+esc(t.label)+'</text>';
+    if(!fut)svg+='<rect class="phit" data-act="pcol" data-i="'+i+'" x="'+(L+slot*i).toFixed(1)+'" y="'+TOP+'" width="'+slot.toFixed(1)+'" height="'+(ph+B)+'"><title>'+esc(patSpan(t)+': '+patFmt(m,t.v))+'</title></rect>';
+  });
+  svg+='</svg>';
+  var cap=PSEL!==null&&T[PSEL]?'<b>'+esc(patSpan(T[PSEL]))+'</b> '+esc(patFmt(m,T[PSEL].v)):'Tap a column to see its amount.';
+  return h+svg+'<p class="pcap" aria-live="polite">'+cap+'</p></div></section>';
+}
+function patSpan(t){if(t.from===t.to)return parse(t.from).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+  var a=parse(t.from),b=parse(t.to);if(a.getDate()===1&&ymd(new Date(b.getFullYear(),b.getMonth()+1,0))===t.to&&a.getMonth()===b.getMonth())return monthLabel(t.from);return short(t.from)+' – '+short(t.to)}
+function patAxis(m,v){if(m==='spend')return v>=1000?'$'+(Math.round(v/100)/10)+'k':'$'+Math.round(v);if(m==='time')return v>=60?(Math.round(v/6)/10)+'h':Math.round(v)+'m';return String(Math.round(v*10)/10)}
 function viewPatterns(){
   var P=ui.pat,D=patData(P),m=P.meas;
   var h='<div class="seg" role="group" aria-label="Measure">'+PMEAS.map(function(x){return '<button data-act="pmeas" data-v="'+x[0]+'" aria-pressed="'+(m===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>';
@@ -1358,6 +1384,7 @@ function viewPatterns(){
   h+='<div class="ptiles"><div class="ptile"><span class="pk">Total</span><span class="pv">'+esc(patFmt(m,D.total))+'</span><span class="ps">'+(function(){var n=D.rows.reduce(function(a,r){return a+r.n},0);return n+' '+(m==='time'?(n===1?'timer':'timers'):m==='done'?'finished':(n===1?'entry':'entries'))})()+'</span></div>'+
     '<div class="ptile"><span class="pk">Vs last '+({week:'week',month:'month',q:'3 months',year:'year'}[P.per])+'</span><span class="pv">'+esc(patChange(D.total,D.prevTotal))+'</span><span class="ps">'+esc(patFmt(m,D.prevTotal))+' then</span></div>'+
     '<div class="ptile"><span class="pk">Average</span><span class="pv">'+esc(patFmt(m==='done'?'n':m,avg))+'</span><span class="ps">'+avgLbl+(D.range.off===0&&D.elapsed<D.range.days?' so far':'')+'</span></div></div>';
+  h+=patTrend(D,m);
   h+='<section class="blk"><h2>'+(D.by==='cat'?'By category':'By project')+'</h2>';
   if(!D.rows.length){
     var none={spend:'No spending logged',time:'No time logged',done:'No to dos finished'}[m];
@@ -1367,9 +1394,10 @@ function viewPatterns(){
   h+='<ul class="list pbars">'+D.rows.map(function(r){
     var w=r.v/max*100,bud=r.budget?'<span class="pbud" style="left:'+(r.budget/max*100).toFixed(2)+'%" title="Budget '+esc(money(r.budget))+'"></span>':'';
     var sub=Math.round(r.share*100)+'% of total · '+(r.prev||r.v?'last time '+patFmt(m,r.prev):'')+(r.budget?(r.v>r.budget?' · over budget of ':' · budget ')+money(r.budget):'');
-    return '<li class="prow"><div class="ptop"><span class="pn">'+esc(r.label)+'</span><span class="pval">'+esc(patFmt(m,r.v))+'</span></div>'+
+    var on=D.focus===r.key;
+    return '<li class="prow"><button class="pbtn" data-act="pfocus" data-k="'+esc(r.key)+'" aria-pressed="'+on+'" aria-label="'+esc(r.label+', '+patFmt(m,r.v)+(on?'. Showing in the chart. Tap to show all':'. Tap to show in the chart'))+'"><div class="ptop"><span class="pn">'+esc(r.label)+'</span><span class="pval">'+esc(patFmt(m,r.v))+'</span></div>'+
       '<div class="ptrack" aria-hidden="true"><span class="pfill'+(r.budget&&r.v>r.budget?' over':'')+'" style="width:'+(r.v?Math.max(w,1.5).toFixed(2):0)+'%"></span>'+bud+'</div>'+
-      '<div class="sub">'+esc(sub)+'</div></li>';
+      '<div class="sub">'+esc(sub)+'</div></button></li>';
   }).join('')+'</ul></section>';
   return h;
 }
@@ -2187,9 +2215,11 @@ document.addEventListener('click',function(e){
   if(a==='importData'){var fi=$('#f-import');if(fi){fi.value='';fi.click()}return}
   if(a==='restoreYes'){restoreBackup();return}
   if(a==='delContrib'){var g=byId(state.goals,sheet&&sheet.id);if(g){g.contribs=g.contribs.filter(function(c){return c.id!==id});persist();render();renderSheet()}return}
-  if(a==='pmeas'){ui.pat.meas=d.v;saveUI();render();return}
-  if(a==='pper'){ui.pat.per=d.v;ui.pat.off=0;saveUI();render();return}
-  if(a==='pstep'){ui.pat.off=Math.max(0,ui.pat.off+Number(d.d));render();return}
+  if(a==='pmeas'){ui.pat.meas=d.v;ui.pat.focus=null;PSEL=null;saveUI();render();return}
+  if(a==='pper'){ui.pat.per=d.v;ui.pat.off=0;PSEL=null;saveUI();render();return}
+  if(a==='pstep'){ui.pat.off=Math.max(0,ui.pat.off+Number(d.d));PSEL=null;render();return}
+  if(a==='pfocus'){ui.pat.focus=ui.pat.focus===d.k?null:d.k;PSEL=null;render();return}
+  if(a==='pcol'){var ci=Number(d.i);PSEL=PSEL===ci?null:ci;render();return}
   if(a==='msub'){ui.msub=d.s;saveUI();render();return}
   if(a==='tlsel'){var was=b.classList.contains('sel');document.querySelectorAll('.tbk.sel').forEach(function(x){x.classList.remove('sel')});if(!was)b.classList.add('sel');return}
   if(a==='filter'){openSheet('filter',{f:JSON.parse(JSON.stringify(ui.flt))});return}
@@ -2289,7 +2319,7 @@ document.addEventListener('change',function(e){
   var tg=e.target,id=tg.id;
   if(id==='f-import'){if(tg.files&&tg.files[0])readBackup(tg.files[0]);return}
   if(tg.dataset&&tg.dataset.change==='sort'){ui.sort=tg.value;saveUI();render();return}
-  if(tg.dataset&&tg.dataset.change==='pby'){ui.pat.by=tg.value==='proj'?'proj':'cat';saveUI();render();return}
+  if(tg.dataset&&tg.dataset.change==='pby'){ui.pat.by=tg.value==='proj'?'proj':'cat';ui.pat.focus=null;PSEL=null;saveUI();render();return}
   if(tg.dataset&&tg.dataset.change==='logSort'){ui.logSort=tg.value;saveUI();render();return}
   if(id==='f-winu'||id==='f-winn'||id==='f-wind'){
     var w=state.settings.planWin;

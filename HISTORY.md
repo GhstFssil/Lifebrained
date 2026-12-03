@@ -31,3 +31,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-02 11:44 | main | HANDOFF: Pattern View plan and decisions (5th tab; Clear all unchanged)
 - 2026-12-02 11:47 | next | Pattern View step 1: data layer (patRange, patRecs, patKey, patData) in app.js; no UI yet
 - 2026-12-02 11:51 | next | Pattern View step 2: Patterns tab (5th), measure/period/group controls, prev/next period, totals tiles, breakdown bars with budget marker
+- 2026-12-03 09:20 | next | Pattern View step 3: Over time column chart (tap a column for its amount), tap a breakdown row to show only it in the chart
