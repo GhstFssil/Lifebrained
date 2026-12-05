@@ -5,12 +5,12 @@ Last updated 2026-12-02. Overwrite each time; keep under 40 lines. Change record
 Lifebrained: one phone-first place for to dos, money and calendar, synced per person through Supabase accounts. Never assume for Ricky (bills paid / income received only when he confirms).
 
 ## Done
-- Shipped 0.1 to 0.5, then versions 1 to 3 (0.4 = Supabase accounts, sync, cloud backups; 0.5 = edit events, money entries, regular events; 1 = user guide in Settings; 2 = Look ahead expected income, supertask schedule blocks; 3 = expected income in "Accounts after planned" on Plans and Overview; 4 = finished to dos keep counting for category/project, bills repeat weekly/monthly/yearly, To dos Upcoming grouped per day).
+- Shipped 0.1 to 0.5, then versions 1 to 3 (0.4 = Supabase accounts, sync, cloud backups; 0.5 = edit events, money entries, regular events; 1 = user guide in Settings; 2 = Look ahead expected income, supertask schedule blocks; 3 = expected income in "Accounts after planned" on Plans and Overview; 4 = finished to dos keep counting for category/project, bills repeat weekly/monthly/yearly, To dos Upcoming grouped per day; 5 = Pattern View tab (`viewPatterns`, `patTrend`, `patData`) and week-start setting (`state.settings.weekStart`, `wk0()`/`wkOrder()`/`wkLead()`; weekly bills and paydays keep their own weekday)).
 - v4 details: finished to dos keep counting for their category and project (Organize shows done count and time logged; time entries now store catId/projId/taskId, older ones matched by title). Bills repeat monthly, weekly or yearly, every N (`b.freq`, `b.every`, `b.start`; monthly keys stay 'YYYY-MM', weekly/yearly keys are the due date; `billOccs()` is the one place that lists due dates).
 - 2026-12-01: backlog reviewed (nothing stale); docs cleaned up. `edit-entries` (already merged) still needs deleting on GitHub: the sandbox may not delete branches.
 
 ## In progress
-- Pattern View and the week-start setting are finished on `next` and not published; they ship as v5 when Ricky says so. Pattern View is a 5th tab (`viewPatterns`, `patTrend`, `patData` in app.js): Spending / Time / To dos done by category or project, for a week, month, 3 months or year, with › to open sub-projects. Week start is `state.settings.weekStart` (0 = Sunday) under Settings > Calendar; it's used via `wk0()`, `wkOrder()` and `wkLead()` in the calendar, weekday pickers and Pattern View. Weekly bills and paydays keep their own weekday. User guide updated.
+- Nothing.
 
 ## Decisions
 - Repo is private. Supabase "Confirm email" is off.
@@ -21,11 +21,11 @@ Lifebrained: one phone-first place for to dos, money and calendar, synced per pe
 
 ## Next steps
 1. Ricky: delete the `edit-entries` branch on GitHub (Branches page).
-2. Ricky: say when to publish v5 (Pattern View + week start).
+2. Ricky: press Publish deploy on Netlify for v5, then try the Patterns tab and Settings > Calendar > Week starts on.
 3. Backlog has 1 open item (BACKLOG.md); work on them only when Ricky asks.
 
 ## Gotchas
-- Version is 4; the next non-docs push to `main` makes it 5.
+- Version is 5; the next non-docs push to `main` makes it 6.
 - Done counts come from to dos still in the list: "Clear finished" removes them from the count (logged time stays).
 - Real Supabase sign-in, sync and backup restore verified; the two-device conflict prompt is untested.
 - iPhone never updates the icon of an app already on the home screen.

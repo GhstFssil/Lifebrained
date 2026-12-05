@@ -35,3 +35,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-04 19:16 | next | Pattern View step 4: open a project's sub-projects (› button, path above the tiles scopes the whole view); To dos done and Time checked
 - 2026-12-04 19:18 | next | Week-start setting (Settings > Calendar) used by the calendar grid, weekday pickers and Pattern View weeks; user guide covers Patterns and week start; Pattern View backlog entry removed
 - 2026-12-04 19:18 | main | Docs: HANDOFF/BACKLOG synced from next (Pattern View and week start waiting for v5)
+- 2026-12-04 19:33 | v5 | Version 5: bumped APP_VERSION and CACHE; publishes Pattern View and the week-start setting
