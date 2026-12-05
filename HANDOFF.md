@@ -10,8 +10,7 @@ Lifebrained: one phone-first place for to dos, money and calendar, synced per pe
 - 2026-12-01: backlog reviewed (nothing stale); docs cleaned up. `edit-entries` (already merged) still needs deleting on GitHub: the sandbox may not delete branches.
 
 ## In progress
-- Pattern View planned, not started: Spending / Time logged / To dos done, by category or project (sub-projects roll up and can be expanded), for a week, month, 3 months or year with arrows to step through periods. Charts: breakdown bars (with change from the previous period and the budget line), trend columns (tap a bar to filter), totals strip. Plain SVG, no library. Steps: data layer (done on `next`: `patData()` in app.js returns totals, rows and trend; weeks start Sunday; week budget = monthly x 7/30.44); breakdown and totals (done on `next`: `viewPatterns()`); trend and tap-to-filter (done on `next`: `patTrend()`; focus and tapped column are not saved); To dos done and project drill-down (done on `next`; `ui.pat.parent`, not saved); then the 390px check; then a week-start setting. Ships as v5.
-- Week-start setting (Ricky asked 2026-12-02): `state.settings.weekStart` (0 = Sunday, the default), in Settings. Use it in the calendar grid and its weekday header, the weekday chips (repeat days, regular events, weekly payday), and Pattern View weeks (`patRange`). Weekly bills and paydays keep their own weekday.
+- Pattern View and the week-start setting are finished on `next` and not published; they ship as v5 when Ricky says so. Pattern View is a 5th tab (`viewPatterns`, `patTrend`, `patData` in app.js): Spending / Time / To dos done by category or project, for a week, month, 3 months or year, with › to open sub-projects. Week start is `state.settings.weekStart` (0 = Sunday) under Settings > Calendar; it's used via `wk0()`, `wkOrder()` and `wkLead()` in the calendar, weekday pickers and Pattern View. Weekly bills and paydays keep their own weekday. User guide updated.
 
 ## Decisions
 - Repo is private. Supabase "Confirm email" is off.
@@ -22,8 +21,8 @@ Lifebrained: one phone-first place for to dos, money and calendar, synced per pe
 
 ## Next steps
 1. Ricky: delete the `edit-entries` branch on GitHub (Branches page).
-2. Ricky: press Publish deploy on Netlify for v4, then check To dos > Upcoming (per-day groups), a weekly bill, and Organize counts.
-3. Backlog has 2 open items (BACKLOG.md); work on them only when Ricky asks.
+2. Ricky: say when to publish v5 (Pattern View + week start).
+3. Backlog has 1 open item (BACKLOG.md); work on them only when Ricky asks.
 
 ## Gotchas
 - Version is 4; the next non-docs push to `main` makes it 5.
