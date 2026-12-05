@@ -15,7 +15,7 @@
 ## Data
 - All data is one JSON `state` object in localStorage key `life-app-state-v1`. Never rename it. `normalize()` upgrades older data; upgrades must be additive.
 - Other keys: `life-app-tab`, `lifebrained-ui`, `lifebrained-sync` (sync meta), `lifebrained-supabase` (URL/key entered in-app), `lifebrained-auth` (Supabase session).
-- Saved data belongs to the site's address, so always deploy to the same Netlify site.
+- Saved data belongs to the site's address, so keep serving it at https://lifebrained.theunassumingtavern.dev.
 
 ## Backend (Supabase)
 - Email + password accounts; each person sees only their own rows (row-level security).
@@ -25,7 +25,7 @@
 - Only the publishable key belongs in the repo.
 
 ## Deploy
-Netlify builds the repo root from `main` (no build command). Auto publishing is off: a push goes live only when Ricky presses Publish deploy. `.github/workflows/release.yml` also publishes a `vN` release (N = `APP_VERSION`) with the app zip and `supabase-setup.sql` on every non-docs push to `main`; docs-only pushes make none. Branches: `next` (all agent work), `main` (published versions). Release steps are in CLAUDE.md.
+GitHub Pages serves `main` from the repo root at https://lifebrained.theunassumingtavern.dev (custom domain in Settings > Pages and in `CNAME`); a push to `main` goes live. Netlify is no longer used. `.github/workflows/release.yml` also publishes a `vN` release (N = `APP_VERSION`) with the app zip and `supabase-setup.sql` (an archive copy) on every push to `main` that changes the app; docs, tests and tools pushes make none. Branches: `next` (all agent work), `main` (published versions). Release steps are in CLAUDE.md.
 
 ## Run and test
 No test folder. After a change, run the quick targeted check in CLAUDE.md (headless Chromium at 390px). Sync is tested only against a mock Supabase server.
