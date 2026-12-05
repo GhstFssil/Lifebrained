@@ -36,3 +36,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-04 19:18 | next | Week-start setting (Settings > Calendar) used by the calendar grid, weekday pickers and Pattern View weeks; user guide covers Patterns and week start; Pattern View backlog entry removed
 - 2026-12-04 19:18 | main | Docs: HANDOFF/BACKLOG synced from next (Pattern View and week start waiting for v5)
 - 2026-12-04 19:33 | v5 | Version 5: bumped APP_VERSION and CACHE; publishes Pattern View and the week-start setting
+- 2026-12-04 19:56 | main (docs) | Docs consistency pass (Ricky approved): CLAUDE.md Shipping aligned across repos (release-only bumps, one docs-only list, no tags, end-of-session docs push, cloud-session branches, HISTORY format, read HANDOFF first); stale/Netlify wording fixed in README/ARCHITECTURE/HANDOFF

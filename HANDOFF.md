@@ -1,12 +1,13 @@
 # Handoff
-Last updated 2026-12-02. Overwrite each time; keep under 40 lines. Change record: HISTORY.md (don't read unless asked).
+Last updated 2026-12-04 (docs consistency pass). Overwrite each time; keep under 40 lines. Change record: HISTORY.md (don't read unless asked).
 
 ## Goal
 Lifebrained: one phone-first place for to dos, money and calendar, synced per person through Supabase accounts. Never assume for Ricky (bills paid / income received only when he confirms).
 
 ## Done
-- Shipped 0.1 to 0.5, then versions 1 to 3 (0.4 = Supabase accounts, sync, cloud backups; 0.5 = edit events, money entries, regular events; 1 = user guide in Settings; 2 = Look ahead expected income, supertask schedule blocks; 3 = expected income in "Accounts after planned" on Plans and Overview; 4 = finished to dos keep counting for category/project, bills repeat weekly/monthly/yearly, To dos Upcoming grouped per day; 5 = Pattern View tab (`viewPatterns`, `patTrend`, `patData`) and week-start setting (`state.settings.weekStart`, `wk0()`/`wkOrder()`/`wkLead()`; weekly bills and paydays keep their own weekday)).
+- Shipped 0.1 to 0.5, then versions 1 to 5 (0.4 = Supabase accounts, sync, cloud backups; 0.5 = edit events, money entries, regular events; 1 = user guide in Settings; 2 = Look ahead expected income, supertask schedule blocks; 3 = expected income in "Accounts after planned" on Plans and Overview; 4 = finished to dos keep counting for category/project, bills repeat weekly/monthly/yearly, To dos Upcoming grouped per day; 5 = Pattern View tab (`viewPatterns`, `patTrend`, `patData`) and week-start setting (`state.settings.weekStart`, `wk0()`/`wkOrder()`/`wkLead()`; weekly bills and paydays keep their own weekday)).
 - v4 details: finished to dos keep counting for their category and project (Organize shows done count and time logged; time entries now store catId/projId/taskId, older ones matched by title). Bills repeat monthly, weekly or yearly, every N (`b.freq`, `b.every`, `b.start`; monthly keys stay 'YYYY-MM', weekly/yearly keys are the due date; `billOccs()` is the one place that lists due dates).
+- 2026-12-04: docs consistency pass across the four repos: Netlify removed (site is GitHub Pages at https://lifebrained.theunassumingtavern.dev), shared Shipping rules in CLAUDE.md (Ricky approved).
 - 2026-12-01: backlog reviewed (nothing stale); docs cleaned up. `edit-entries` (already merged) still needs deleting on GitHub: the sandbox may not delete branches.
 
 ## In progress
@@ -15,13 +16,13 @@ Lifebrained: one phone-first place for to dos, money and calendar, synced per pe
 ## Decisions
 - Repo is private. Supabase "Confirm email" is off.
 - Ship only when Ricky asks. Every push to `main` except a docs-only one bumps `APP_VERSION` and `CACHE`; the release workflow makes the `vN` tag (CLAUDE.md, Shipping).
-- Netlify auto publishing is stopped: pushes to `main` build but go live only when Ricky presses Publish deploy. May move to a `release` production branch later.
+- Hosted on GitHub Pages from `main` (`CNAME`); Netlify is no longer used. A push to `main` goes live.
 - Pattern View is a 5th bottom tab. "Clear all" in Logs stays as is (cleared to dos drop out of the To dos done charts).
 - User guide wording (`guideHTML()` in app.js) is a first draft; Ricky may send edits.
 
 ## Next steps
 1. Ricky: delete the `edit-entries` branch on GitHub (Branches page).
-2. Ricky: press Publish deploy on Netlify for v5, then try the Patterns tab and Settings > Calendar > Week starts on.
+2. Ricky: try the Patterns tab and Settings > Calendar > Week starts on.
 3. Backlog has 1 open item (BACKLOG.md); work on them only when Ricky asks.
 
 ## Gotchas
@@ -29,6 +30,6 @@ Lifebrained: one phone-first place for to dos, money and calendar, synced per pe
 - Done counts come from to dos still in the list: "Clear finished" removes them from the count (logged time stays).
 - Real Supabase sign-in, sync and backup restore verified; the two-device conflict prompt is untested.
 - iPhone never updates the icon of an app already on the home screen.
-- Netlify team protection once blocked the icon fetch; site is now public. Check Visitor access if assets ever 302 to a Netlify login.
+- Data saved on a device only (no account) stays with the old Netlify address; export a Backup file there and restore it on the Pages address.
 - Password-reset emails open in Safari, not the home-screen app.
 - `vendor/591.supabase.js` is a lazy chunk loaded by `supabase.js`, not dead code: keep it.

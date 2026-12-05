@@ -12,26 +12,27 @@ Don't edit this file without Ricky's approval. Keep it under ~25 lines of rules.
 - When a task is done, say so and suggest continuing here or starting fresh.
 
 ## Docs
-- Stable project facts live in ARCHITECTURE.md, not in conversation. Read only the section you need.
+- Read HANDOFF.md first for the current state. Stable project facts live in ARCHITECTURE.md, not in conversation. Read only the section you need.
 - HANDOFF.md (repo root; overwrite each time; Goal, Done, In progress, Decisions, Next steps, Gotchas; under 40 lines): update after each completed step or major decision. If the session gets long, off-topic or cluttered, say so in one line, update HANDOFF.md first, then recommend a fresh session.
-- When a session ends with unpublished work on `next`, also push its HANDOFF.md and BACKLOG.md changes to `main` (docs-only push).
 - BACKLOG.md: either of us logs bugs and ideas as `- [ ] (who, YYYY-MM-DD) text`. Don't act on entries unasked. Delete an entry when it's done.
-- HISTORY.md: append-only record of every change since 2026-11-20. In the same commit as each change, add one line: `echo '- YYYY-MM-DD HH:MM | branch or version | what changed' >> HISTORY.md` (America/Chicago time). Never edit or delete earlier lines (correct with a new line). It is long, so don't read it unless Ricky asks.
+- HISTORY.md: append-only record of every change since 2026-11-20. In the same commit as each change, add one line: `echo '- YYYY-MM-DD HH:MM | branch or version | what changed (and why, briefly)' >> HISTORY.md` (America/Chicago time). Never edit or delete earlier lines (correct with a new line). It is long, so don't read it unless Ricky asks.
 
 ## Testing
-- After a change, run only the quick targeted check (headless Chromium at 390px, light and dark for UI changes); show failures only. Ask before the full suite, profiling or any broad sweep.
+- After a change, run only the quick targeted check (headless Chromium at 390px, light and dark for UI changes); show failures only. Ask before profiling or any broad sweep.
 - Sync can only be tested against a mock Supabase server (sandbox can't reach the real one).
 
 ## Project
-- Static PWA, no build step, plain JS. Netlify builds the same site from `main`; it goes live only when Ricky presses Publish deploy. Saved data belongs to the site's address.
+- Static PWA, no build step, plain JS. GitHub Pages serves `main` at https://lifebrained.theunassumingtavern.dev (`CNAME`): a push to `main` publishes the live site, so only docs-only pushes go there without Ricky saying so. Saved data belongs to the site's address.
+- `supabase-setup.sql` is safe to re-run. When it changes, tell Ricky whether he must re-run it in the Supabase SQL editor.
 - Never rename localStorage key `life-app-state-v1`. Upgrades in `normalize()` (app.js) must be additive.
 - Never assume for Ricky: bills count as paid and income as received only when he confirms.
 - Only the publishable Supabase key may go in `config.js`. Never the secret/service_role key.
 
 ## Shipping
-- Interactive work goes on `next`; agents never work on `main`. Publish only when Ricky says so: merge `main` into `next`, bump the version (unless docs-only), then push `next` to `main`. `.github/workflows/release.yml` makes the `vN` release (tag, zip, SQL) from that push; never push tags yourself. Ricky handles Netlify himself. Never give Ricky zips or artifacts unless he asks.
-- By default, every push to `main` that isn't docs-only bumps `APP_VERSION` (app.js) to the next whole number and `CACHE` (sw.js) with it, in that same push, unless Ricky says otherwise. The next such push makes it 1 (0.5 -> 1, `lifebrained-v0.5` -> `lifebrained-v1`), then 2, 3 and so on.
-- Docs-only pushes (only `.md` files) never change the version unless Ricky explicitly says so. They go straight to `main` by default, then merge `main` into `next`.
+- Work on `next` (in a cloud session, the assigned branch, merged into `next`). Only docs-only pushes and publishing reach `main`. Publish only when Ricky says so: merge `main` into `next`, bump the version if the push makes a release, then push `next` to `main`. `.github/workflows/release.yml` makes the `vN` release (tag, zip, SQL) from that push; never push tags yourself. Never give Ricky zips or artifacts unless he asks.
+- Docs-only pushes (only `.md` files, `.gitignore`, `.gitattributes`) go straight to `main`, then merge `main` into `next`; they never change the version unless Ricky explicitly says so.
+- A push that makes a release (anything outside docs, `tests/` and `tools/`) bumps `APP_VERSION` (app.js) and `CACHE` (sw.js) with it (`lifebrained-vN` -> `lifebrained-vN+1`) to the next whole number in that same push, unless Ricky says otherwise. A push of only `tests/` or `tools/` (plus docs) goes through `next` and bumps nothing.
+- When a session ends with unpublished work on `next`, also push its HANDOFF.md and BACKLOG.md changes to `main` (docs-only).
 
 ## Rules maintenance
 - After each release (or on request), suggest changes in one short list: rules to add (friction seen), trim (redundant/outdated/something you'd do anyway), and wording to tighten.
