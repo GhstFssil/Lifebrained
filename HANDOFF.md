@@ -15,7 +15,7 @@ Lifebrained: one phone-first place for to dos, money and calendar, synced per pe
 
 ## Decisions
 - Repo is private. Supabase "Confirm email" is off.
-- Ship only when Ricky asks. Every push to `main` except a docs-only one bumps `APP_VERSION` and `CACHE`; the release workflow makes the `vN` tag (CLAUDE.md, Shipping).
+- Ship only when Ricky asks. Every push to `main` that makes a release bumps `APP_VERSION` and `CACHE`; the release workflow makes the `vN` tag (CLAUDE.md, Shipping).
 - Hosted on GitHub Pages from `main` (`CNAME`); Netlify is no longer used. A push to `main` goes live.
 - Pattern View is a 5th bottom tab. "Clear all" in Logs stays as is (cleared to dos drop out of the To dos done charts).
 - User guide wording (`guideHTML()` in app.js) is a first draft; Ricky may send edits.
@@ -26,7 +26,7 @@ Lifebrained: one phone-first place for to dos, money and calendar, synced per pe
 3. Backlog has 1 open item (BACKLOG.md); work on them only when Ricky asks.
 
 ## Gotchas
-- Version is 5; the next non-docs push to `main` makes it 6.
+- Version is 5; the next release makes it 6 (the `release.yml` Netlify wording fix on `next` goes with it).
 - Done counts come from to dos still in the list: "Clear finished" removes them from the count (logged time stays).
 - Real Supabase sign-in, sync and backup restore verified; the two-device conflict prompt is untested.
 - iPhone never updates the icon of an app already on the home screen.
