@@ -1,11 +1,11 @@
 # Handoff
-Last updated 2026-12-04 (docs consistency pass). Overwrite each time; keep under 40 lines. Change record: HISTORY.md (don't read unless asked).
+Last updated 2026-12-04 (version 6 published). Overwrite each time; keep under 40 lines. Change record: HISTORY.md (don't read unless asked).
 
 ## Goal
 Lifebrained: one phone-first place for to dos, money and calendar, synced per person through Supabase accounts. Never assume for Ricky (bills paid / income received only when he confirms).
 
 ## Done
-- Shipped 0.1 to 0.5, then versions 1 to 5 (0.4 = Supabase accounts, sync, cloud backups; 0.5 = edit events, money entries, regular events; 1 = user guide in Settings; 2 = Look ahead expected income, supertask schedule blocks; 3 = expected income in "Accounts after planned" on Plans and Overview; 4 = finished to dos keep counting for category/project, bills repeat weekly/monthly/yearly, To dos Upcoming grouped per day; 5 = Pattern View tab (`viewPatterns`, `patTrend`, `patData`) and week-start setting (`state.settings.weekStart`, `wk0()`/`wkOrder()`/`wkLead()`; weekly bills and paydays keep their own weekday)).
+- Shipped 0.1 to 0.5, then versions 1 to 5 (0.4 = Supabase accounts, sync, cloud backups; 0.5 = edit events, money entries, regular events; 1 = user guide in Settings; 2 = Look ahead expected income, supertask schedule blocks; 3 = expected income in "Accounts after planned" on Plans and Overview; 4 = finished to dos keep counting for category/project, bills repeat weekly/monthly/yearly, To dos Upcoming grouped per day; 5 = Pattern View tab (`viewPatterns`, `patTrend`, `patData`) and week-start setting (`state.settings.weekStart`, `wk0()`/`wkOrder()`/`wkLead()`; weekly bills and paydays keep their own weekday); 6 = release.yml wording only (GitHub Pages, zip is an archive copy), no app change).
 - v4 details: finished to dos keep counting for their category and project (Organize shows done count and time logged; time entries now store catId/projId/taskId, older ones matched by title). Bills repeat monthly, weekly or yearly, every N (`b.freq`, `b.every`, `b.start`; monthly keys stay 'YYYY-MM', weekly/yearly keys are the due date; `billOccs()` is the one place that lists due dates).
 - 2026-12-04: docs consistency pass across the four repos: Netlify removed (site is GitHub Pages at https://lifebrained.theunassumingtavern.dev), shared Shipping rules in CLAUDE.md (Ricky approved).
 - 2026-12-01: backlog reviewed (nothing stale); docs cleaned up. `edit-entries` (already merged) still needs deleting on GitHub: the sandbox may not delete branches.
@@ -26,7 +26,7 @@ Lifebrained: one phone-first place for to dos, money and calendar, synced per pe
 3. Backlog has 1 open item (BACKLOG.md); work on them only when Ricky asks.
 
 ## Gotchas
-- Version is 5; the next release makes it 6 (the `release.yml` Netlify wording fix on `next` goes with it).
+- Version is 6; the next release makes it 7.
 - Done counts come from to dos still in the list: "Clear finished" removes them from the count (logged time stays).
 - Real Supabase sign-in, sync and backup restore verified; the two-device conflict prompt is untested.
 - iPhone never updates the icon of an app already on the home screen.
