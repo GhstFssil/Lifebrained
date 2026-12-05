@@ -39,3 +39,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-04 19:56 | main (docs) | Docs consistency pass (Ricky approved): CLAUDE.md Shipping aligned across repos (release-only bumps, one docs-only list, no tags, end-of-session docs push, cloud-session branches, HISTORY format, read HANDOFF first); stale/Netlify wording fixed in README/ARCHITECTURE/HANDOFF
 - 2026-12-04 19:57 | next | release.yml: header and release note say GitHub Pages (archive copy), not Netlify; ships with the next version
 - 2026-12-04 20:26 | main (docs) | HANDOFF: last two lines with the old bump wording now say release-only (missed in the consistency pass)
+- 2026-12-04 21:09 | main (docs) | Shared-branch rule (Ricky): every session first merges main and next (Poly: and every Nightly-*) into its working branch; sweeps take main and each other, never next; docs-only pushes start from main

@@ -29,6 +29,7 @@ Don't edit this file without Ricky's approval. Keep it under ~25 lines of rules.
 - Only the publishable Supabase key may go in `config.js`. Never the secret/service_role key.
 
 ## Shipping
+- Before starting work, fetch and merge every shared branch into your working branch: `main` and `next`. A docs-only push to `main` starts from `main` alone. On a conflict, stop and tell Ricky.
 - Work on `next` (in a cloud session, the assigned branch, merged into `next`). Only docs-only pushes and publishing reach `main`. Publish only when Ricky says so: merge `main` into `next`, bump the version if the push makes a release, then push `next` to `main`. `.github/workflows/release.yml` makes the `vN` release (tag, zip, SQL) from that push; never push tags yourself. Never give Ricky zips or artifacts unless he asks.
 - Docs-only pushes (only `.md` files, `.gitignore`, `.gitattributes`) go straight to `main`, then merge `main` into `next`; they never change the version unless Ricky explicitly says so.
 - A push that makes a release (anything outside docs, `tests/` and `tools/`) bumps `APP_VERSION` (app.js) and `CACHE` (sw.js) with it (`lifebrained-vN` -> `lifebrained-vN+1`) to the next whole number in that same push, unless Ricky says otherwise. A push of only `tests/` or `tools/` (plus docs) goes through `next` and bumps nothing.
