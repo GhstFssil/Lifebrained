@@ -10,7 +10,6 @@ _none logged yet_
 
 ## Ideas
 - [ ] (Ricky, 2026-11-29) Vacation Packing Checklist, with standard sets (that can be set and edited by the user, and titled; e.g. "Camping", "Europe") and trip-specific custom items that can be added a la carte. And it can have separate sections for each piece of luggage.
-- [ ] (Ricky, 2026-12-01) Pattern View charts for spending and time tracking by category and project over various periods of time.
 
 ## Watch (untested)
 _none_
