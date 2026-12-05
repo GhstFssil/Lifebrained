@@ -400,3 +400,9 @@ body.dragmode{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .phit{fill:transparent;cursor:pointer}
 .pcap{margin:4px 6px 8px;font-size:13px;color:var(--muted);min-height:18px}
 .pcap b{color:var(--ink);font-weight:600}
+.prow{display:flex;align-items:stretch}
+.prow .pbtn{flex:1;min-width:0}
+.pdrill{flex:none;width:44px;border-left:1px solid var(--line);font-size:22px;color:var(--muted)}
+.pcrumb{font-size:14px;color:var(--muted);margin:-4px 2px 12px}
+.pcrumb button{color:var(--accent);font-weight:500}
+.pcrumb b{color:var(--ink);font-weight:600}

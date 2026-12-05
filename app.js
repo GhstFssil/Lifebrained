@@ -214,7 +214,7 @@ var PENDING={},SEL=null,KIDS={},drag=null;
 (function(){var d=new Date();calY=d.getFullYear();calM=d.getMonth()})();
 function loadUI(){try{var u=JSON.parse(localStorage.getItem(LSUI)||'{}');if(u&&typeof u==='object')return u}catch(e){}return {}}
 var ui=Object.assign({tf:'open',sort:'due',msub:'overview',logSort:'new',open:{},flt:null},loadUI());
-ui.pat=Object.assign({meas:'spend',by:'cat',per:'month'},ui.pat);ui.pat.off=0;ui.pat.focus=null;
+ui.pat=Object.assign({meas:'spend',by:'cat',per:'month'},ui.pat);ui.pat.off=0;ui.pat.focus=null;ui.pat.parent=null;
 var PSEL=null; /* tapped trend column (index), cleared when the view changes */
 if(!ui.open||typeof ui.open!=='object')ui.open={};
 function emptyFlt(){return {due:[],dur:[],cat:[],proj:[],mode:'show'}}
@@ -1380,12 +1380,16 @@ function viewPatterns(){
   h+='<div class="sortbar"><label class="vh" for="f-pby">Group by</label><select id="f-pby" data-change="pby" aria-label="Group by">'+opt('cat','By category',D.by)+opt('proj','By project',D.by)+'</select>'+
     '<button class="tb" data-act="pstep" data-d="1" aria-label="Previous period">‹</button>'+
     '<button class="tb" data-act="pstep" data-d="-1" aria-label="Next period"'+(P.off?'':' disabled')+'>›</button></div>';
+  var crumb='';
+  if(D.parent){var chain=[],q=projOf(D.parent),g=0;while(q&&g++<20){chain.unshift(q);q=projOf(q.parentId)}
+    crumb='<nav class="pcrumb" aria-label="Project level"><button data-act="pdrill" data-k="">All projects</button>'+chain.map(function(c,i){return ' › '+(i===chain.length-1?'<b>'+esc(c.name)+'</b>':'<button data-act="pdrill" data-k="'+esc(c.id)+'">'+esc(c.name)+'</button>')}).join('')+'</nav>'}
+  h+=crumb;
   var avgLbl=P.per==='week'||P.per==='month'?'a day':'a week',avg=P.per==='week'||P.per==='month'?D.perDay:D.perDay*7;
   h+='<div class="ptiles"><div class="ptile"><span class="pk">Total</span><span class="pv">'+esc(patFmt(m,D.total))+'</span><span class="ps">'+(function(){var n=D.rows.reduce(function(a,r){return a+r.n},0);return n+' '+(m==='time'?(n===1?'timer':'timers'):m==='done'?'finished':(n===1?'entry':'entries'))})()+'</span></div>'+
     '<div class="ptile"><span class="pk">Vs last '+({week:'week',month:'month',q:'3 months',year:'year'}[P.per])+'</span><span class="pv">'+esc(patChange(D.total,D.prevTotal))+'</span><span class="ps">'+esc(patFmt(m,D.prevTotal))+' then</span></div>'+
     '<div class="ptile"><span class="pk">Average</span><span class="pv">'+esc(patFmt(m==='done'?'n':m,avg))+'</span><span class="ps">'+avgLbl+(D.range.off===0&&D.elapsed<D.range.days?' so far':'')+'</span></div></div>';
   h+=patTrend(D,m);
-  h+='<section class="blk"><h2>'+(D.by==='cat'?'By category':'By project')+'</h2>';
+  h+='<section class="blk"><h2>'+(D.by==='cat'?'By category':D.parent?'Inside '+esc(projOf(D.parent).name):'By project')+'</h2>';
   if(!D.rows.length){
     var none={spend:'No spending logged',time:'No time logged',done:'No to dos finished'}[m];
     return h+'<div class="list"><p class="empty">'+none+' in this period. Use ‹ to look further back.</p></div></section>';
@@ -1397,7 +1401,7 @@ function viewPatterns(){
     var on=D.focus===r.key;
     return '<li class="prow"><button class="pbtn" data-act="pfocus" data-k="'+esc(r.key)+'" aria-pressed="'+on+'" aria-label="'+esc(r.label+', '+patFmt(m,r.v)+(on?'. Showing in the chart. Tap to show all':'. Tap to show in the chart'))+'"><div class="ptop"><span class="pn">'+esc(r.label)+'</span><span class="pval">'+esc(patFmt(m,r.v))+'</span></div>'+
       '<div class="ptrack" aria-hidden="true"><span class="pfill'+(r.budget&&r.v>r.budget?' over':'')+'" style="width:'+(r.v?Math.max(w,1.5).toFixed(2):0)+'%"></span>'+bud+'</div>'+
-      '<div class="sub">'+esc(sub)+'</div></button></li>';
+      '<div class="sub">'+esc(sub)+'</div></button>'+(r.kids?'<button class="pdrill" data-act="pdrill" data-k="'+esc(r.key)+'" aria-label="'+esc('Open sub-projects of '+r.label)+'">›</button>':'')+'</li>';
   }).join('')+'</ul></section>';
   return h;
 }
@@ -2218,6 +2222,7 @@ document.addEventListener('click',function(e){
   if(a==='pmeas'){ui.pat.meas=d.v;ui.pat.focus=null;PSEL=null;saveUI();render();return}
   if(a==='pper'){ui.pat.per=d.v;ui.pat.off=0;PSEL=null;saveUI();render();return}
   if(a==='pstep'){ui.pat.off=Math.max(0,ui.pat.off+Number(d.d));PSEL=null;render();return}
+  if(a==='pdrill'){ui.pat.parent=d.k||null;ui.pat.focus=null;PSEL=null;render();window.scrollTo(0,0);return}
   if(a==='pfocus'){ui.pat.focus=ui.pat.focus===d.k?null:d.k;PSEL=null;render();return}
   if(a==='pcol'){var ci=Number(d.i);PSEL=PSEL===ci?null:ci;render();return}
   if(a==='msub'){ui.msub=d.s;saveUI();render();return}
@@ -2319,7 +2324,7 @@ document.addEventListener('change',function(e){
   var tg=e.target,id=tg.id;
   if(id==='f-import'){if(tg.files&&tg.files[0])readBackup(tg.files[0]);return}
   if(tg.dataset&&tg.dataset.change==='sort'){ui.sort=tg.value;saveUI();render();return}
-  if(tg.dataset&&tg.dataset.change==='pby'){ui.pat.by=tg.value==='proj'?'proj':'cat';ui.pat.focus=null;PSEL=null;saveUI();render();return}
+  if(tg.dataset&&tg.dataset.change==='pby'){ui.pat.by=tg.value==='proj'?'proj':'cat';ui.pat.focus=null;ui.pat.parent=null;PSEL=null;saveUI();render();return}
   if(tg.dataset&&tg.dataset.change==='logSort'){ui.logSort=tg.value;saveUI();render();return}
   if(id==='f-winu'||id==='f-winn'||id==='f-wind'){
     var w=state.settings.planWin;
