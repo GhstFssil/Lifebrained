@@ -1,6 +1,6 @@
 # Publishes a GitHub release for every app change pushed to main: tag vN (N = APP_VERSION in app.js), the app zip, and supabase-setup.sql.
 # A push that only changes docs, tests or tools makes no release. A new push with the same version replaces that release's files.
-# Ricky downloads the zip from the Releases page and uploads it to Netlify himself. Run it by hand from the Actions tab to rebuild the current release.
+# GitHub Pages publishes main by itself; the zip is an archive copy. Run it by hand from the Actions tab to rebuild the current release.
 name: Release
 on:
   push:
@@ -34,7 +34,7 @@ jobs:
           {
             echo "Lifebrained $TAG. Built from commit ${GITHUB_SHA::7}."
             echo
-            echo "- lifebrained-$TAG.zip: the app, ready to upload to Netlify."
+            echo "- lifebrained-$TAG.zip: the app files (archive copy; GitHub Pages publishes main by itself)."
             echo "- supabase-setup.sql: the database script. Re-run it in the Supabase SQL editor only if the changes below touch the database."
             echo
             echo "Changes:"
