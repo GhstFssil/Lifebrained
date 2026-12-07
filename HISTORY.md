@@ -41,3 +41,5 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-04 20:26 | main (docs) | HANDOFF: last two lines with the old bump wording now say release-only (missed in the consistency pass)
 - 2026-12-04 21:09 | main (docs) | Shared-branch rule (Ricky): every session first merges main and next (Poly: and every Nightly-*) into its working branch; sweeps take main and each other, never next; docs-only pushes start from main
 - 2026-12-04 21:20 | v6 | Version 6: bumped APP_VERSION and CACHE; publishes the release.yml GitHub Pages wording (no app change)
+- 2026-12-06 18:47 | main (docs) | catch-up: Ricky's GitHub-web BACKLOG.md edits of 2026-11-29 10:13 and 10:15, 2026-12-01 17:12 and 18:37, 2026-12-02 09:11 had no line (docs benchmark item 9)
+- 2026-12-06 18:47 | main (docs) | Docs benchmark answers (Ricky): BACKLOG entries use the (XYYMMDD) who-and-date code (CLAUDE.md rule, all entries converted); HANDOFF drops the done edit-entries step; ARCHITECTURE app.js ~2,400 lines

@@ -4,7 +4,7 @@
 
 ## Files
 - `index.html`: shell; loads `vendor/supabase.js`, `config.js`, `app.js`; registers `sw.js`.
-- `app.js`: all logic, plain JS (~2,100 lines). Sections are marked `/* ---------- name ---------- */`; search for those markers instead of reading the file whole. Order: helpers, state (`normalize()`), account & sync (Supabase), categories/projects/accounts, money & bills, expected income, overdue questions, schedule, to dos (supertasks), timers, filters, view pieces, Today, To do, Money, Calendar, render, drag-reorder, sheet (all forms), toast/undo, events, boot.
+- `app.js`: all logic, plain JS (~2,400 lines). Sections are marked `/* ---------- name ---------- */`; search for those markers instead of reading the file whole. Order: helpers, state (`normalize()`), account & sync (Supabase), categories/projects/accounts, money & bills, expected income, overdue questions, schedule, to dos (supertasks), timers, filters, view pieces, Today, To do, Money, Calendar, render, drag-reorder, sheet (all forms), toast/undo, events, boot.
 - `style.css`: theme colors as CSS variables, light and dark. The text font loads from Google Fonts when online and falls back to the system font offline.
 - `sw.js`: network-first service worker for the app's own files; `CACHE` name changes each version.
 - `config.js`: `window.LB_CONFIG` with Supabase URL and publishable key.
