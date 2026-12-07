@@ -23,7 +23,7 @@ Lifebrained: one phone-first place for to dos, money and calendar, synced per pe
 
 ## Next steps
 1. Ricky: try the Patterns tab and Settings > Calendar > Week starts on.
-2. Backlog has 1 open item (BACKLOG.md); work on them only when Ricky asks.
+2. BACKLOG.md items: work on them only when Ricky asks.
 
 ## Gotchas
 - Version is 6; the next release makes it 7.

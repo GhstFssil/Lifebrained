@@ -44,3 +44,5 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-06 18:47 | main (docs) | catch-up: Ricky's GitHub-web BACKLOG.md edits of 2026-11-29 10:13 and 10:15, 2026-12-01 17:12 and 18:37, 2026-12-02 09:11 had no line (docs benchmark item 9)
 - 2026-12-06 18:47 | main (docs) | Docs benchmark answers (Ricky): BACKLOG entries use the (XYYMMDD) who-and-date code (CLAUDE.md rule, all entries converted); HANDOFF drops the done edit-entries step; ARCHITECTURE app.js ~2,400 lines
 - 2026-12-06 20:47 | main (docs) | Added PROJECT-TASKS.md (multi-session tasks: plan in BACKLOG.md, review, chained scheduled phase sessions) and the HANDOFF task lock; CLAUDE.md points to it
+- 2026-12-07 09:13 | main (docs) | catch-up: Ricky's GitHub-web BACKLOG.md edit of 2026-12-06 21:32 had no line (docs benchmark item 4)
+- 2026-12-07 09:13 | main (docs) | Docs benchmark answers (Ricky): HANDOFF no longer counts BACKLOG entries (CLAUDE.md rule, next step 2 reworded); the two PROJECT-TASKS bullets merged into one
