@@ -3,7 +3,8 @@ Either of us adds items here (bugs, ideas, questions). Newest at the top of each
 Format: `- [ ] (XYYMMDD) short description; where/how to reproduce`, X = who (C Claude, R Ricky), e.g. `(C261206)`.
 
 ## Unsorted Improvements
-_none_
+- [ ] (R261206) Repeating tasks should appear on the schedule for each day they're set to repeat in the calendar view, instead of just the next day.
+- [ ] (R261206) Ability to skip tasks, removing/advancing them without deleting or completing them (still logged, but marked as skipped and not included in the completed section).
 
 ## Bugs
 _none logged yet_
