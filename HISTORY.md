@@ -47,3 +47,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-07 09:13 | main (docs) | catch-up: Ricky's GitHub-web BACKLOG.md edit of 2026-12-06 21:32 had no line (docs benchmark item 4)
 - 2026-12-07 09:13 | main (docs) | Docs benchmark answers (Ricky): HANDOFF no longer counts BACKLOG entries (CLAUDE.md rule, next step 2 reworded); the two PROJECT-TASKS bullets merged into one
 - 2026-12-07 09:18 | main (docs) | CLAUDE.md HANDOFF rule: "Last updated" in Chicago date and time, docs-only sessions update it too (Ricky, docs benchmark)
+- 2026-12-07 10:23 | main (docs) | CLAUDE.md rule limit: 25 +/- 3 rules (22 to 28) instead of "under ~25" (Ricky)
