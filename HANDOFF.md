@@ -1,5 +1,5 @@
 # Handoff
-Last updated 2026-12-06 (docs benchmark fixes). Overwrite each time; keep under 40 lines. Change record: HISTORY.md (don't read unless asked).
+Last updated 2026-12-08 07:02 (docs benchmark answers). Overwrite each time; keep under 40 lines. Change record: HISTORY.md (don't read unless asked).
 
 ## Goal
 Lifebrained: one phone-first place for to dos, money and calendar, synced per person through Supabase accounts. Never assume for Ricky (bills paid / income received only when he confirms).
@@ -10,6 +10,7 @@ Lifebrained: one phone-first place for to dos, money and calendar, synced per pe
 - 2026-12-04: docs consistency pass across the four repos: Netlify removed (site is GitHub Pages at https://lifebrained.theunassumingtavern.dev), shared Shipping rules in CLAUDE.md (Ricky approved).
 - 2026-12-01: backlog reviewed (nothing stale); docs cleaned up. The merged `edit-entries` branch is deleted.
 - 2026-12-06: BACKLOG entries use the `(XYYMMDD)` code (CLAUDE.md, Ricky approved).
+- 2026-12-07: CLAUDE.md docs rules (Ricky, docs benchmark): the two task bullets merged into one; HANDOFF no longer counts BACKLOG entries; "Last updated" gives the Chicago date and time; rule limit 25 +/- 3 (22 to 28).
 
 ## In progress
 - Nothing.
