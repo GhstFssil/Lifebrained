@@ -276,7 +276,7 @@ function meaningful(s){return !s.examples&&(s.tasks.length+s.txns.length+s.event
 function onSignedIn(){
   if(!SY.user)return;
   var uid=SY.user.id,m=SY.meta;
-  if(m.userId&&m.userId!==uid)SY.meta={userId:uid,rev:0,dirty:false,foreign:true};   /* this device holds someone else's data */
+  if(m.userId&&m.userId!==uid)SY.meta={userId:uid,rev:0,dirty:false,foreign:true,unsynced:!!m.dirty&&meaningful(state)};   /* this device holds another account's data; unsynced = it had changes not yet saved online */
   else if(!m.userId)SY.meta={userId:uid,rev:0,dirty:true,first:true};                 /* first sign-in on this device */
   saveSyncMeta();pull();
 }
@@ -305,6 +305,7 @@ function pull(){
     if(r.error){syncFail(r.error);return}
     var row=r.data,m=SY.meta;SY.busy=false;
     if(m.foreign){
+      if(m.unsynced){keepUnsynced(function(){SY.busy=false;pull()});return}
       if(row){applyRemote(row);syncDone();return}
       state=empty();saveLocalOnly();render();m.foreign=false;m.rev=0;m.dirty=true;saveSyncMeta();push();return;
     }
@@ -359,6 +360,18 @@ function resolveConflict(keepLocal){
   if(askQ.length)showAsk();else hideAsk();
   maybeAskSoon();
 }
+/* Before another account's copy replaces this device's data, keep the device's unsynced changes:
+   a local copy (LSKEPT, last one only) and a cloud backup in the signed-in account (restorable in Cloud backups). */
+var LSKEPT='lifebrained-kept-copy';
+function keepUnsynced(then){
+  var copy=JSON.parse(JSON.stringify(state));SY.busy=true;
+  try{localStorage.setItem(LSKEPT,JSON.stringify({at:Date.now(),data:copy}))}catch(e){}
+  cloudBackup(copy,'Device version with unsynced changes, replaced at sign-in').then(function(r){
+    SY.meta.unsynced=false;saveSyncMeta();
+    if(!r||!r.error)showToast('This device had unsynced changes. They are saved in Cloud backups.',false);
+    then();
+  });
+}
 function cloudBackup(data,note){
   if(!SY.client||!SY.user)return Promise.resolve({error:{message:'Not signed in'}});
   return SY.client.from('lifebrained_backups').insert({user_id:SY.user.id,data:data,note:note}).then(function(r){return r},function(e){return {error:e}});
@@ -379,7 +392,8 @@ function authMsg(e){
   if(/invalid login credentials/i.test(m))return 'That email and password do not match an account.';
   if(/email not confirmed/i.test(m))return 'Confirm your email first: tap the link in the email from Supabase, then sign in here.';
   if(/already registered|already exists/i.test(m))return 'That email already has an account. Sign in instead.';
-  if(/password/i.test(m)&&/least|short|weak/i.test(m))return 'Choose a longer password (at least 6 characters).';
+  if(/database error saving new user/i.test(m))return 'That username is already taken. Try another.';
+  if(/password/i.test(m)&&/least|short|weak/i.test(m))return 'Choose a longer password (at least 8 characters).';
   if(/rate limit|too many/i.test(m))return 'Too many tries. Wait a few minutes and try again.';
   if(/fetch|network|load failed/i.test(m)||!navigator.onLine)return 'Could not reach the server. Check your connection.';
   return m||'Something went wrong. Try again.';
@@ -1486,7 +1500,7 @@ function guideHTML(){
     ['Money','<p><b>Accounts:</b> a balance is what you set it to, plus everything you log after that. Log income, expenses and transfers as they happen.</p><p><b>Bills:</b> unpaid bills count toward your planned total until you mark them paid. <b>Expected income:</b> you confirm each paycheck when it arrives; nothing is assumed.</p><p><b>Planned purchases</b> do not count as spending until you mark them spent. <b>Debts:</b> payments you log lower the debt and count as spending. <b>Goals</b> track money you set aside or an account balance.</p>'],
     ['Calendar','<p>Add events and tap one to edit it. Use the regular schedule for things that repeat every week, like work or class.</p>'],
     ['Patterns','<p>See where your money and time go. Pick Spending, Time or To dos done, a period (week, month, 3 months or year) and whether to group by category or project. Use ‹ and › to step through earlier periods.</p><p>The tiles show the total, the change from the period before and the average. Tap a column in the chart to see its amount. Tap a category or project in the list to show only it in the chart; tap it again to show all. With projects, › opens a project\'s sub-projects, and the path above the tiles takes you back. Spending counts money out only. To dos you clear from Logs drop out of these charts.</p>'],
-    ['Settings','<p><b>Account:</b> sign in to sync between devices and keep cloud backups. <b>Categories</b> are shared by to dos and money and can have a monthly budget. <b>Projects</b> group to dos and spending, with sub-projects. <b>Week starts on:</b> the first day of the week for the calendar, weekday pickers and Pattern View weeks. <b>Backup file:</b> save one now and then somewhere safe, and restore from it if you lose data.</p>'],
+    ['Settings','<p><b>Tavern account:</b> the same account as the other Tavern apps (each app signs in separately). Sign in to sync between devices and keep cloud backups. <b>Categories</b> are shared by to dos and money and can have a monthly budget. <b>Projects</b> group to dos and spending, with sub-projects. <b>Week starts on:</b> the first day of the week for the calendar, weekday pickers and Pattern View weeks. <b>Backup file:</b> save one now and then somewhere safe, and restore from it if you lose data.</p>'],
     ['Tips','<p>Undo shows briefly after a change. After an update, open the app online once so it refreshes. On iPhone, password-reset emails open in Safari, not the home-screen app.</p>']
   ];
   return '<div class="oblk guide"><h4>User guide</h4>'+g.map(function(x){return '<details><summary>'+esc(x[0])+'</summary><div class="gbody">'+x[1]+'</div></details>'}).join('')+'</div>';
@@ -1590,10 +1604,10 @@ function organizeHTML(){
   return h+'<div class="btns"><button type="button" class="btn" data-act="closeAll">Done</button></div><p class="sub ver">Lifebrained '+APP_VERSION+'</p>';
 }
 function accountHTML(){
-  var cfg=sbConfig(),h='<div class="oblk"><h4>Account</h4>';
-  if(!cfg)return h+'<p class="sub">Sign in to keep your data in an online account. It syncs between your devices and is kept even if this phone loses it. This needs a free Supabase project; the README has the steps.</p><div class="tctl"><button type="button" class="tb pri" data-act="sbSetup">Set up accounts</button></div></div>';
+  var cfg=sbConfig(),h='<div class="oblk"><h4>Tavern account</h4>';
+  if(!cfg)return h+'<p class="sub">Sign in with your Tavern account to keep your data online. It syncs between your devices and is kept even if this phone loses it. This needs a free Supabase project; the README has the steps.</p><div class="tctl"><button type="button" class="tb pri" data-act="sbSetup">Set up accounts</button></div></div>';
   if(!SY.client)return h+'<p class="err">'+esc(SY.err||'Accounts could not start.')+'</p>'+(cfg.fixed?'':'<div class="tctl"><button type="button" class="tb" data-act="sbSetup">Check Supabase settings</button></div>')+'</div>';
-  if(!SY.user)return h+'<p class="sub">Sign in to sync this device with your account. Each person signs in with their own email, and their data stays private to them.</p><div class="tctl"><button type="button" class="tb pri" data-act="signIn">Sign in</button><button type="button" class="tb" data-act="signUp">Create account</button></div>'+(cfg.fixed?'':'<p class="sub"><button type="button" class="lnk in" data-act="sbSetup">Change Supabase project</button></p>')+'</div>';
+  if(!SY.user)return h+'<p class="sub">Sign in with your Tavern account (the same account as the other Tavern apps) to sync this device. Each person signs in with their own email, and their data stays private to them.</p><div class="tctl"><button type="button" class="tb pri" data-act="signIn">Sign in</button><button type="button" class="tb" data-act="signUp">Create Tavern account</button></div>'+(cfg.fixed?'':'<p class="sub"><button type="button" class="lnk in" data-act="sbSetup">Change Supabase project</button></p>')+'</div>';
   var st=SY.phase==='synced'?'Synced '+ago(SY.meta.lastSync||Date.now()):SY.phase==='offline'?'Offline. Changes are saved on this device and sync when you are back online.':SY.phase==='error'?SY.err:'Syncing…';
   return h+'<p class="sub">Signed in as <b>'+esc(SY.user.email||'')+'</b></p><p class="sub'+(SY.phase==='error'?' warn':'')+'">'+esc(st)+'</p><p class="sub">A copy is also saved to your account once a day. The last 40 copies are kept.</p>'+
     '<div class="tctl"><button type="button" class="tb" data-act="syncNow">Sync now</button><button type="button" class="tb" data-act="cloudList">Cloud backups</button><button type="button" class="tb" data-act="signOut">Sign out</button></div></div>';
@@ -1669,7 +1683,7 @@ function renderSheet(){
   if(k==='cloudbk'){$('#sheet').innerHTML=h+cloudHTML()+'</div>';return}
   var editing=!!sheet.id;
   var titles={task:editing?'Edit to do':(sheet.pre&&sheet.pre.parentId&&!sheet.pre.title?'New subtask':sheet.pre?'Do again':'New to do'),spend:editing?'Edit entry':sheet.plannedId?'Record planned expense':sheet.type==='in'?'New income':sheet.type==='xfer'?'Transfer':'New expense',bill:editing?'Edit bill':'New bill',event:editing?'Edit event':'New event',routine:editing?'Edit regular event':'New regular event',plan:'Day plan',est:'Time estimate',income:editing?'Edit expected income':'Recurring income',
-    cat:editing?'Edit category':'New category',proj:editing?'Edit project':'New project',acct:editing?'Edit account':'New account',planned:editing?'Edit planned purchase':'New planned purchase',debt:editing?'Edit debt':'New debt',debtpay:'Log a payment',goal:editing?'Edit goal':'New goal',goaladd:'Add money to goal',time:'Edit time entry',filter:'Filter to dos',bulk:'Edit selected to dos',billpay:'Mark bill paid',sbcfg:'Set up accounts',signin:sheet.mode==='up'?'Create account':'Sign in',newpass:'Set a new password'};
+    cat:editing?'Edit category':'New category',proj:editing?'Edit project':'New project',acct:editing?'Edit account':'New account',planned:editing?'Edit planned purchase':'New planned purchase',debt:editing?'Edit debt':'New debt',debtpay:'Log a payment',goal:editing?'Edit goal':'New goal',goaladd:'Add money to goal',time:'Edit time entry',filter:'Filter to dos',bulk:'Edit selected to dos',billpay:'Mark bill paid',sbcfg:'Set up accounts',signin:sheet.mode==='up'?'Create Tavern account':'Sign in to your Tavern account',newpass:'Set a new password'};
   h+='<h3>'+titles[k]+'</h3>';
   if(!NOCHIPS[k]&&!editing&&!sheet.pre&&!sheet.plannedId){
     h+='<div class="chips" role="group" aria-label="What to add">'+KINDS.map(function(x){return '<button type="button" class="chip" data-act="kind" data-kind="'+x[0]+'" aria-pressed="'+(k===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>';
@@ -1848,11 +1862,14 @@ function renderSheet(){
   }else if(k==='signin'){
     var up=sheet.mode==='up';
     if(sheet.note)h+='<p class="sub help okbox">'+esc(sheet.note)+'</p>';
+    if(up)h+=field('Display name','<input id="f-dname" name="dname" maxlength="40" autocomplete="nickname" value="'+esc(sheet.dname||'')+'">')+
+      field('Username','<input id="f-uname" name="uname" maxlength="20" autocomplete="username" autocapitalize="off" spellcheck="false" value="'+esc(sheet.uname||'')+'">')+
+      '<p class="sub help">Username: 3 to 20 letters, numbers or underscores. Others see your display name in shared apps.</p>';
     h+=field('Email','<input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="'+esc(sheet.email||'')+'">');
     h+=field('Password','<input id="f-pw" name="pw" type="password" autocomplete="'+(up?'new-password':'current-password')+'">');
     if(up)h+=field('Password again','<input id="f-pw2" name="pw2" type="password" autocomplete="new-password">');
-    h+='<p class="help">'+(up?'<button type="button" class="lnk in" data-act="signIn">I already have an account</button>':'<button type="button" class="lnk in" data-act="signUp">Create an account</button> · <button type="button" class="lnk in" data-act="forgotPw">Forgot password?</button>')+'</p>';
-    h+='<p class="sub help">'+(up?'If this device already has data, it is uploaded to your new account.':'If this device and your account both have data, you choose which to keep.')+'</p>';
+    h+='<p class="help">'+(up?'<button type="button" class="lnk in" data-act="signIn">I already have a Tavern account</button>':'<button type="button" class="lnk in" data-act="signUp">Create a Tavern account</button> · <button type="button" class="lnk in" data-act="forgotPw">Forgot password?</button>')+'</p>';
+    h+='<p class="sub help">'+(up?'One Tavern account works in every Tavern app. If this device already has data, it is uploaded to your new account.':'If this device and your account both have data, you choose which to keep.')+'</p>';
     submit=up?'Create account':'Sign in';
   }else if(k==='newpass'){
     h+=field('New password','<input id="f-pw" name="pw" type="password" autocomplete="new-password">')+field('New password again','<input id="f-pw2" name="pw2" type="password" autocomplete="new-password">');
@@ -2074,15 +2091,26 @@ function submitSheet(f){
     var em=v('email'),pw=f.elements.pw.value,up=sheet.mode==='up';
     if(!SY.client)return err('Set up accounts first.');
     if(!/^\S+@\S+\.\S+$/.test(em))return err('Enter your email address.');
-    if(pw.length<6)return err('Use a password of at least 6 characters.');
+    var dn=up?v('dname'):'',un=up?v('uname'):'';
+    if(up){
+      sheet.dname=dn;sheet.uname=un;
+      if(!dn||dn.length>40)return err('Enter a display name (up to 40 characters).');
+      if(!/^[A-Za-z0-9_]{3,20}$/.test(un))return err('Usernames are 3 to 20 letters, numbers or underscores (no spaces).');
+    }
+    if(pw.length<(up?8:6))return err('Use a password of at least '+(up?8:6)+' characters.');
     if(up&&pw!==f.elements.pw2.value)return err('The two passwords do not match.');
     var sbtn=f.querySelector('button[type=submit]');sbtn.disabled=true;err('');
-    (up?SY.client.auth.signUp({email:em,password:pw,options:{emailRedirectTo:appUrl()}}):SY.client.auth.signInWithPassword({email:em,password:pw})).then(function(r){
+    /* Username check uses the Tavern project's username_available; a project without it (the old one) skips the check */
+    var avail=up?SY.client.rpc('username_available',{p_username:un}).then(function(r){return r&&!r.error&&r.data===false?false:true},function(){return true}):Promise.resolve(true);
+    avail.then(function(ok){
+      if(!ok){sbtn.disabled=false;err('That username is already taken. Try another.');return}
+      return (up?SY.client.auth.signUp({email:em,password:pw,options:{emailRedirectTo:appUrl(),data:{name:dn,username:un}}}):SY.client.auth.signInWithPassword({email:em,password:pw})).then(function(r){
       sbtn.disabled=false;
       if(r.error){err(authMsg(r.error));return}
-      if(up&&!(r.data&&r.data.session)){sheet.mode='in';sheet.email=em;sheet.note='Account created. Check your email and tap the confirmation link, then sign in here.';renderSheet();return}
-      closeAllSheets();showToast(up?'Account created. You are signed in.':'Signed in',false);
-    },function(e){sbtn.disabled=false;err(authMsg(e))});
+      if(up&&!(r.data&&r.data.session)){sheet.mode='in';sheet.email=em;sheet.note='Tavern account created. Check your email and tap the confirmation link, then sign in here.';renderSheet();return}
+      closeAllSheets();showToast(up?'Tavern account created. You are signed in.':'Signed in',false);
+    });
+    }).then(null,function(e){sbtn.disabled=false;err(authMsg(e))});
     return;
   }else if(k==='newpass'){
     var np=f.elements.pw.value;

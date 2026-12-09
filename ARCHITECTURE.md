@@ -21,6 +21,7 @@
 - Email + password accounts; each person sees only their own rows (row-level security).
 - `lifebrained_state`: one row per user (`data` jsonb, `rev`). Saves are `update ... where rev = <known rev>`, so a stale device is detected; the user then chooses which version to keep and the loser goes to `lifebrained_backups`.
 - `lifebrained_backups`: daily automatic copies, last 40 kept, restorable in Settings.
+- Tavern account (Task: Tavern server, A4, unpublished on `next`): sign-up asks display name and username (BSH's rules, sent as user metadata `name`/`username`; `username_available` checked when the project has it), password 8+. If a sign-in brings a different account while the device had unsynced changes (`SY.meta.unsynced`), the device copy goes to Cloud backups and to localStorage `lifebrained-kept-copy` before the account's copy replaces it.
 - Local save first, sync in the background; offline changes sync later.
 - Only the publishable key belongs in the repo.
 
