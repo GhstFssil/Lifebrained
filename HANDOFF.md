@@ -1,5 +1,5 @@
 # Handoff
-Last updated 2026-12-08 20:38 (Tavern server Part A done). Overwrite each time; keep under 40 lines. Change record: HISTORY.md (don't read unless asked).
+Last updated 2026-12-09 09:43 (docs benchmark answers: README/ARCHITECTURE/BACKLOG fixes; before that, Tavern server Part A done). Overwrite each time; keep under 40 lines. Change record: HISTORY.md (don't read unless asked).
 
 ## Goal
 Lifebrained: one phone-first place for to dos, money and calendar, synced per person through Supabase accounts. Never assume for Ricky (bills paid / income received only when he confirms).

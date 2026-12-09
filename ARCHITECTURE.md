@@ -4,7 +4,7 @@
 
 ## Files
 - `index.html`: shell; loads `vendor/supabase.js`, `config.js`, `app.js`; registers `sw.js`.
-- `app.js`: all logic, plain JS (~2,400 lines). Sections are marked `/* ---------- name ---------- */`; search for those markers instead of reading the file whole. Order: helpers, state (`normalize()`), account & sync (Supabase), categories/projects/accounts, money & bills, expected income, overdue questions, schedule, to dos (supertasks), timers, filters, view pieces, Today, To do, Money, Calendar, render, drag-reorder, sheet (all forms), toast/undo, events, boot.
+- `app.js`: all logic, plain JS (~2,400 lines). Sections are marked `/* ---------- name ---------- */`; search for those markers instead of reading the file whole. Order: helpers, state (`normalize()`), account & sync (Supabase), categories/projects/accounts, money & bills, expected income, overdue questions, schedule, to dos (supertasks), timers, filters, view pieces, Today, To do, Money, Calendar, render, Pattern View, drag-reorder, sheet (all forms), Pattern View data, toast/undo, events, boot.
 - `style.css`: theme colors as CSS variables, light and dark. The text font loads from Google Fonts when online and falls back to the system font offline.
 - `sw.js`: network-first service worker for the app's own files; `CACHE` name changes each version.
 - `config.js`: `window.LB_CONFIG` with Supabase URL and publishable key.
@@ -14,14 +14,14 @@
 
 ## Data
 - All data is one JSON `state` object in localStorage key `life-app-state-v1`. Never rename it. `normalize()` upgrades older data; upgrades must be additive.
-- Other keys: `life-app-tab`, `lifebrained-ui`, `lifebrained-sync` (sync meta), `lifebrained-supabase` (URL/key entered in-app), `lifebrained-auth` (Supabase session).
+- Other keys: `life-app-tab`, `lifebrained-ui`, `lifebrained-sync` (sync meta), `lifebrained-supabase` (URL/key entered in-app), `lifebrained-auth` (Supabase session), `lifebrained-kept-copy` (the device copy kept before another account's data replaces it).
 - Saved data belongs to the site's address, so keep serving it at https://lifebrained.theunassumingtavern.dev.
 
 ## Backend (Supabase)
 - Email + password accounts; each person sees only their own rows (row-level security).
 - `lifebrained_state`: one row per user (`data` jsonb, `rev`). Saves are `update ... where rev = <known rev>`, so a stale device is detected; the user then chooses which version to keep and the loser goes to `lifebrained_backups`.
 - `lifebrained_backups`: daily automatic copies, last 40 kept, restorable in Settings.
-- Project: the Tavern project (BSH-Companion's Supabase project, `config.js`) since v7; the old Lifebrained-only project is kept untouched as the rollback for a week. Tavern account (Task: Tavern server, A4): sign-up asks display name and username (BSH's rules, sent as user metadata `name`/`username`; `username_available` checked when the project has it), password 8+. If a sign-in brings a different account while the device had unsynced changes (`SY.meta.unsynced`), the device copy goes to Cloud backups and to localStorage `lifebrained-kept-copy` before the account's copy replaces it.
+- Project: the Tavern project (BSH-Companion's Supabase project, `config.js`) since v7; the old Lifebrained-only project is kept untouched as the rollback until Ricky retires it. Tavern account (Task: Tavern server, A4): sign-up asks display name and username (BSH's rules, sent as user metadata `name`/`username`; `username_available` checked when the project has it), password 8+. If a sign-in brings a different account while the device had unsynced changes (`SY.meta.unsynced`), the device copy goes to Cloud backups and to localStorage `lifebrained-kept-copy` before the account's copy replaces it.
 - Local save first, sync in the background; offline changes sync later.
 - Only the publishable key belongs in the repo.
 
