@@ -1,5 +1,5 @@
 # Handoff
-Last updated 2026-12-08 19:29 (PROJECT-TASKS.md and the task lock removed; v7 published, Tavern server A6 waits on the data check and the old project's retirement). Overwrite each time; keep under 40 lines. Change record: HISTORY.md (don't read unless asked).
+Last updated 2026-12-08 19:37 (CLAUDE.md: check before saying a thing can be done; PROJECT-TASKS.md and the task lock removed; v7 published, Tavern server A6 waits on the data check and the old project's retirement). Overwrite each time; keep under 40 lines. Change record: HISTORY.md (don't read unless asked).
 
 ## Goal
 Lifebrained: one phone-first place for to dos, money and calendar, synced per person through Supabase accounts. Never assume for Ricky (bills paid / income received only when he confirms).
