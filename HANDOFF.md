@@ -1,6 +1,6 @@
 # Handoff
-Last updated 2026-12-08 18:09 (Tavern server lock: phase A4 of Part A). Overwrite each time; keep under 40 lines. Change record: HISTORY.md (don't read unless asked).
-Task: Tavern server | started 2026-12-08 12:52 | Part A, phase A4 of A1-A6 | plan: Tavern-Manager BACKLOG.md, Task: Tavern server
+Last updated 2026-12-08 18:26 (Tavern server lock: phase A5 of Part A; A4 work unpublished on next). Overwrite each time; keep under 40 lines. Change record: HISTORY.md (don't read unless asked).
+Task: Tavern server | started 2026-12-08 12:52 | Part A, phase A5 of A1-A6 | plan: Tavern-Manager BACKLOG.md, Task: Tavern server
 
 ## Goal
 Lifebrained: one phone-first place for to dos, money and calendar, synced per person through Supabase accounts. Never assume for Ricky (bills paid / income received only when he confirms).
@@ -14,7 +14,7 @@ Lifebrained: one phone-first place for to dos, money and calendar, synced per pe
 - 2026-12-07: CLAUDE.md docs rules (Ricky, docs benchmark): the two task bullets merged into one; HANDOFF no longer counts BACKLOG entries; "Last updated" gives the Chicago date and time; rule limit 25 +/- 3 (22 to 28).
 
 ## In progress
-- Nothing.
+- Tavern server A4 (unpublished, on `next`): Tavern account sign-up (display name + username, BSH rules, password 8+), "Tavern account" wording, unsynced device data backed up before another account's copy replaces it (ARCHITECTURE.md, Backend). Config still points at the old project until A6; publish at A6 with a version bump.
 
 ## Decisions
 - Repo is private. Supabase "Confirm email" is off.
