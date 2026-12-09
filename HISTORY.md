@@ -55,3 +55,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-08 18:09 | main (docs) | Tavern server lock line to A4 (A3 done in Tavern-Manager: Lifebrained export/check SQL)
 - 2026-12-08 18:13 | claude/server-project-phase-a2-hph7wo (next) | Tavern server A4: sign-up asks display name + username (BSH rules), "Tavern account" wording, unsynced device data backed up before another account's copy replaces it (for the A6 move)
 - 2026-12-08 18:26 | main (docs) | Tavern server: lock line to A5 ; HANDOFF notes the unpublished A4 work on next
+- 2026-12-08 18:35 | next | Tavern server: lock line to A6 (chain stopped, waiting on Ricky)
