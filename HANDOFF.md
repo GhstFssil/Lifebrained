@@ -1,5 +1,5 @@
 # Handoff
-Last updated 2026-12-08 19:37 (CLAUDE.md: check before saying a thing can be done; PROJECT-TASKS.md and the task lock removed; v7 published, Tavern server A6 waits on the data check and the old project's retirement). Overwrite each time; keep under 40 lines. Change record: HISTORY.md (don't read unless asked).
+Last updated 2026-12-08 20:38 (Tavern server Part A done). Overwrite each time; keep under 40 lines. Change record: HISTORY.md (don't read unless asked).
 
 ## Goal
 Lifebrained: one phone-first place for to dos, money and calendar, synced per person through Supabase accounts. Never assume for Ricky (bills paid / income received only when he confirms).
@@ -13,7 +13,7 @@ Lifebrained: one phone-first place for to dos, money and calendar, synced per pe
 - 2026-12-07: CLAUDE.md docs rules (Ricky, docs benchmark): the two task bullets merged into one; HANDOFF no longer counts BACKLOG entries; "Last updated" gives the Chicago date and time; rule limit 25 +/- 3 (22 to 28).
 
 ## In progress
-- Tavern server A6: v7 published; Ricky's Lifebrained data was imported into the Tavern project (fingerprints matched). Each device signs in again with his BSH password. Old Lifebrained project (`dngwnqnrqbhmwqwdvrkk`) is the rollback: untouched for a week, then retired.
+- Nothing running. Tavern server Part A done 2026-12-08 (Ricky: data check good). Old Lifebrained project (`dngwnqnrqbhmwqwdvrkk`) stays as the rollback until Ricky retires it. Part B (home server) is tracked in Tavern-Manager.
 
 ## Decisions
 - Repo is private. Supabase "Confirm email" is off.
@@ -24,9 +24,8 @@ Lifebrained: one phone-first place for to dos, money and calendar, synced per pe
 - 2026-12-08 (Ricky): PROJECT-TASKS.md and the task lock removed in all four repos: scheduled sessions can't get the repos attached, so chained phase sessions don't work. Multi-session work is planned in BACKLOG.md and run in sessions Ricky starts.
 
 ## Next steps
-1. Ricky + Claude: check his data on each device after signing in (Tavern-Manager HANDOFF.md, A6).
-2. Rollback if needed: put the old project's URL and key back in `config.js` and publish.
-3. A week later: Ricky retires the old project (Part A done).
+1. Rollback if needed: put the old project's URL and key back in `config.js` and publish.
+2. Ricky, when he chooses: retire the old project.
 
 ## Gotchas
 - Version is 7; the next release makes it 8.

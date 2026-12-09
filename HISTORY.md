@@ -60,3 +60,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-08 19:06 | v7 | Published Lifebrained v7: config.js points at the Tavern project (BSH's Supabase project; Task: Tavern server A6), with A4's Tavern account sign-up and backup-before-replace; README/ARCHITECTURE notes; APP_VERSION and CACHE to 7
 - 2026-12-08 19:29 | main (docs) | Removed PROJECT-TASKS.md and every reference (CLAUDE.md task rule, SWEEPS.md task lock, HANDOFF lock line): scheduled sessions cannot get the repos attached, so chained phase sessions do not work (Ricky).
 - 2026-12-08 19:37 | main (docs) | CLAUDE.md: new rule, check that a tool, schedule or environment feature works before saying it can be done (Ricky approved, after the chained phase sessions failed).
+- 2026-12-08 20:38 | main (docs) | HANDOFF: Tavern server Part A done (Ricky: data check good); Part B tracked in Tavern-Manager.
