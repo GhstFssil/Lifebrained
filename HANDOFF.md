@@ -1,6 +1,5 @@
 # Handoff
-Last updated 2026-12-08 19:06 (v7 published: Lifebrained on the Tavern project; Tavern server lock stays at A6 until the data check and the old project's retirement). Overwrite each time; keep under 40 lines. Change record: HISTORY.md (don't read unless asked).
-Task: Tavern server | started 2026-12-08 12:52 | Part A, phase A6 of A1-A6 | plan: Tavern-Manager BACKLOG.md, Task: Tavern server
+Last updated 2026-12-08 19:29 (PROJECT-TASKS.md and the task lock removed; v7 published, Tavern server A6 waits on the data check and the old project's retirement). Overwrite each time; keep under 40 lines. Change record: HISTORY.md (don't read unless asked).
 
 ## Goal
 Lifebrained: one phone-first place for to dos, money and calendar, synced per person through Supabase accounts. Never assume for Ricky (bills paid / income received only when he confirms).
@@ -22,11 +21,12 @@ Lifebrained: one phone-first place for to dos, money and calendar, synced per pe
 - Hosted on GitHub Pages from `main` (`CNAME`); Netlify is no longer used. A push to `main` goes live.
 - Pattern View is a 5th bottom tab. "Clear all" in Logs stays as is (cleared to dos drop out of the To dos done charts).
 - User guide wording (`guideHTML()` in app.js) is a first draft; Ricky may send edits.
+- 2026-12-08 (Ricky): PROJECT-TASKS.md and the task lock removed in all four repos: scheduled sessions can't get the repos attached, so chained phase sessions don't work. Multi-session work is planned in BACKLOG.md and run in sessions Ricky starts.
 
 ## Next steps
 1. Ricky + Claude: check his data on each device after signing in (Tavern-Manager HANDOFF.md, A6).
 2. Rollback if needed: put the old project's URL and key back in `config.js` and publish.
-3. A week later: Ricky retires the old project; the Part A lock then ends.
+3. A week later: Ricky retires the old project (Part A done).
 
 ## Gotchas
 - Version is 7; the next release makes it 8.
