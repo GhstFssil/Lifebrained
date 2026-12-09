@@ -52,3 +52,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-08 14:19 | main (docs) | HANDOFF.md: task lock for Tavern-Manager's Task: Tavern server, Part A (Tavern account) (Ricky)
 - 2026-12-08 17:47 | main (docs) | HANDOFF: Tavern server lock moved to phase A2
 - 2026-12-08 18:04 | main (docs) | Tavern server lock line: phase A3 of A1-A6 (A2 done in Tavern-Manager; nothing changed here)
+- 2026-12-08 18:09 | main (docs) | Tavern server lock line to A4 (A3 done in Tavern-Manager: Lifebrained export/check SQL)
