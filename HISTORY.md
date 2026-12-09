@@ -51,3 +51,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-08 07:02 | main (docs) | HANDOFF.md: Last updated with date and time, and the 2026-12-07 CLAUDE.md changes in Done (Ricky, docs benchmark 2026-12-08 item 2)
 - 2026-12-08 14:19 | main (docs) | HANDOFF.md: task lock for Tavern-Manager's Task: Tavern server, Part A (Tavern account) (Ricky)
 - 2026-12-08 17:47 | main (docs) | HANDOFF: Tavern server lock moved to phase A2
+- 2026-12-08 18:04 | main (docs) | Tavern server lock line: phase A3 of A1-A6 (A2 done in Tavern-Manager; nothing changed here)
