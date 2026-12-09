@@ -57,3 +57,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-08 18:26 | main (docs) | Tavern server: lock line to A5 ; HANDOFF notes the unpublished A4 work on next
 - 2026-12-08 18:35 | next | Tavern server: lock line to A6 (chain stopped, waiting on Ricky)
 - 2026-12-08 18:35 | main (docs) | Tavern server: lock line to A6 (chain stopped, waiting on Ricky)
+- 2026-12-08 19:06 | v7 | Published Lifebrained v7: config.js points at the Tavern project (BSH's Supabase project; Task: Tavern server A6), with A4's Tavern account sign-up and backup-before-replace; README/ARCHITECTURE notes; APP_VERSION and CACHE to 7

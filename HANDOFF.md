@@ -1,12 +1,12 @@
 # Handoff
-Last updated 2026-12-08 18:35 (Tavern server lock: phase A6 of Part A, waiting on Ricky; A4 work unpublished on next). Overwrite each time; keep under 40 lines. Change record: HISTORY.md (don't read unless asked).
+Last updated 2026-12-08 19:06 (v7 published: Lifebrained on the Tavern project; Tavern server lock stays at A6 until the data check and the old project's retirement). Overwrite each time; keep under 40 lines. Change record: HISTORY.md (don't read unless asked).
 Task: Tavern server | started 2026-12-08 12:52 | Part A, phase A6 of A1-A6 | plan: Tavern-Manager BACKLOG.md, Task: Tavern server
 
 ## Goal
 Lifebrained: one phone-first place for to dos, money and calendar, synced per person through Supabase accounts. Never assume for Ricky (bills paid / income received only when he confirms).
 
 ## Done
-- Shipped 0.1 to 0.5, then versions 1 to 5 (0.4 = Supabase accounts, sync, cloud backups; 0.5 = edit events, money entries, regular events; 1 = user guide in Settings; 2 = Look ahead expected income, supertask schedule blocks; 3 = expected income in "Accounts after planned" on Plans and Overview; 4 = finished to dos keep counting for category/project, bills repeat weekly/monthly/yearly, To dos Upcoming grouped per day; 5 = Pattern View tab (`viewPatterns`, `patTrend`, `patData`) and week-start setting (`state.settings.weekStart`, `wk0()`/`wkOrder()`/`wkLead()`; weekly bills and paydays keep their own weekday); 6 = release.yml wording only (GitHub Pages, zip is an archive copy), no app change).
+- Shipped 0.1 to 0.5, then versions 1 to 5 (0.4 = Supabase accounts, sync, cloud backups; 0.5 = edit events, money entries, regular events; 1 = user guide in Settings; 2 = Look ahead expected income, supertask schedule blocks; 3 = expected income in "Accounts after planned" on Plans and Overview; 4 = finished to dos keep counting for category/project, bills repeat weekly/monthly/yearly, To dos Upcoming grouped per day; 5 = Pattern View tab (`viewPatterns`, `patTrend`, `patData`) and week-start setting (`state.settings.weekStart`, `wk0()`/`wkOrder()`/`wkLead()`; weekly bills and paydays keep their own weekday); 6 = release.yml wording only (GitHub Pages, zip is an archive copy), no app change; 7 = Tavern account: `config.js` points at the Tavern project (BSH's), sign-up asks display name and username, unsynced device data backed up before another account's copy replaces it).
 - v4 details: finished to dos keep counting for their category and project (Organize shows done count and time logged; time entries now store catId/projId/taskId, older ones matched by title). Bills repeat monthly, weekly or yearly, every N (`b.freq`, `b.every`, `b.start`; monthly keys stay 'YYYY-MM', weekly/yearly keys are the due date; `billOccs()` is the one place that lists due dates).
 - 2026-12-04: docs consistency pass across the four repos: Netlify removed (site is GitHub Pages at https://lifebrained.theunassumingtavern.dev), shared Shipping rules in CLAUDE.md (Ricky approved).
 - 2026-12-01: backlog reviewed (nothing stale); docs cleaned up. The merged `edit-entries` branch is deleted.
@@ -14,7 +14,7 @@ Lifebrained: one phone-first place for to dos, money and calendar, synced per pe
 - 2026-12-07: CLAUDE.md docs rules (Ricky, docs benchmark): the two task bullets merged into one; HANDOFF no longer counts BACKLOG entries; "Last updated" gives the Chicago date and time; rule limit 25 +/- 3 (22 to 28).
 
 ## In progress
-- Tavern server A4 (unpublished, on `next`): Tavern account sign-up (display name + username, BSH rules, password 8+), "Tavern account" wording, unsynced device data backed up before another account's copy replaces it (ARCHITECTURE.md, Backend). Config still points at the old project until A6; publish at A6 with a version bump.
+- Tavern server A6: v7 published; Ricky's Lifebrained data was imported into the Tavern project (fingerprints matched). Each device signs in again with his BSH password. Old Lifebrained project (`dngwnqnrqbhmwqwdvrkk`) is the rollback: untouched for a week, then retired.
 
 ## Decisions
 - Repo is private. Supabase "Confirm email" is off.
@@ -24,11 +24,13 @@ Lifebrained: one phone-first place for to dos, money and calendar, synced per pe
 - User guide wording (`guideHTML()` in app.js) is a first draft; Ricky may send edits.
 
 ## Next steps
-1. Ricky: try the Patterns tab and Settings > Calendar > Week starts on.
-2. BACKLOG.md items: work on them only when Ricky asks.
+1. Ricky + Claude: check his data on each device after signing in (Tavern-Manager HANDOFF.md, A6).
+2. Rollback if needed: put the old project's URL and key back in `config.js` and publish.
+3. A week later: Ricky retires the old project; the Part A lock then ends.
 
 ## Gotchas
-- Version is 6; the next release makes it 7.
+- Version is 7; the next release makes it 8.
+- Supabase project is shared with BSH: its Authentication > URL Configuration must list https://lifebrained.theunassumingtavern.dev under Redirect URLs, or password-reset emails land on BSH's site.
 - Done counts come from to dos still in the list: "Clear finished" removes them from the count (logged time stays).
 - Real Supabase sign-in, sync and backup restore verified; the two-device conflict prompt is untested.
 - iPhone never updates the icon of an app already on the home screen.

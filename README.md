@@ -12,6 +12,7 @@ Everything is saved in the browser's localStorage on the device you use, so each
 Each person signs in with their own email and password and sees only their own data. Changes save on the device first and sync in the background, so the app keeps working offline. If two devices both changed things before syncing, the app asks which version to keep and saves the other as a cloud backup.
 
 ## Supabase setup (one time)
+Lifebrained uses the Tavern project (the same Supabase project as BLOODSOUP HELL Companion), so one Tavern account signs in to every Tavern app. Its tables were added there with `supabase-setup.sql`. The steps below are for setting up a fresh project.
 1. Create a free project at supabase.com.
 2. SQL Editor › New query: paste all of `supabase-setup.sql` and press Run (safe to run again).
 3. Authentication › URL Configuration: set Site URL to https://lifebrained.theunassumingtavern.dev, so confirmation and password-reset emails link back to the app.
