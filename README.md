@@ -1,6 +1,6 @@
 # Lifebrained
 
-To dos with timers, repeats, categories, projects and a day plan; money across accounts with bills, planned expenses, expected income, debts and goals; and a calendar with regular and multi-day events. A static, installable PWA: no build step, no backend.
+To dos with timers, repeats, categories, projects and a day plan; money across accounts with bills, planned expenses, expected income, debts and goals; and a calendar with regular and multi-day events. A static, installable PWA: no build step; optional sync through the Tavern account.
 
 ## Deploy (GitHub Pages)
 GitHub Pages serves the `main` branch at https://lifebrained.theunassumingtavern.dev (the `CNAME` file sets the custom domain). Pushing to `main` publishes it. Each release's zip (Releases page) is an archive copy.
@@ -9,13 +9,13 @@ GitHub Pages serves the `main` branch at https://lifebrained.theunassumingtavern
 Everything is saved in the browser's localStorage on the device you use, so each device or browser keeps its own copy. Without an account, data stays on that device only; Settings › Backup file saves and restores a backup file. With an account (below), data syncs to Supabase and a copy is saved there every day. First launch shows example entries; "Clear them" removes them.
 
 ## Accounts and sync (Supabase)
-Each person signs in with their own email and password and sees only their own data. Changes save on the device first and sync in the background, so the app keeps working offline. If two devices both changed things before syncing, the app asks which version to keep and saves the other as a cloud backup.
+Each person signs in with a Tavern account (email and password; sign-up also asks a display name and a username), the same account as the other Tavern apps, and sees only their own data. Changes save on the device first and sync in the background, so the app keeps working offline. If two devices both changed things before syncing, the app asks which version to keep and saves the other as a cloud backup.
 
 ## Supabase setup (one time)
-Lifebrained uses the Tavern project (the same Supabase project as BLOODSOUP HELL Companion), so one Tavern account signs in to every Tavern app. Its tables were added there with `supabase-setup.sql`. The steps below are for setting up a fresh project.
+Lifebrained uses the Tavern project (the same Supabase project as BLOODSOUP HELL Companion), so one Tavern account signs in to every Tavern app. Its tables were added there with `supabase-setup.sql`. On the Tavern project, Authentication › URL Configuration must list https://lifebrained.theunassumingtavern.dev under Redirect URLs (the Site URL stays BSH's), or password-reset emails open BSH's site. The steps below are for setting up a fresh project.
 1. Create a free project at supabase.com.
 2. SQL Editor › New query: paste all of `supabase-setup.sql` and press Run (safe to run again).
-3. Authentication › URL Configuration: set Site URL to https://lifebrained.theunassumingtavern.dev, so confirmation and password-reset emails link back to the app.
+3. Fresh project only: Authentication › URL Configuration: set Site URL to https://lifebrained.theunassumingtavern.dev, so confirmation and password-reset emails link back to the app.
 4. Optional: Authentication › Sign In / Providers › Email: turn off "Confirm email" to skip the confirmation email at sign-up. Supabase's built-in email service only sends a few emails per hour; for more, add your own SMTP under Authentication › Emails › SMTP Settings.
 5. Project Settings › API Keys (or API): copy the Project URL and the publishable key into `config.js` before deploying, so nobody has to type them. They can also be entered in the app under Settings › Account › Set up accounts.
 
