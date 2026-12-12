@@ -1,5 +1,5 @@
 # Handoff
-Last updated 2026-12-11 18:10 (docs: hosting now the home server and tunnel, not GitHub; before that, docs benchmark answers: README/ARCHITECTURE/BACKLOG fixes; before that, Tavern server Part A done). Overwrite each time; keep under 40 lines. Change record: HISTORY.md (don't read unless asked).
+Last updated 2026-12-11 19:42 (docs: nightly backlog sweep added, SWEEPS.md and SWEEP-BACKLOG.md; before that, hosting now the home server and tunnel). Overwrite each time; keep under 40 lines. Change record: HISTORY.md (don't read unless asked).
 
 ## Goal
 Lifebrained: one phone-first place for to dos, money and calendar, synced per person through Supabase accounts. Never assume for Ricky (bills paid / income received only when he confirms).
@@ -21,6 +21,7 @@ Lifebrained: one phone-first place for to dos, money and calendar, synced per pe
 - Hosted on the home server from `main` (Caddy behind the Cloudflare Tunnel); Netlify is no longer used. A push of `main` to the server goes live.
 - Pattern View is a 5th bottom tab. "Clear all" in Logs stays as is (cleared to dos drop out of the To dos done charts).
 - User guide wording (`guideHTML()` in app.js) is a first draft; Ricky may send edits.
+- 2026-12-11 (Ricky): nightly backlog sweep (SWEEPS.md, SWEEP-BACKLOG.md) on `Nightly-backlog`, run by the home server's nightly run after BSH's; builds up to two BACKLOG items a night, and on a night with nothing to build reviews one test area. CLAUDE.md Shipping extended for `Nightly-*` branches like BSH's.
 - 2026-12-08 (Ricky): PROJECT-TASKS.md and the task lock removed in all four repos: scheduled sessions can't get the repos attached, so chained phase sessions don't work. Multi-session work is planned in BACKLOG.md and run in sessions Ricky starts.
 
 ## Next steps

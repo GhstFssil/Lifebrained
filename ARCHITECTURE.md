@@ -26,10 +26,12 @@
 - Only the publishable key belongs in the repo.
 
 ## Deploy
-The home server hosts it (Tavern-Manager's `SERVER.md`): the repo is `/srv/git/lifebrained.git` (`origin`), Caddy serves `main` from `/srv/www/lifebrained`, and the Cloudflare Tunnel `tavern` puts it online at https://lifebrained.theunassumingtavern.dev; a push of `main` to the server goes live. Netlify is no longer used. The server's release hook (`/srv/git/hooks/release`) also makes a `vN` release (N = `APP_VERSION`) with the app zip and `supabase-setup.sql` (an archive copy, in `/srv/releases/lifebrained/vN/`) on every push to `main` that changes the app; docs, tests and tools pushes make none. Branches: `next` (all agent work), `main` (published versions). Release steps are in CLAUDE.md.
+The home server hosts it (Tavern-Manager's `SERVER.md`): the repo is `/srv/git/lifebrained.git` (`origin`), Caddy serves `main` from `/srv/www/lifebrained`, and the Cloudflare Tunnel `tavern` puts it online at https://lifebrained.theunassumingtavern.dev; a push of `main` to the server goes live. Netlify is no longer used. The server's release hook (`/srv/git/hooks/release`) also makes a `vN` release (N = `APP_VERSION`) with the app zip and `supabase-setup.sql` (an archive copy, in `/srv/releases/lifebrained/vN/`) on every push to `main` that changes the app; docs, tests and tools pushes make none. Branches: `next` (all agent work), `main` (published versions), `Nightly-<tag>` (`Nightly-backlog`): one long-lived branch per nightly sweep, created from `main` on its first night; every night adds to it and first takes in `main` and the other `Nightly-*` branches, never `next`; interactive sessions take in all of them (CLAUDE.md, Shipping). Release steps are in CLAUDE.md.
+- Nightly merges to `main`: when Ricky merges one or more `Nightly-*` branches to `main` and the merge makes a release, add a decimal to `APP_VERSION` if it has none (7 -> 7.1), otherwise raise it (7.1 -> 7.2), and raise `CACHE` to its next whole number, once for every branch merged in that sitting. A merge of only tests, sweep reports or docs gets no bump. Merge with `git merge --no-ff` (HISTORY.md's union driver, `.gitattributes`), delete the BACKLOG.md entries the sweep parked under "Built on Nightly-backlog", then merge `main` into `next`. The sweeps never bump anything themselves.
+- Find nightly branches with `git ls-remote origin 'refs/heads/Nightly-*'`. What one holds that `next` doesn't: SWEEPS.md, Merging.
 
 ## Run and test
-No test folder. After a change, run the quick targeted check in CLAUDE.md (headless Chromium at 390px). Sync is tested only against a mock Supabase server.
+No test folder yet: the nightly backlog sweep starts `tests/` (with `tests/README.md`) when it first builds an item or reviews a test area (SWEEPS.md, Testing rules). After a change, run the quick targeted check in CLAUDE.md (headless Chromium at 390px). Sync is tested only against a mock Supabase server.
 
 ## Docs
 - `README.md`: what it is, deploy, Supabase setup, updating, files.
@@ -38,3 +40,4 @@ No test folder. After a change, run the quick targeted check in CLAUDE.md (headl
 - `HANDOFF.md`: current state; overwritten each time.
 - `BACKLOG.md`: open bugs and ideas.
 - `HISTORY.md`: append-only record of every change since 2026-11-20; not read unless Ricky asks.
+- `SWEEPS.md`: shared rules for the nightly sweeps (and the nightly run's prompt); `SWEEP-<TAG>.md`: one per sweep (`SWEEP-BACKLOG.md`, the backlog). Their reports and state files: `sweep-reports/` (on the sweep's branch).
