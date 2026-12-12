@@ -5,6 +5,7 @@ Each sweep takes a small, fixed share of the work every night, unattended, and s
 | Sweep | Tag | Branch | Its file | Each night |
 |---|---|---|---|---|
 | The backlog | `backlog` | `Nightly-backlog` | `SWEEP-BACKLOG.md` | up to two BACKLOG.md items built; nothing to build: a test sweep night |
+| Performance & etc. | `perf-etc` | `Nightly-perf-etc` | `SWEEP-PERF-ETC.md` | one slice (5): the code measured for wasted work, or the files no other sweep reads; economy throughout |
 | The test suite | `tests` | `Nightly-tests` | `SWEEP-TESTS.md` | not scheduled: a backlog night with nothing to build becomes one; one test area, at most 3 tests changed |
 
 ## Unattended rules
@@ -41,7 +42,7 @@ If the branch has none yet, start with the sweep file's starting values and an e
 6. **If a usage limit stops you**, write the step you reached in the report, update the state file, and push whatever is safe (only commits whose tests passed).
 
 ## Testing rules
-- Tests live in `tests/` once the sweep has made it (`tests/README.md` maps files to areas; until then there is no suite). They are plain node scripts using Playwright (installed globally on the server; the nightly run sets `NODE_PATH`), each serving the repo with a small static server, checking at 390px in light and dark, and printing `PASS`/`FAIL` lines and a last line `ALL PASS` or `FAILED n`. Run one file at a time, e.g. `timeout 115 node tests/todos.js . | grep -E "FAIL|^ALL"`.
+- Tests live in `tests/` once the sweep has made it (`tests/README.md` maps files to areas; until then there is no suite). They are plain node scripts using Playwright (installed globally on the server; the nightly run sets `NODE_PATH`), each serving the repo with a small static server, checking at 390px in light and dark, and printing `PASS`/`FAIL` lines and a last line `ALL PASS` or `FAILED n` (the sql area: a shell script, `sudo sh tests/sql.sh`, same output). Run one file at a time, e.g. `timeout 115 node tests/todos.js . | grep -E "FAIL|^ALL"`.
 - After every change: CLAUDE.md's quick check (headless Chromium at 390px, light and dark for UI changes, no console errors), the test files for the area touched, plus every test in the state file's "Tests added by nights" for that area.
 - Sync is tested only against a mock Supabase server (no test talks to the real one). A database change updates `supabase-setup.sql` (safe to re-run) and the app's sync code together; the report and the message must say the SQL file has to be re-run when this is published.
 - An upgrade in `normalize()` gets a test that loads saved data in the old shape and checks nothing is lost.
@@ -80,7 +81,7 @@ Questions move forward only in the night's own session: after the message, Ricky
 - The version: one decimal per merge to `main` that makes a release (ARCHITECTURE.md, Deploy). When a sweep's work reaches `main`, delete the BACKLOG.md entries its sweep file parked for that moment.
 
 ## The nightly run
-The sweeps run on the home server, one after another, so the small box never runs two at once and their pushes to `main` never meet: `/srv/sweeps/nightly`, started by the user timer `nightly-sweeps.timer` at 0:00 America/Chicago (Tavern-Manager's `SERVER.md`, Nightly sweeps). Order: BSH backlog; Lifebrained backlog; Poly Runner backlog, bugs, perf, gameplay edges, Path Editor edges, tests; Tavern backlog; then the Tavern docs benchmark last, so it sees the others' docs. Each sweep starts in a fresh clone, `/srv/sweeps/work/<repo>`, of the server repo `/srv/git/<repo>.git` (its `origin`), runs headless with no approval prompts and at most 90 minutes, and writes its final message to `/srv/sweeps/logs/<date>-<repo>-<tag>.md` (the whole session: the `.log` beside it, kept 60 days). Each sweep's prompt is the one below, with the sweep's name and file filled in:
+The sweeps run on the home server, one after another, so the small box never runs two at once and their pushes to `main` never meet: `/srv/sweeps/nightly`, started by the user timer `nightly-sweeps.timer` at 0:00 America/Chicago (Tavern-Manager's `SERVER.md`, Nightly sweeps). Order: BSH backlog, performance & etc.; Lifebrained backlog, performance & etc.; Poly Runner backlog, bugs, perf, gameplay edges, Editor edges & etc., tests; Tavern backlog, performance & etc.; then the Tavern docs benchmark last, so it sees the others' docs. Each sweep starts in a fresh clone, `/srv/sweeps/work/<repo>`, of the server repo `/srv/git/<repo>.git` (its `origin`), runs headless with no approval prompts and at most 90 minutes, and writes its final message to `/srv/sweeps/logs/<date>-<repo>-<tag>.md` (the whole session: the `.log` beside it, kept 60 days). Each sweep's prompt is the one below, with the sweep's name and file filled in:
 ```
 You are the nightly <sweep name> sweep for Ricky's app Lifebrained. Nobody is watching this session: never ask questions.
 

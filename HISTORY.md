@@ -67,3 +67,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-11 19:21 | main (docs) | CLAUDE.md (Ricky's go): publishing runs no tests; the sessions that change files run the relevant tests
 - 2026-12-11 19:42 | main (docs) | Nightly backlog sweep added (Ricky): SWEEPS.md, SWEEP-BACKLOG.md (built items, test review when nothing to build); CLAUDE.md, ARCHITECTURE.md and HANDOFF.md for the Nightly-backlog branch
 - 2026-12-11 19:57 | main (docs) | Sweeps (Ricky): a backlog night with nothing to build becomes a test sweep night (SWEEP-TESTS.md); questions for Ricky carry a recommended answer and confidence, asked dates noted, 80%+ after two asks taken as the answer; CLAUDE.md BACKLOG rule
+- 2026-12-11 20:11 | main (docs) | Sweeps (Ricky): new performance & etc. sweep (SWEEP-PERF-ETC.md) for the code and the files no sweep read; test sweep reads for economy; run order updated
