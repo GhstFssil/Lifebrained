@@ -62,3 +62,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-08 19:37 | main (docs) | CLAUDE.md: new rule, check that a tool, schedule or environment feature works before saying it can be done (Ricky approved, after the chained phase sessions failed).
 - 2026-12-08 20:38 | main (docs) | HANDOFF: Tavern server Part A done (Ricky: data check good); Part B tracked in Tavern-Manager.
 - 2026-12-09 09:43 | main (docs) | Docs benchmark 2026-12-09 answers (Ricky): README names the Tavern account, sign-up fields and the Redirect URL step; ARCHITECTURE adds the Pattern View sections and lifebrained-kept-copy, old project kept until Ricky retires it
+- 2026-12-11 18:10 | main | Docs: hosting, releases and sweeps described as the home server (repo /srv/git, Caddy, Cloudflare Tunnel, release hook, nightly run), not GitHub/Pages (Ricky, Tavern server B3 part 6)

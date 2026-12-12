@@ -5,6 +5,9 @@ Format: `- [ ] (XYYMMDD) short description; where/how to reproduce`, X = who (C 
 ## Unsorted Improvements
 - [ ] (R261206) Repeating tasks should appear on the schedule for each day they're set to repeat in the calendar view, instead of just the next day.
 - [ ] (R261206) Ability to skip tasks, removing/advancing them without deleting or completing them (still logged, but marked as skipped and not included in the completed section).
+- [ ] (R261210) Should be able to enter a negative amount in accounts when editing balances.
+- [ ] (R261210) Planned Pay Date for bills: enter a date to pay a bill early or late, which affects when the app asks for a payment the relevant month but doesn't affect the default schedule.
+- [ ] (R261210) Sub-orders for tasks, adding a second ordering category (e.g. Date and custom)
 
 ## Bugs
 _none logged yet_

@@ -2,8 +2,8 @@
 
 To dos with timers, repeats, categories, projects and a day plan; money across accounts with bills, planned expenses, expected income, debts and goals; and a calendar with regular and multi-day events. A static, installable PWA: no build step; optional sync through the Tavern account.
 
-## Deploy (GitHub Pages)
-GitHub Pages serves the `main` branch at https://lifebrained.theunassumingtavern.dev (the `CNAME` file sets the custom domain). Pushing to `main` publishes it. Each release's zip (Releases page) is an archive copy.
+## Deploy (home server)
+Ricky's home server serves the `main` branch (Caddy, put online by a Cloudflare Tunnel) at https://lifebrained.theunassumingtavern.dev. Pushing `main` to the server's repo publishes it. Each release's zip (in `/srv/releases/lifebrained/` on the server) is an archive copy.
 
 ## Data
 Everything is saved in the browser's localStorage on the device you use, so each device or browser keeps its own copy. Without an account, data stays on that device only; Settings › Backup file saves and restores a backup file. With an account (below), data syncs to Supabase and a copy is saved there every day. First launch shows example entries; "Clear them" removes them.
@@ -28,7 +28,7 @@ Free Supabase projects can be paused after a stretch of no use. The app keeps wo
 The Supabase JavaScript library (MIT license) is included in `vendor/` so the app works offline.
 
 ## Updating
-The version is `APP_VERSION` in `app.js` and the cache name is `CACHE` in `sw.js`. Both are bumped with every push to `main` that makes a release (anything but docs, `tests/` and `tools/`), or installed copies may keep showing the old files. Each such push also makes a GitHub release with the app zip. Keep the app at the same address: saved data belongs to it.
+The version is `APP_VERSION` in `app.js` and the cache name is `CACHE` in `sw.js`. Both are bumped with every push to `main` that makes a release (anything but docs, `tests/` and `tools/`), or installed copies may keep showing the old files. Each such push also makes a release with the app zip on the server. Keep the app at the same address: saved data belongs to it.
 
 ## Files
 See `ARCHITECTURE.md` for what each file does. The `lb-icon-*` icons have new file names since 0.3 so iPhone picks up the LB icon when the app is added to the home screen again; iPhone never updates the icon of an app that is already on the home screen.
