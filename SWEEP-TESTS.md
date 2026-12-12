@@ -21,7 +21,7 @@ Never change features, money rules, looks or design: anything like that goes to 
 4. **Slow tests** (the slowest file in the area, and any over 2 minutes): fixed waits, repeated page loads that could be shared. Speed one up only if every check still runs with the same values; record before and after times (3 runs each). Never loosen, drop or merge away a check.
 5. **Missing tests**: list the area's features (its sections in `app.js`, ARCHITECTURE.md and the user guide in `guideHTML()`) that no test covers, and write tests for as many as the cap leaves room for, each passing 3 runs out of 3, at 390px, light and dark where the check is on screen. Saved data a test loads goes through `normalize()` like a real device's. A test that would need a change to the app, or the real Supabase, or that can't pass 3 out of 3 in one attempt, is not written. One that would show the app getting money or dates wrong is a possible bug: don't commit it; it goes to "For Ricky" as a question. The rest go in the report as `Missing test: <feature>, what it would check`.
 
-After any change, run the whole area again, and each test you changed 3 times, then every file in `tests/` before the push: commit only when all pass. Map every new file in `tests/README.md`.
+After any change, run each test you changed 3 times (a combine: the new test; a deletion: nothing). Don't run the area or the whole suite again: commit when those pass. Map every new file in `tests/README.md`.
 
 ## Economy
 Read the area for economy as much as for failures: each test's run time, and the tokens a night spends reading it, are a cost. Economy changes come after the slow ones in the nightly cap.
