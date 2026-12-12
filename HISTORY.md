@@ -72,3 +72,5 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-11 21:52 | main (docs) | SWEEPS.md: branch sweeps' HISTORY.md lines give minutes and efficiency; HANDOFF updated (Ricky)
 - 2026-12-12 01:00 | Nightly-backlog | backlog: built repeating to dos on each repeat day in the calendar, negative account balance on iPhone; skip to dos moved to questions; report sweep-reports/2026-12-12-backlog.md; 5 min, efficiency 85
 - 2026-12-12 01:17 | Nightly-perf-etc | perf-etc: slice 1, date and money formatters made once (boot with a big state about 1.2 s to 0.2 s); report sweep-reports/2026-12-12-perf-etc.md; 16 min, efficiency 78
+- 2026-12-12 07:28 | main (backlog editor) | BACKLOG: Nightly Sweep Questions: 3 answers (Gh_stF_ssil)
+- 2026-12-12 08:13 | main (docs) | SWEEPS: test budget in Testing rules (only tests covering the change, one run per change, no checks of failures outside it, timeout 240, no whole-suite run before the push); Ricky, after the 2026-12-12 night ran out of usage

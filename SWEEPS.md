@@ -45,12 +45,18 @@ If the branch has none yet, start with the sweep file's starting values and an e
 6. **If a usage limit stops you**, write the step you reached in the report, update the state file, and push whatever is safe (only commits whose tests passed).
 
 ## Testing rules
+- **Test budget** (Ricky, 2026-12-12). Testing is most of a night's usage, so a sweep runs only as much as proves its change. This overrides CLAUDE.md's Testing and every other rule here that asks for more. The tests sweep is exempt: its own file decides.
+  - Only the tests that cover the change: the test files (or test names) that exercise the code you changed, plus any test you wrote. No whole areas, no whole suite, no runs "to be safe". A slow test runs only when the change touches what it checks.
+  - One run per change: re-run a test only after changing the code or the test. Several fixes in one night: test them together once where you can.
+  - A failing test that doesn't cover your change: don't re-run it, don't run it on the previous build, don't debug it. Note it in the report for the tests sweep. Before checking any failure, read tonight's earlier sweep messages (`/srv/sweeps/logs/<tonight>-*.md`): a failure one of them already found on the previous build isn't checked again.
+  - A failing test that covers your change: re-run it alone once; only if it fails again, run it on the previous build (below).
+  - No long waits: every test command runs under `timeout 240`; split a longer run into pieces (a single test that can't be split gets its own command). A wait over 5 minutes drops the session's cache, and its whole context is paid for again.
+  - No code changed (only `.md` files, or nothing): no tests.
 - Tests live in `tests/` once the sweep has made it (`tests/README.md` maps files to areas; until then there is no suite). They are plain node scripts using Playwright (installed globally on the server; the nightly run sets `NODE_PATH`), each serving the repo with a small static server, checking at 390px in light and dark, and printing `PASS`/`FAIL` lines and a last line `ALL PASS` or `FAILED n` (the sql area: a shell script, `sudo sh tests/sql.sh`, same output). Run one file at a time, e.g. `timeout 115 node tests/todos.js . | grep -E "FAIL|^ALL"`.
-- After every change: CLAUDE.md's quick check (headless Chromium at 390px, light and dark for UI changes, no console errors), the test files for the area touched, plus every test in the state file's "Tests added by nights" for that area.
+- After every change: CLAUDE.md's quick check (headless Chromium at 390px, light and dark for UI changes, no console errors), the test files that cover the change, plus any test in the state file's "Tests added by nights" that covers it.
 - Sync is tested only against a mock Supabase server (no test talks to the real one). A database change updates `supabase-setup.sql` (safe to re-run) and the app's sync code together; the report and the message must say the SQL file has to be re-run when this is published.
 - An upgrade in `normalize()` gets a test that loads saved data in the old shape and checks nothing is lost.
-- Before the push: every file in `tests/`, one at a time.
-- A failing test: re-run it alone twice. Then run it on the previous build: `git fetch --depth=1 origin tag v<N>` (N = `main`'s `APP_VERSION`), `git worktree add /tmp/prev v<N>`, then the same file from the current tree against it (`node tests/<file> /tmp/prev`). Fails only on the new build: a regression; fix the app, not the test. Fails on both: a stale test; if behaviour changed on purpose, update it in the same commit. Never loosen a check or change the app to make a test pass.
+- A failing test that covers the change: re-run it alone once. If it fails again, run it on the previous build: `git fetch --depth=1 origin tag v<N>` (N = `main`'s `APP_VERSION`), `git worktree add /tmp/prev v<N>`, then the same file from the current tree against it (`node tests/<file> /tmp/prev`). Fails only on the new build: a regression; fix the app, not the test. Fails on both: a stale test; if behaviour changed on purpose, update it in the same commit. Never loosen a check or change the app to make a test pass.
 - Commit only when all of those pass. If a change makes anything worse, undo it. After two failed attempts at the same fix, undo it and write it up in the report.
 
 ## HISTORY.md
