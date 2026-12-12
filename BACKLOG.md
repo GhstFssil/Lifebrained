@@ -3,9 +3,6 @@ Either of us adds items here (bugs, ideas, questions). Newest at the top of each
 Format: `- [ ] (XYYMMDD) short description; where/how to reproduce`, X = who (C Claude, R Ricky), e.g. `(C261206)`.
 
 ## Unsorted Improvements
-- [ ] (R261206) Repeating tasks should appear on the schedule for each day they're set to repeat in the calendar view, instead of just the next day.
-- [ ] (R261206) Ability to skip tasks, removing/advancing them without deleting or completing them (still logged, but marked as skipped and not included in the completed section).
-- [ ] (R261210) Should be able to enter a negative amount in accounts when editing balances.
 - [ ] (R261210) Planned Pay Date for bills: enter a date to pay a bill early or late, which affects when the app asks for a payment the relevant month but doesn't affect the default schedule.
 - [ ] (R261210) Sub-orders for tasks, adding a second ordering category (e.g. Date and custom)
 
@@ -15,7 +12,13 @@ _none logged yet_
 ## Ideas
 - [ ] (R261129) Vacation Packing Checklist, with standard sets (that can be set and edited by the user, and titled; e.g. "Camping", "Europe") and trip-specific custom items that can be added a la carte. And it can have separate sections for each piece of luggage.
 
+## Built on Nightly-backlog (not yet published)
+- [x] (C261212) backlog: repeating to dos show on every day they come back in the calendar (R261206); tests/calendar.js
+- [x] (C261212) backlog: negative account balances can be typed on iPhone (R261210); tests/money.js
+
 ## Nightly Sweep Questions
+- [ ] (C261212) backlog: Skip to dos (R261206: skip without deleting or completing, still logged as skipped, not in Completed); Q: put a Skip button in the to do's edit sheet beside Delete, a skipped repeating one moves to its next date and a skipped one-off leaves the list, skipped ones listed in their own "Skipped" section under Completed in Logs and not counted as done anywhere (times, Pattern View)?; Rec: yes (70%); app.js completeOne(), viewLogs(), sheet 'task'; asked 2026-12-12
+- [ ] (C261212) backlog: Efficiency: tests/helpers.js open() also seeds the UI state (lifebrained-ui, e.g. the Money sub-tab) and a saved(page, check) helper waits for the app's save; Q: make it?; Rec: yes (70%); tests/helpers.js; asked 2026-12-12
 
 ## Watch (untested)
 _none_
