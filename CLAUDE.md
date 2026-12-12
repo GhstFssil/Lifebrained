@@ -23,7 +23,7 @@ Don't edit this file without Ricky's approval. Keep it to 25 +/- 3 rules (22 to 
 - Sync can only be tested against a mock Supabase server (sandbox can't reach the real one).
 
 ## Project
-- Static PWA, no build step, plain JS. GitHub Pages serves `main` at https://lifebrained.theunassumingtavern.dev (`CNAME`): a push to `main` publishes the live site, so only docs-only pushes go there without Ricky saying so. Saved data belongs to the site's address.
+- Static PWA, no build step, plain JS. The home server serves `main` (Caddy behind the Cloudflare Tunnel) at https://lifebrained.theunassumingtavern.dev: a push of `main` to the server (`origin`) publishes the live site, so only docs-only pushes go there without Ricky saying so. Saved data belongs to the site's address.
 - `supabase-setup.sql` is safe to re-run. When it changes, tell Ricky whether he must re-run it in the Supabase SQL editor.
 - Never rename localStorage key `life-app-state-v1`. Upgrades in `normalize()` (app.js) must be additive.
 - Never assume for Ricky: bills count as paid and income as received only when he confirms.
@@ -31,7 +31,7 @@ Don't edit this file without Ricky's approval. Keep it to 25 +/- 3 rules (22 to 
 
 ## Shipping
 - Before starting work, fetch and merge every shared branch into your working branch: `main` and `next`. A docs-only push to `main` starts from `main` alone. On a conflict, stop and tell Ricky.
-- Work on `next` (in a cloud session, the assigned branch, merged into `next`). Only docs-only pushes and publishing reach `main`. Publish only when Ricky says so: merge `main` into `next`, bump the version if the push makes a release, then push `next` to `main`. `.github/workflows/release.yml` makes the `vN` release (tag, zip, SQL) from that push; never push tags yourself. Never give Ricky zips or artifacts unless he asks.
+- Work on `next` (in a cloud session, the assigned branch, merged into `next`). Only docs-only pushes and publishing reach `main`. Publish only when Ricky says so: merge `main` into `next`, bump the version if the push makes a release, then push `next` to `main`. The server's release hook makes the `vN` release (tag, zip, SQL, in `/srv/releases/lifebrained/`) from that push; never push tags yourself. Never give Ricky zips or artifacts unless he asks.
 - Docs-only pushes (only `.md` files, `.gitignore`, `.gitattributes`) go straight to `main`, then merge `main` into `next`; they never change the version unless Ricky explicitly says so.
 - A push that makes a release (anything outside docs, `tests/` and `tools/`) bumps `APP_VERSION` (app.js) and `CACHE` (sw.js) with it (`lifebrained-vN` -> `lifebrained-vN+1`) to the next whole number in that same push, unless Ricky says otherwise. A push of only `tests/` or `tools/` (plus docs) goes through `next` and bumps nothing.
 - When a session ends with unpublished work on `next`, also push its HANDOFF.md and BACKLOG.md changes to `main` (docs-only).
