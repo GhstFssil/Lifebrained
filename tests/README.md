@@ -1,0 +1,22 @@
+# Tests
+
+Plain node scripts using Playwright (installed globally; set `NODE_PATH` to the global `node_modules`). Each one serves the app folder with a small static server (`helpers.js`), opens it in headless Chromium at 390px in light and dark, and prints `PASS`/`FAIL` lines and a last line `ALL PASS` or `FAILED n`. Outside requests (web fonts) get an empty answer, so no test leaves the machine; sync is tested only against a mock Supabase server.
+
+Run one file at a time, against a folder holding the app (`.` for this tree, or an older build):
+```
+timeout 115 node tests/calendar.js . | grep -E "FAIL|^ALL"
+```
+
+## Areas (SWEEP-TESTS.md)
+| Area | What | File |
+|---|---|---|
+| todos | To dos, repeating tasks, supertasks, schedule blocks | `tests/todos.js` (not yet) |
+| money | accounts, bills, income, Plans, Overview | `tests/money.js` (not yet) |
+| calendar | calendar view, events, regular events | `tests/calendar.js` |
+| patterns | Pattern View | `tests/patterns.js` (not yet) |
+| settings | settings, week start, backups, user guide, sign-in and sync (mock Supabase) | `tests/settings.js` (not yet) |
+| sql | `supabase-setup.sql` loaded twice into a throwaway database | `tests/sql.sh` (not yet) |
+
+## Files
+- `helpers.js`: the static server, `open(state, {tab, scheme})` (a page with saved state seeded in localStorage, console errors collected in `page.errors`), `ok(name, cond)`.
+- `calendar.js`: a repeating to do shows on each day it comes back (dot, day list, block schedule), not on the days between; a finished one doesn't.
