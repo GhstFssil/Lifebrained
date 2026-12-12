@@ -790,6 +790,7 @@ function planDay(ds){
   var evTotal=items.reduce(function(s,i){return s+Math.max(0,Math.min(toMin(i.end),end)-Math.max(toMin(i.start),start))},0);
   /* supertasks are planned through their subtasks */
   var tasks=state.tasks.filter(function(x){var d=effDue(x);return !x.done&&!isSuper(x)&&d&&(isToday?d<=ds:d===ds)}).sort(byDueOrder);
+  if(ds>todayStr())tasks=tasks.concat(repeatsOn(ds));
   var every=(st.breakEvery>0&&st.breakLen>0)?st.breakEvery:0,blen=st.breakLen>0?st.breakLen:0;
   var cursor=isToday?Math.max(start,nm):start,since=0,taskTotal=0,breakTotal=0,res={},last=null,guard=0;
   tasks.forEach(function(t){
@@ -930,19 +931,42 @@ function repeatLabel(r){
   if(r.unit==='wdays')return (r.days||[]).map(function(d){return DN[d]}).join(', ');
   return '';
 }
+/* the repeat after base; dom keeps a monthly repeat on its day of the month */
+function repeatStep(r,base,dom){
+  var n=Math.max(1,r.n||1),g=0,x;
+  if(r.unit==='day')return addDays(base,n);
+  if(r.unit==='week')return addDays(base,7*n);
+  if(r.unit==='month')return addMonthsDs(base,n,dom||r.dom||parse(base).getDate());
+  if(!r.days||!r.days.length)return addDays(base,7);
+  x=addDays(base,1);while(r.days.indexOf(parse(x).getDay())<0&&g++<8)x=addDays(x,1);
+  return x;
+}
 function nextDue(t){
   var r=t.repeat,today=todayStr();
-  function from(base){
-    var n=Math.max(1,r.n||1),g=0,x;
-    if(r.unit==='day')return addDays(base,n);
-    if(r.unit==='week')return addDays(base,7*n);
-    if(r.unit==='month')return addMonthsDs(base,n,r.dom||parse(base).getDate());
-    if(!r.days||!r.days.length)return addDays(base,7);
-    x=addDays(base,1);while(r.days.indexOf(parse(x).getDay())<0&&g++<8)x=addDays(x,1);
-    return x;
-  }
-  var nx=from(t.due||today);
-  return nx<=today?from(today):nx;
+  var nx=repeatStep(r,t.due||today);
+  return nx<=today?repeatStep(r,today):nx;
+}
+/* the days an open repeating to do comes back on, from..to (after its current one; shown in the calendar, not stored) */
+function repeatOccs(t,from,to){
+  var out=[];
+  if(!t.repeat||t.done||t.spawned||!t.due)return out;
+  var dom=t.repeat.dom||parse(t.due).getDate(),d=nextDue(t),g=0;
+  while(d<=to&&g++<4000){if(d>=from)out.push(d);d=repeatStep(t.repeat,d,dom)}
+  return out;
+}
+function repeatTasks(){return state.tasks.filter(function(t){return t.repeat&&!t.done&&!t.spawned&&t.due})}
+/* one stand-in per repeat on ds: planned like a to do, never saved */
+function repeatsOn(ds){
+  return repeatTasks().filter(function(t){return repeatOccs(t,ds,ds).length}).map(function(t){
+    var o={id:t.id,title:t.title,est:isSuper(t)?KIDS[t.id].reduce(function(s,k){return s+baseEst(k)},0):baseEst(t),repeat:t.repeat,catId:t.catId,projId:t.projId};
+    if(t.parentId)o.parentId=t.parentId;
+    return o;
+  });
+}
+function repeatRow(o){
+  var p=o.parentId?parentOf(o):null;
+  return '<li class="row"><div class="grow"><div class="ttl"><button class="tbtn" data-act="editTask" data-id="'+o.id+'" aria-label="Edit '+esc(o.title)+'">'+esc(o.title)+'</button></div>'+
+    '<div class="sub">Repeats · est '+esc(fmtMins(o.est))+(p?' · in '+esc(p.title):'')+'</div>'+tagsFor(o,true)+'</div></li>';
 }
 function completeOne(t){
   var ms=elapsed(t),next=null;
@@ -1308,11 +1332,12 @@ function viewCalendar(){
   var h='<div class="calhead"><button data-act="calprev" aria-label="Previous month">‹</button><h3>'+esc(label)+'</h3><button data-act="calnext" aria-label="Next month">›</button></div>';
   h+='<div class="dow">'+wkOrder().map(function(i){return '<span>'+'SMTWTFS'[i]+'</span>'}).join('')+'</div><div class="cal">';
   for(var i=0;i<lead;i++)h+='<span></span>';
+  var reps={};repeatTasks().forEach(function(x){repeatOccs(x,ym+'-01',ym+'-'+pad(dim)).forEach(function(r){reps[r]=1})});
   for(var d=1;d<=dim;d++){
     var ds=ym+'-'+pad(d),dots='',items=dayItems(ds).filter(function(x){return !x.skipped});
     if(items.some(function(x){return x.kind==='event'}))dots+='<i class="dot e"></i>';
     if(items.some(function(x){return x.kind==='routine'}))dots+='<i class="dot r"></i>';
-    if(state.tasks.some(function(x){return !x.done&&!isSuper(x)&&effDue(x)===ds}))dots+='<i class="dot t"></i>';
+    if(state.tasks.some(function(x){return !x.done&&!isSuper(x)&&effDue(x)===ds})||reps[ds])dots+='<i class="dot t"></i>';
     if(billsOn(ds).some(function(o){return !o.bill.paid[o.ym]}))dots+='<i class="dot b"></i>';
     h+='<button class="day'+(ds===t?' today':'')+'" data-act="calday" data-date="'+ds+'" aria-pressed="'+(ds===calSel)+'" aria-label="'+esc(parse(ds).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))+'">'+d+'<span class="dots">'+dots+'</span></button>';
   }
@@ -1322,7 +1347,7 @@ function viewCalendar(){
   var bl=billsOn(calSel);
   var title=parse(calSel).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
   h+='<section class="blk"><h2>'+esc(title)+'<button data-act="add">Add</button></h2>';
-  var rows=evs.map(function(i){return itemRow(i,calSel)}).concat(tks.map(function(x){return taskRow(x,{flat:true})}),bl.map(function(o){return billRow(o,false)}));
+  var rows=evs.map(function(i){return itemRow(i,calSel)}).concat(tks.map(function(x){return taskRow(x,{flat:true})}),repeatsOn(calSel).map(repeatRow),bl.map(function(o){return billRow(o,false)}));
   var hh=hoursFor(calSel);
   h+=list(rows,'Nothing planned.')+'<p class="sub hint2">Day hours '+esc(fmtTime(hh.start))+' to '+esc(fmtTime(hh.end))+(hh.custom?' (set for this day)':'')+' <button class="lnk" data-act="plan" data-date="'+calSel+'">Edit</button></p></section>';
   if(calSel>=t)h+='<section class="blk"><h2>Block schedule</h2>'+timelineHTML(planDay(calSel),calSel)+'</section>';
@@ -1481,7 +1506,8 @@ function closeSheet(){
   sheet=null;$('#scrim').hidden=true;$('#sheet').hidden=true;$('#sheet').innerHTML='';
 }
 function closeAllSheets(){if(sheet)sheet.back=null;closeSheet()}
-function moneyInput(name,val,ph,neg){return '<input id="f-'+name+'" name="'+name+'" type="number" inputmode="decimal" step="0.01"'+(neg?'':' min="0"')+' value="'+(val==null||val===''?'':esc(String(val)))+'" placeholder="'+esc(ph||'0.00')+'">'}
+/* neg: a negative amount is allowed, so no decimal keypad (the iPhone's has no minus key) */
+function moneyInput(name,val,ph,neg){return '<input id="f-'+name+'" name="'+name+'" type="number"'+(neg?'':' inputmode="decimal" min="0"')+' step="0.01" value="'+(val==null||val===''?'':esc(String(val)))+'" placeholder="'+esc(ph||'0.00')+'">'}
 function dateField(label,name,val){return '<div class="field"><span class="fl"><label for="f-'+name+'">'+label+'</label><button type="button" class="lnk in" data-act="clearDate" data-for="f-'+name+'">No date</button></span><input id="f-'+name+'" name="'+name+'" type="date" value="'+esc(val||'')+'"></div>'}
 function chipsGroup(act,group,items,selected){return '<div class="chips">'+items.map(function(x){return '<button type="button" class="chip" data-act="'+act+'" data-g="'+group+'" data-v="'+esc(x[0])+'" aria-pressed="'+(selected.indexOf(x[0])>=0)+'">'+esc(x[1])+'</button>'}).join('')+'</div>'}
 function pastNames(){
@@ -1498,7 +1524,7 @@ function guideHTML(){
     ['Today','<p>A plan for the day built from your to dos and your regular schedule. Start, pause and finish a timer on a task. Lifebrained learns how long a task usually takes from your timed history. You can change your day start and end times and your breaks.</p>'],
     ['To do','<p>Add tasks with a due date and an estimate in minutes. Break a task into sub-tasks, give it a category or project, filter the list, select several at once, and drag to reorder.</p>'],
     ['Money','<p><b>Accounts:</b> a balance is what you set it to, plus everything you log after that. Log income, expenses and transfers as they happen.</p><p><b>Bills:</b> unpaid bills count toward your planned total until you mark them paid. <b>Expected income:</b> you confirm each paycheck when it arrives; nothing is assumed.</p><p><b>Planned purchases</b> do not count as spending until you mark them spent. <b>Debts:</b> payments you log lower the debt and count as spending. <b>Goals</b> track money you set aside or an account balance.</p>'],
-    ['Calendar','<p>Add events and tap one to edit it. Use the regular schedule for things that repeat every week, like work or class.</p>'],
+    ['Calendar','<p>Add events and tap one to edit it. Use the regular schedule for things that repeat every week, like work or class. A repeating to do shows on every day it comes back, marked Repeats; tap it to edit the to do.</p>'],
     ['Patterns','<p>See where your money and time go. Pick Spending, Time or To dos done, a period (week, month, 3 months or year) and whether to group by category or project. Use ‹ and › to step through earlier periods.</p><p>The tiles show the total, the change from the period before and the average. Tap a column in the chart to see its amount. Tap a category or project in the list to show only it in the chart; tap it again to show all. With projects, › opens a project\'s sub-projects, and the path above the tiles takes you back. Spending counts money out only. To dos you clear from Logs drop out of these charts.</p>'],
     ['Settings','<p><b>Tavern account:</b> the same account as the other Tavern apps (each app signs in separately). Sign in to sync between devices and keep cloud backups. <b>Categories</b> are shared by to dos and money and can have a monthly budget. <b>Projects</b> group to dos and spending, with sub-projects. <b>Week starts on:</b> the first day of the week for the calendar, weekday pickers and Pattern View weeks. <b>Backup file:</b> save one now and then somewhere safe, and restore from it if you lose data.</p>'],
     ['Tips','<p>Undo shows briefly after a change. After an update, open the app online once so it refreshes. On iPhone, password-reset emails open in Safari, not the home-screen app.</p>']

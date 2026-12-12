@@ -70,4 +70,6 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-11 20:11 | main (docs) | Sweeps (Ricky): new performance & etc. sweep (SWEEP-PERF-ETC.md) for the code and the files no sweep read; test sweep reads for economy; run order updated
 - 2026-12-11 20:52 | main (docs) | Sweeps: run time and 1-100 efficiency score in every report and message, one or two efficiency questions a night; backlog sweeps ask nothing in the session: questions go to BACKLOG.md "## Nightly Sweep Questions", answered on the Tavern landing's Nightly Sweep Questions page (Ricky)
 - 2026-12-11 21:52 | main (docs) | SWEEPS.md: branch sweeps' HISTORY.md lines give minutes and efficiency; HANDOFF updated (Ricky)
+- 2026-12-12 00:57 | Nightly-backlog | backlog: repeating to dos show on every day they come back in the calendar (dots, day list, block schedule), from R261206; tests/ started (helpers.js, calendar.js)
+- 2026-12-12 00:59 | Nightly-backlog | backlog: account balance field takes a minus sign on iPhone (no decimal keypad, which lacks one), from R261210; tests/money.js
 - 2026-12-12 01:00 | Nightly-backlog | backlog: built repeating to dos on each repeat day in the calendar, negative account balance on iPhone; skip to dos moved to questions; report sweep-reports/2026-12-12-backlog.md; 5 min, efficiency 85
