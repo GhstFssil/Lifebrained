@@ -10,7 +10,7 @@ timeout 115 node tests/calendar.js . | grep -E "FAIL|^ALL"
 ## Areas (SWEEP-TESTS.md)
 | Area | What | File |
 |---|---|---|
-| todos | To dos, repeating tasks, supertasks, schedule blocks | `tests/todos.js` (not yet) |
+| todos | To dos, repeating tasks, supertasks, schedule blocks | `tests/todos.js` |
 | money | accounts, bills, income, Plans, Overview | `tests/money.js` |
 | calendar | calendar view, events, regular events | `tests/calendar.js` |
 | patterns | Pattern View | `tests/patterns.js` (not yet) |
@@ -18,6 +18,7 @@ timeout 115 node tests/calendar.js . | grep -E "FAIL|^ALL"
 | sql | `supabase-setup.sql` loaded twice into a throwaway database | `tests/sql.sh` (not yet) |
 
 ## Files
-- `helpers.js`: the static server, `open(state, {tab, scheme})` (a page with saved state seeded in localStorage, console errors collected in `page.errors`), `ok(name, cond)`.
+- `helpers.js`: the static server, `open(state, {tab, scheme, ui})` (a page with saved state, and `ui` the UI state such as `{msub:'accounts'}` or `{tf:'logs'}`, seeded in localStorage; console errors collected in `page.errors`), `saved(page, check)` (waits up to 3 s for the app's save, gives the saved state or null), `ok(name, cond)`.
 - `calendar.js`: a repeating to do shows on each day it comes back (dot, day list, block schedule), not on the days between; a finished one doesn't.
+- `todos.js`: Skip in a to do's edit sheet: a repeating one moves to its next date, a one-off leaves the open list, no time is logged, and Logs lists skipped ones under Skipped, not Completed.
 - `money.js`: an account balance can be set below zero, and its field has no decimal keypad (the iPhone's has no minus key).
