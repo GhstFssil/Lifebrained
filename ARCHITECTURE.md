@@ -14,6 +14,7 @@
 
 ## Data
 - All data is one JSON `state` object in localStorage key `life-app-state-v1`. Never rename it. `normalize()` upgrades older data; upgrades must be additive.
+- A skipped to do is `done` with `skipped: true` (Skip in its edit sheet): no time logged, a repeating one spawns its next as usual, Logs lists it under Skipped, and Completed, Pattern View and the done counts leave it out.
 - Other keys: `life-app-tab`, `lifebrained-ui`, `lifebrained-sync` (sync meta), `lifebrained-supabase` (URL/key entered in-app), `lifebrained-auth` (Supabase session), `lifebrained-kept-copy` (the device copy kept before another account's data replaces it).
 - Saved data belongs to the site's address, so keep serving it at https://lifebrained.theunassumingtavern.dev.
 

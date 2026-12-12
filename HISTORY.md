@@ -82,4 +82,6 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-12 09:10 | main (docs) | SWEEP-TESTS: tests sweep: after a change only the changed tests re-run (no area or whole-suite re-run) (Ricky)
 - 2026-12-12 09:22 | main (docs) | SWEEPS: test budget, waits on a background test use its output file or process ID, never pgrep -f (it matched its own wait loop twice on 2026-12-12) (Ricky)
 - 2026-12-12 11:07 | v8 | published: service worker fetches revalidate with the server (cache: no-cache) so Safari stops showing old files after a deploy; server Caddyfile now sends Cache-Control: no-cache instead of max-age=600 (v7.2 to 8)
+- 2026-12-12 13:11 | Nightly-backlog | Skip to dos: a Skip button in the edit sheet; a repeating one moves to its next date, skipped ones listed under Skipped in Logs and not counted as done (Ricky's answer, 2026-12-12)
+- 2026-12-12 13:11 | Nightly-backlog | Tests: helpers.js open() seeds the UI state and saved() waits for the app's save (Efficiency answer from Ricky, 2026-12-12; commit 5f76179)
 - 2026-12-12 13:11 | Nightly-backlog | backlog: built Skip to dos and the test helpers (2026-12-12 run 2); report sweep-reports/2026-12-12-run2-backlog.md; 2 min, efficiency 88
