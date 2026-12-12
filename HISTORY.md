@@ -64,3 +64,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-09 09:43 | main (docs) | Docs benchmark 2026-12-09 answers (Ricky): README names the Tavern account, sign-up fields and the Redirect URL step; ARCHITECTURE adds the Pattern View sections and lifebrained-kept-copy, old project kept until Ricky retires it
 - 2026-12-11 18:10 | main | Docs: hosting, releases and sweeps described as the home server (repo /srv/git, Caddy, Cloudflare Tunnel, release hook, nightly run), not GitHub/Pages (Ricky, Tavern server B3 part 6)
 - 2026-12-11 18:17 | main | Docs: links point to Tavern-Manager's SERVER.md (the server guide is retired); release hook wording, not workflow
+- 2026-12-11 19:21 | main (docs) | CLAUDE.md (Ricky's go): publishing runs no tests; the sessions that change files run the relevant tests
