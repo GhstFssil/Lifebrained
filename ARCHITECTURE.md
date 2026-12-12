@@ -26,7 +26,7 @@
 - Only the publishable key belongs in the repo.
 
 ## Deploy
-The home server hosts it (Tavern-Manager's `docs/server-setup.md`): the repo is `/srv/git/lifebrained.git` (`origin`), Caddy serves `main` from `/srv/www/lifebrained`, and the Cloudflare Tunnel `tavern` puts it online at https://lifebrained.theunassumingtavern.dev; a push of `main` to the server goes live. Netlify is no longer used. The server's release hook (`/srv/git/hooks/release`) also makes a `vN` release (N = `APP_VERSION`) with the app zip and `supabase-setup.sql` (an archive copy, in `/srv/releases/lifebrained/vN/`) on every push to `main` that changes the app; docs, tests and tools pushes make none. Branches: `next` (all agent work), `main` (published versions). Release steps are in CLAUDE.md.
+The home server hosts it (Tavern-Manager's `SERVER.md`): the repo is `/srv/git/lifebrained.git` (`origin`), Caddy serves `main` from `/srv/www/lifebrained`, and the Cloudflare Tunnel `tavern` puts it online at https://lifebrained.theunassumingtavern.dev; a push of `main` to the server goes live. Netlify is no longer used. The server's release hook (`/srv/git/hooks/release`) also makes a `vN` release (N = `APP_VERSION`) with the app zip and `supabase-setup.sql` (an archive copy, in `/srv/releases/lifebrained/vN/`) on every push to `main` that changes the app; docs, tests and tools pushes make none. Branches: `next` (all agent work), `main` (published versions). Release steps are in CLAUDE.md.
 
 ## Run and test
 No test folder. After a change, run the quick targeted check in CLAUDE.md (headless Chromium at 390px). Sync is tested only against a mock Supabase server.
