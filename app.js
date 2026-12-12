@@ -34,23 +34,26 @@ function daysIn(y,m){return new Date(y,m,0).getDate()} /* m is 1-based */
 function addMonthsDs(ds,n,dom){var p=ds.split('-').map(Number),y=p[0],m=p[1]-1+n;y+=Math.floor(m/12);m=((m%12)+12)%12;return y+'-'+pad(m+1)+'-'+pad(Math.min(dom||p[2],daysIn(y,m+1)))}
 function uid(){return Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3)}
 function r2(n){return Math.round(n*100)/100}
-function money(n){n=r2(n);var neg=n<0,a=Math.abs(n);return (neg?'-':'')+'$'+a.toLocaleString('en-US',{minimumFractionDigits:Math.round(a*100)%100?2:0,maximumFractionDigits:2})}
+var NF=[0,2].map(function(m){return new Intl.NumberFormat('en-US',{minimumFractionDigits:m,maximumFractionDigits:2})});
+function money(n){n=r2(n);var neg=n<0,a=Math.abs(n);return (neg?'-':'')+'$'+NF[Math.round(a*100)%100?1:0].format(a)}
 function monthKey(s){return (s||todayStr()).slice(0,7)}
 function nextMonthKey(ym){var p=ym.split('-').map(Number),d=new Date(p[0],p[1],1);return d.getFullYear()+'-'+pad(d.getMonth()+1)}
 function billDate(b,ym){var p=ym.split('-').map(Number);return ym+'-'+pad(Math.min(b.day,daysIn(p[0],p[1])))}
 function fmtTime(t){if(!t)return 'All day';var p=t.split(':').map(Number);if(p[0]>=24)return 'Midnight';var h=p[0]%12||12;return h+':'+pad(p[1])+' '+(p[0]<12?'AM':'PM')}
-function short(ds){return parse(ds).toLocaleDateString('en-US',{month:'short',day:'numeric'})}
-function dateY(ds){var d=parse(ds);return d.getFullYear()===new Date().getFullYear()?short(ds):d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
-function monthLabel(ds){return parse(ds).toLocaleDateString('en-US',{month:'short',year:'numeric'})}
-function monthName(ym){return parse(ym+'-01').toLocaleDateString('en-US',{month:'long'})}
+/* date formatters made once: toLocaleDateString builds a new one on every call */
+var DF={};function dfmt(o){var k=JSON.stringify(o);return DF[k]||(DF[k]=new Intl.DateTimeFormat('en-US',o))}
+function short(ds){return dfmt({month:'short',day:'numeric'}).format(parse(ds))}
+function dateY(ds){var d=parse(ds);return d.getFullYear()===new Date().getFullYear()?short(ds):dfmt({month:'short',day:'numeric',year:'numeric'}).format(d)}
+function monthLabel(ds){return dfmt({month:'short',year:'numeric'}).format(parse(ds))}
+function monthName(ym){return dfmt({month:'long'}).format(parse(ym+'-01'))}
 function rel(ds){
   var d=diffDays(ds,todayStr());
   if(d===0)return 'Today'; if(d===1)return 'Tomorrow'; if(d===-1)return 'Yesterday';
   if(d<0)return -d+' days overdue';
-  if(d<7)return parse(ds).toLocaleDateString('en-US',{weekday:'long'});
+  if(d<7)return dfmt({weekday:'long'}).format(parse(ds));
   return dateY(ds);
 }
-function upDay(ds){var n=diffDays(ds,todayStr()),md=dateY(ds);if(n===1)return 'Tomorrow, '+md;if(n<7)return parse(ds).toLocaleDateString('en-US',{weekday:'long'})+', '+md;return parse(ds).toLocaleDateString('en-US',{weekday:'short'})+', '+md}
+function upDay(ds){var n=diffDays(ds,todayStr()),md=dateY(ds);if(n===1)return 'Tomorrow, '+md;if(n<7)return dfmt({weekday:'long'}).format(parse(ds))+', '+md;return dfmt({weekday:'short'}).format(parse(ds))+', '+md}
 function relInline(ds){var r=rel(ds);return r==='Today'||r==='Tomorrow'?r.toLowerCase():r}
 function relPast(ds){var d=diffDays(todayStr(),ds);if(d===0)return 'today';if(d===1)return 'yesterday';return dateY(ds)}
 function nameSort(a,b){return a.name.localeCompare(b.name)}
