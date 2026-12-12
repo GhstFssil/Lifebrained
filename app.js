@@ -1506,7 +1506,8 @@ function closeSheet(){
   sheet=null;$('#scrim').hidden=true;$('#sheet').hidden=true;$('#sheet').innerHTML='';
 }
 function closeAllSheets(){if(sheet)sheet.back=null;closeSheet()}
-function moneyInput(name,val,ph,neg){return '<input id="f-'+name+'" name="'+name+'" type="number" inputmode="decimal" step="0.01"'+(neg?'':' min="0"')+' value="'+(val==null||val===''?'':esc(String(val)))+'" placeholder="'+esc(ph||'0.00')+'">'}
+/* neg: a negative amount is allowed, so no decimal keypad (the iPhone's has no minus key) */
+function moneyInput(name,val,ph,neg){return '<input id="f-'+name+'" name="'+name+'" type="number"'+(neg?'':' inputmode="decimal" min="0"')+' step="0.01" value="'+(val==null||val===''?'':esc(String(val)))+'" placeholder="'+esc(ph||'0.00')+'">'}
 function dateField(label,name,val){return '<div class="field"><span class="fl"><label for="f-'+name+'">'+label+'</label><button type="button" class="lnk in" data-act="clearDate" data-for="f-'+name+'">No date</button></span><input id="f-'+name+'" name="'+name+'" type="date" value="'+esc(val||'')+'"></div>'}
 function chipsGroup(act,group,items,selected){return '<div class="chips">'+items.map(function(x){return '<button type="button" class="chip" data-act="'+act+'" data-g="'+group+'" data-v="'+esc(x[0])+'" aria-pressed="'+(selected.indexOf(x[0])>=0)+'">'+esc(x[1])+'</button>'}).join('')+'</div>'}
 function pastNames(){

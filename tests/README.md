@@ -11,7 +11,7 @@ timeout 115 node tests/calendar.js . | grep -E "FAIL|^ALL"
 | Area | What | File |
 |---|---|---|
 | todos | To dos, repeating tasks, supertasks, schedule blocks | `tests/todos.js` (not yet) |
-| money | accounts, bills, income, Plans, Overview | `tests/money.js` (not yet) |
+| money | accounts, bills, income, Plans, Overview | `tests/money.js` |
 | calendar | calendar view, events, regular events | `tests/calendar.js` |
 | patterns | Pattern View | `tests/patterns.js` (not yet) |
 | settings | settings, week start, backups, user guide, sign-in and sync (mock Supabase) | `tests/settings.js` (not yet) |
@@ -20,3 +20,4 @@ timeout 115 node tests/calendar.js . | grep -E "FAIL|^ALL"
 ## Files
 - `helpers.js`: the static server, `open(state, {tab, scheme})` (a page with saved state seeded in localStorage, console errors collected in `page.errors`), `ok(name, cond)`.
 - `calendar.js`: a repeating to do shows on each day it comes back (dot, day list, block schedule), not on the days between; a finished one doesn't.
+- `money.js`: an account balance can be set below zero, and its field has no decimal keypad (the iPhone's has no minus key).
