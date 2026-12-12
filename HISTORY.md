@@ -78,3 +78,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-12 00:59 | Nightly-backlog | backlog: account balance field takes a minus sign on iPhone (no decimal keypad, which lacks one), from R261210; tests/money.js
 - 2026-12-12 01:00 | Nightly-backlog | backlog: built repeating to dos on each repeat day in the calendar, negative account balance on iPhone; skip to dos moved to questions; report sweep-reports/2026-12-12-backlog.md; 5 min, efficiency 85
 - 2026-12-12 01:17 | Nightly-perf-etc | perf-etc: slice 1, date and money formatters made once (boot with a big state about 1.2 s to 0.2 s); report sweep-reports/2026-12-12-perf-etc.md; 16 min, efficiency 78
+- 2026-12-12 08:46 | v7.2 | published: merged Nightly-backlog and Nightly-perf-etc into main (two nightly merges, v7 to 7.2); parked Built on Nightly-backlog entries deleted

@@ -13,8 +13,6 @@ _none logged yet_
 - [ ] (R261129) Vacation Packing Checklist, with standard sets (that can be set and edited by the user, and titled; e.g. "Camping", "Europe") and trip-specific custom items that can be added a la carte. And it can have separate sections for each piece of luggage.
 
 ## Built on Nightly-backlog (not yet published)
-- [x] (C261212) backlog: repeating to dos show on every day they come back in the calendar (R261206); tests/calendar.js
-- [x] (C261212) backlog: negative account balances can be typed on iPhone (R261210); tests/money.js
 
 ## Nightly Sweep Questions
 - [ ] (C261212) backlog: Skip to dos (R261206: skip without deleting or completing, still logged as skipped, not in Completed); Q: put a Skip button in the to do's edit sheet beside Delete, a skipped repeating one moves to its next date and a skipped one-off leaves the list, skipped ones listed in their own "Skipped" section under Completed in Logs and not counted as done anywhere (times, Pattern View)?; Rec: yes (70%); app.js completeOne(), viewLogs(), sheet 'task'; asked 2026-12-12
