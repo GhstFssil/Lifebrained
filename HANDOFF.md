@@ -1,5 +1,5 @@
 # Handoff
-Last updated 2026-12-11 20:11 (docs: performance & etc. sweep and economy reading added to the sweeps; before that, backlog sweeps fall back to a test sweep).
+Last updated 2026-12-11 20:52 (docs: sweep run times, efficiency scores and Nightly Sweep Questions; before that, docs: performance & etc. sweep and economy reading added to the sweeps; before that, backlog sweeps fall back to a test sweep).
 
 ## Goal
 Lifebrained: one phone-first place for to dos, money and calendar, synced per person through Supabase accounts. Never assume for Ricky (bills paid / income received only when he confirms).
@@ -21,7 +21,7 @@ Lifebrained: one phone-first place for to dos, money and calendar, synced per pe
 - Hosted on the home server from `main` (Caddy behind the Cloudflare Tunnel); Netlify is no longer used. A push of `main` to the server goes live.
 - Pattern View is a 5th bottom tab. "Clear all" in Logs stays as is (cleared to dos drop out of the To dos done charts).
 - User guide wording (`guideHTML()` in app.js) is a first draft; Ricky may send edits.
-- 2026-12-11 (Ricky): nightly backlog sweep (SWEEPS.md, SWEEP-BACKLOG.md) on `Nightly-backlog`, after BSH's in the home server's nightly run: up to two BACKLOG items a night; with nothing left to build the night becomes a test sweep (SWEEP-TESTS.md, `Nightly-tests`). Questions for Ricky carry `Rec: <answer> (NN%)`; after two asks a Rec of 80%+ is taken as the answer. CLAUDE.md Shipping extended for `Nightly-*` like BSH's. A nightly performance & etc. sweep (`SWEEP-PERF-ETC.md`, `Nightly-perf-etc`) measures the code and reads the files no other sweep reads; test sweeps read for economy (combine tests, stale files, simpler wording).
+- 2026-12-11 (Ricky): nightly backlog sweep (SWEEPS.md, SWEEP-BACKLOG.md) on `Nightly-backlog`, after BSH's in the home server's nightly run: up to two BACKLOG items a night; with nothing left to build the night becomes a test sweep (SWEEP-TESTS.md, `Nightly-tests`). Questions for Ricky carry `Rec: <answer> (NN%)`; after two asks a Rec of 80%+ is taken as the answer. CLAUDE.md Shipping extended for `Nightly-*` like BSH's. A nightly performance & etc. sweep (`SWEEP-PERF-ETC.md`, `Nightly-perf-etc`) measures the code and reads the files no other sweep reads; test sweeps read for economy (combine tests, stale files, simpler wording). Ricky (2026-12-11): every sweep reports its run time and a 1-100 efficiency score and proposes one or two efficiency changes as BACKLOG questions; sweeps ask nothing in the session: questions go to BACKLOG.md "## Nightly Sweep Questions", answered on the Tavern landing's Nightly Sweep Questions page (SWEEPS.md, Time and efficiency; Answers from Ricky).
 - 2026-12-08 (Ricky): PROJECT-TASKS.md and the task lock removed in all four repos: scheduled sessions can't get the repos attached, so chained phase sessions don't work. Multi-session work is planned in BACKLOG.md and run in sessions Ricky starts.
 
 ## Next steps
