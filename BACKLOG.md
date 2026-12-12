@@ -15,5 +15,7 @@ _none logged yet_
 ## Ideas
 - [ ] (R261129) Vacation Packing Checklist, with standard sets (that can be set and edited by the user, and titled; e.g. "Camping", "Europe") and trip-specific custom items that can be added a la carte. And it can have separate sections for each piece of luggage.
 
+## Nightly Sweep Questions
+
 ## Watch (untested)
 _none_
