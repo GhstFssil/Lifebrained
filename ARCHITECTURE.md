@@ -31,7 +31,8 @@ The home server hosts it (Tavern-Manager's `SERVER.md`): the repo is `/srv/git/l
 - Find nightly branches with `git ls-remote origin 'refs/heads/Nightly-*'`. What one holds that `next` doesn't: SWEEPS.md, Merging.
 
 ## Run and test
-No test folder yet: the nightly sweeps start `tests/` (with `tests/README.md`) when the backlog sweep first builds an item or the test sweep first runs (SWEEPS.md, Testing rules). After a change, run the quick targeted check in CLAUDE.md (headless Chromium at 390px). Sync is tested only against a mock Supabase server.
+Tests live in `tests/` (`tests/README.md`: how to run, the areas, the files), plain node scripts with Playwright at 390px, light and dark. After a change, run the quick targeted check in CLAUDE.md and the area's test file. Sync is tested only against a mock Supabase server.
+- Repeating to dos are stored once (the current one); the calendar works out the days they come back on (`repeatOccs()`, `repeatsOn()`) and shows them as "Repeats" rows, dots and block-schedule blocks on future days, never saved.
 
 ## Docs
 - `README.md`: what it is, deploy, Supabase setup, updating, files.
