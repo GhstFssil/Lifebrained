@@ -5,11 +5,11 @@ Tag `tests`, branch `Nightly-tests`, one test area per night, at most 3 tests ch
 Never change features, money rules, looks or design: anything like that goes to Ricky (SWEEPS.md, For Ricky).
 
 ## State
-`sweep-reports/STATE-tests.md` holds `Next area: todos` (the starting value) and "Tests added by nights". Areas, in order: todos (To dos, repeating tasks, supertasks, schedule blocks), money (accounts, bills, income, Plans, Overview), calendar (calendar view, events, regular events), patterns (Pattern View), settings (settings, week start, backups, the user guide, sign-in and sync against a mock Supabase); after settings comes todos. An area's tests are `tests/<area>.js` (and any `tests/<area>-*.js`).
+`sweep-reports/STATE-tests.md` holds `Next area: todos` (the starting value) and "Tests added by nights". Areas, in order: todos (To dos, repeating tasks, supertasks, schedule blocks), money (accounts, bills, income, Plans, Overview), calendar (calendar view, events, regular events), patterns (Pattern View), settings (settings, week start, backups, the user guide, sign-in and sync against a mock Supabase), sql (`tests/sql.sh`: `supabase-setup.sql` loaded twice into a throwaway database in the local Postgres, with a stub of Supabase's auth written by the test, like Tavern-Manager's `tests/supabase-stub.sql`; if `pg_lsclusters` shows it down, `sudo pg_ctlcluster 17 main start` first and `stop` after; run it with `sudo sh tests/sql.sh`); after sql comes todos. An area's tests are `tests/<area>.js` (and any `tests/<area>-*.js`; sql: `tests/sql.sh`).
 
 **No suite yet.** If `tests/` doesn't exist (or the area has no file), the night starts it: `tests/README.md` (how to run, the areas, the file format in SWEEPS.md, Testing rules) and the area's file with up to 3 tests, step 5 only.
 
-**Nightly cap: 3 tests.** Each test added, edited (a fix, an update, a rename, a speed-up) or deleted counts as one (a check added to an existing file counts as one), in this order: stale updates and flaky fixes, then missing tests, then unclear and slow ones. Work past the cap goes in the report only; the area comes round again in five test nights. A regression is never touched, so it never counts.
+**Nightly cap: 3 tests.** Each test added, edited (a fix, an update, a rename, a speed-up) or deleted counts as one (a check added to an existing file counts as one), in this order: stale updates and flaky fixes, then missing tests, then unclear and slow ones. Work past the cap goes in the report only; the area comes round again in six test nights. A regression is never touched, so it never counts.
 
 ## The work
 1. **Run the area**, every file in it, one at a time, three times each; keep the times.
@@ -23,8 +23,15 @@ Never change features, money rules, looks or design: anything like that goes to 
 
 After any change, run the whole area again, and each test you changed 3 times, then every file in `tests/` before the push: commit only when all pass. Map every new file in `tests/README.md`.
 
+## Economy
+Read the area for economy as much as for failures: each test's run time, and the tokens a night spends reading it, are a cost. Economy changes come after the slow ones in the nightly cap.
+- **Combine**: two tests that check the same code and usually run together (the same area, the same setup) become one when that saves time (one boot, page load or build instead of two) and keeps every check, with the same values and thresholds. Record before and after times (3 runs each). A combine counts as one test changed.
+- **Stale**: a test, fixture or helper nothing runs or names (grep the tests, the runner, the docs and the state files) is deleted (one test changed); one you are not sure of goes in the report.
+- **Wording**: a check message, comment or first line that would say the same in fewer, plainer words gets them. Never change what a check checks.
+- **Docs**: two docs that point back and forth for the same thing, or a doc line that would be simpler with the same result, are not edited here (docs other than the tests' own README belong to `main`): write each as a question for Ricky with a Rec (combine into which file, or the simpler text).
+
 ## BACKLOG.md on `main`
 Only in the "For Ricky" commit (SWEEPS.md): questions, regressions and flaky tests it could not fix, under "## Bugs" or "## Questions for Ricky". The branch never edits BACKLOG.md.
 
 ## The message
-Name the sweep "the test suite", and give the area, the pass / flaky / failing counts before and after, the total time before and after, and the tests changed (one line each).
+Name the sweep "the test suite", and give the area, the pass / flaky / failing counts before and after, the total time before and after (and what economy saved), and the tests changed (one line each).
