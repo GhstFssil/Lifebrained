@@ -83,3 +83,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-12 09:22 | main (docs) | SWEEPS: test budget, waits on a background test use its output file or process ID, never pgrep -f (it matched its own wait loop twice on 2026-12-12) (Ricky)
 - 2026-12-12 11:07 | v8 | published: service worker fetches revalidate with the server (cache: no-cache) so Safari stops showing old files after a deploy; server Caddyfile now sends Cache-Control: no-cache instead of max-age=600 (v7.2 to 8)
 - 2026-12-12 13:11 | Nightly-backlog | backlog: built Skip to dos and the test helpers (2026-12-12 run 2); report sweep-reports/2026-12-12-run2-backlog.md; 2 min, efficiency 88
+- 2026-12-12 13:21 | Nightly-perf-etc | perf-etc: slice 2, cached date formatters in Logs, Calendar, header and Patterns (Logs redraw 589 to 276 ms); report sweep-reports/2026-12-12-run2-perf-etc.md; 9 min, efficiency 74
