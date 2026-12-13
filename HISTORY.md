@@ -85,3 +85,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-12 13:11 | Nightly-backlog | backlog: built Skip to dos and the test helpers (2026-12-12 run 2); report sweep-reports/2026-12-12-run2-backlog.md; 2 min, efficiency 88
 - 2026-12-12 13:21 | Nightly-perf-etc | perf-etc: slice 2, cached date formatters in Logs, Calendar, header and Patterns (Logs redraw 589 to 276 ms); report sweep-reports/2026-12-12-run2-perf-etc.md; 9 min, efficiency 74
 - 2026-12-12 15:02 | main (backlog editor) | BACKLOG: Nightly Sweep Questions: 3 answers (Gh_stF_ssil)
+- 2026-12-12 18:39 | main (docs) | docs: 1 docs benchmark question(s) in BACKLOG.md, Nightly Sweep Questions (2026-12-12 run 2)

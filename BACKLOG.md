@@ -26,5 +26,6 @@ _none logged yet_
   - A (Ricky, 2026-12-12): yes
 - [ ] (C261212) perf-etc: Efficiency: say in the sweep file how to time a redraw (click the view's own button inside page.evaluate, since render() is private and Playwright's click is blocked by the ask modal); Q: make it?; Rec: yes (80%); SWEEP-PERF-ETC.md, The work: slices 1 to 4
   - A (Ricky, 2026-12-12): yes
+- [ ] (C261212) docs: [fact] HANDOFF.md still says version 7: Gotchas "Version is 7; the next release makes it 8." -> "Version is 8 (cache `lifebrained-v10`); the next whole release makes it 9."; Done, add "2026-12-12: 7.2 published (`Nightly-backlog` and `Nightly-perf-etc` merged), then 8 (the service worker revalidates with the server so Safari shows new deploys)."; update "Last updated"; Q: make it?; Rec: yes (90%); HANDOFF.md, Gotchas and Done
 ## Watch (untested)
 _none_
