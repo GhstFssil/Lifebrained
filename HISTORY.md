@@ -101,3 +101,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-13 06:00 | main (docs) | docs: benchmark noted its open HANDOFF version question as asked again (now 8.2)
 - 2026-12-13 07:24 | main (docs) | SWEEPS.md, Answers from Ricky: answered .md-only docs: entries are the docs benchmark's to apply, not the backlog sweep's (Ricky)
 - 2026-12-13 07:33 | main (docs) | Portent's backlog and performance & etc. sweeps join the cycle (SWEEPS.md Order); answers no sweep can carry out get a Needs a session line (SWEEPS.md, Answers from Ricky; SWEEP-BACKLOG.md) (Ricky)
+- 2026-12-13 07:35 | main (backlog editor) | BACKLOG: Nightly Sweep Questions: 5 answers (Gh_stF_ssil)
