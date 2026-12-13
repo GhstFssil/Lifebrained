@@ -91,3 +91,6 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-12 20:15 | main | CLAUDE.md Shipping: publishing may also be done with the Tavern Docs page's Publish button (Ricky approved)
 - 2026-12-12 21:43 | main (docs) | SWEEP-DIALS.md: the sweeps' dials (backlog items, efficiency improvements, questions as a guide, edits per sweep), set from the landing's Docs page; SWEEPS.md Dials and the sweep files point at it (Ideas plan step 5, Ricky)
 - 2026-12-12 22:00 | main (docs) | SWEEPS.md: the sweeps run on the sweep cycle (Tavern SWEEPS.md, The sweep cycle), one a slot; a run's label <date> HH:MM is "tonight", logs <date>-<HHMM>-<repo>-<tag> (Ricky, Ideas plan step 7)
+- 2026-12-12 13:11 | Nightly-backlog | Skip to dos: a Skip button in the edit sheet; a repeating one moves to its next date, skipped ones listed under Skipped in Logs and not counted as done (Ricky's answer, 2026-12-12)
+- 2026-12-12 13:11 | Nightly-backlog | Tests: helpers.js open() seeds the UI state and saved() waits for the app's save (Efficiency answer from Ricky, 2026-12-12; commit 5f76179)
+- 2026-12-12 13:11 | Nightly-backlog | backlog: built Skip to dos and the test helpers (2026-12-12 run 2); report sweep-reports/2026-12-12-run2-backlog.md; 2 min, efficiency 88

@@ -16,7 +16,8 @@ function serve(root){
 }
 function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function addDays(ds,n){const p=ds.split('-').map(Number),d=new Date(p[0],p[1]-1,p[2]);d.setDate(d.getDate()+n);return ymd(d)}
-/* open the app with saved state (and tab) already in localStorage; scheme 'light' or 'dark' */
+/* open the app with saved state (and tab) already in localStorage; scheme 'light' or 'dark';
+   o.ui seeds the UI state (lifebrained-ui), e.g. {msub:'accounts'} for a Money sub-tab or {tf:'logs'} for To do › Logs */
 async function open(browser,base,st,o){
   o=o||{};
   const ctx=await browser.newContext({viewport:{width:390,height:844},colorScheme:o.scheme||'light',serviceWorkers:'block'});
@@ -26,22 +27,31 @@ async function open(browser,base,st,o){
   page.on('console',m=>{if(m.type()==='error')page.errors.push(m.text())});
   /* outside requests (web fonts) get an empty answer: the tests never leave the machine */
   await page.route(u=>!u.href.startsWith(base),r=>r.fulfill({status:200,contentType:'text/css',body:''}));
-  await page.addInitScript(([s,tab])=>{if(!sessionStorage.getItem('seeded')){localStorage.setItem('life-app-state-v1',JSON.stringify(s));if(tab)localStorage.setItem('life-app-tab',tab);sessionStorage.setItem('seeded','1')}},[st,o.tab||'']);
+  await page.addInitScript(([s,tab,ui])=>{if(!sessionStorage.getItem('seeded')){localStorage.setItem('life-app-state-v1',JSON.stringify(s));if(tab)localStorage.setItem('life-app-tab',tab);if(ui)localStorage.setItem('lifebrained-ui',JSON.stringify(ui));sessionStorage.setItem('seeded','1')}},[st,o.tab||'',o.ui||null]);
   await page.goto(base+'/index.html');
   await page.waitForSelector('#view *');
   page.ctx=ctx;
   return page;
+}
+/* wait (up to 3 s) for the app's save: resolves to the saved state once check(state) is true, or null */
+async function saved(page,check){
+  for(let i=0;i<30;i++){
+    const s=JSON.parse(await page.evaluate(()=>localStorage.getItem('life-app-state-v1'))||'null');
+    if(s&&check(s))return s;
+    await page.waitForTimeout(100);
+  }
+  return null;
 }
 async function run(root,fn){
   root=path.resolve(root||'.');
   const srv=await serve(root),base='http://127.0.0.1:'+srv.address().port;
   const browser=await chromium.launch();
   let fails=0;
-  const t={base,browser,ymd,addDays,open:(st,o)=>open(browser,base,st,o),
+  const t={base,browser,ymd,addDays,saved,open:(st,o)=>open(browser,base,st,o),
     ok(name,cond,info){if(cond)console.log('PASS '+name);else{fails++;console.log('FAIL '+name+(info?' ('+info+')':''))}}};
   try{await fn(t)}catch(e){fails++;console.log('FAIL crashed: '+(e&&e.stack||e))}
   await browser.close();srv.close();
   console.log(fails?'FAILED '+fails:'ALL PASS');
   process.exit(fails?1:0);
 }
-module.exports={run,ymd,addDays};
+module.exports={run,ymd,addDays,saved};

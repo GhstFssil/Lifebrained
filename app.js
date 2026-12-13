@@ -971,8 +971,10 @@ function repeatRow(o){
   return '<li class="row"><div class="grow"><div class="ttl"><button class="tbtn" data-act="editTask" data-id="'+o.id+'" aria-label="Edit '+esc(o.title)+'">'+esc(o.title)+'</button></div>'+
     '<div class="sub">Repeats · est '+esc(fmtMins(o.est))+(p?' · in '+esc(p.title):'')+'</div>'+tagsFor(o,true)+'</div></li>';
 }
-function completeOne(t){
-  var ms=elapsed(t),next=null;
+/* skip: finished without counting as done (no time logged, listed under Skipped in Logs) */
+function completeOne(t,skip){
+  var ms=skip?0:elapsed(t),next=null;
+  if(skip)t.skipped=true;
   if(ms>=1000)state.times.push({id:uid(),key:nkey(t.title),name:t.title,ms:ms,date:todayStr(),taskId:t.id,catId:t.catId||null,projId:t.projId||null});
   t.timer={status:'idle',acc:0,startedAt:null};t.done=true;t.doneAt=todayStr();
   if(t.repeat&&!t.spawned){
@@ -985,14 +987,14 @@ function completeOne(t){
   }
   return {ms:ms,next:next};
 }
-function completeTask(t){
-  kidsOf(t).forEach(function(k){if(!k.done)completeOne(k)});
-  var r=completeOne(t),p=parentOf(t);
-  if(p&&!p.done&&kidsOf(p).every(function(k){return k.done})){completeOne(p);r.parentDone=p}
+function completeTask(t,skip){
+  kidsOf(t).forEach(function(k){if(!k.done)completeOne(k,skip)});
+  var r=completeOne(t,skip),p=parentOf(t);
+  if(p&&!p.done&&kidsOf(p).every(function(k){return k.done})){completeOne(p,kidsOf(p).every(function(k){return k.skipped}));r.parentDone=p}
   return r;
 }
 function reopenTask(t){
-  t.done=false;delete t.doneAt;
+  t.done=false;delete t.doneAt;delete t.skipped;
   if(t.spawned){
     var n=byId(state.tasks,t.spawned),x=n?tm(n):null;
     if(n&&!n.done&&x.status==='idle'&&!(x.acc>0)){
@@ -1072,7 +1074,7 @@ function taskCore(t,o){
   o=o||{};
   var pend=!!PENDING[t.id],sup=isSuper(t),dueD=sup?topDue(t):effDue(t);
   var over=!t.done&&dueD&&dueD<todayStr(),sub=[];
-  if(t.done)sub.push('Done '+esc(relPast(t.doneAt||todayStr())));
+  if(t.done)sub.push((t.skipped?'Skipped ':'Done ')+esc(relPast(t.doneAt||todayStr())));
   else{
     if(dueD)sub.push('<span class="'+(over?'warn':'')+'">'+esc(rel(dueD))+'</span>');
     if(sup){var ks=KIDS[t.id],dn=ks.filter(function(k){return k.done}).length;sub.push(dn+' of '+ks.length+' done · '+esc(fmtMins(taskEstMin(t)))+' left')}
@@ -1213,7 +1215,8 @@ function doneBucket(ds){
   return ['m'+ds.slice(0,7),parse(ds).toLocaleDateString('en-US',{month:'long',year:'numeric'})];
 }
 function viewLogs(){
-  var done=state.tasks.filter(function(x){return x.done}).sort(function(a,b){var x=a.doneAt||'',y=b.doneAt||'';return x<y?1:x>y?-1:0});
+  var byDone=function(a,b){var x=a.doneAt||'',y=b.doneAt||'';return x<y?1:x>y?-1:0};
+  var done=state.tasks.filter(function(x){return x.done&&!x.skipped}).sort(byDone),skipped=state.tasks.filter(function(x){return x.done&&x.skipped}).sort(byDone);
   var h='<section class="blk"><h2>Completed to dos'+(done.length?'<button data-act="clearDone">Clear all</button>':'')+'</h2>';
   if(!done.length)h+='<div class="list"><p class="empty">Finished to dos show up here.</p></div>';
   else{
@@ -1224,6 +1227,7 @@ function viewLogs(){
     });
   }
   h+='</section>';
+  if(skipped.length)h+='<section class="blk"><h2>Skipped<button data-act="clearSkipped">Clear all</button></h2>'+details('skipped',false,'<span class="sl">Skipped to dos</span><span class="sc">'+skipped.length+'</span>','<ul class="list">'+skipped.map(function(t){return taskRow(t,{flat:true})}).join('')+'</ul>')+'</section>';
   h+='<section class="blk"><h2>Completion times</h2>';
   if(!state.times.length)return h+'<div class="list"><p class="empty">Start a timer on a to do, then tap Done to log how long it took.</p></div></section>';
   h+='<div class="sortbar"><label class="vh" for="f-logsort">Sort times</label><select id="f-logsort" data-change="logSort" aria-label="Sort times">'+LOGSORTS.map(function(s){return opt(s[0],'Sort: '+s[1],ui.logSort)}).join('')+'</select></div>';
@@ -1525,7 +1529,7 @@ function guideHTML(){
   var g=[
     ['Getting around','<p>Five tabs run along the bottom: Today, To do, Money, Calendar and Patterns. The + button adds something to the tab you are on. Settings is at the top right.</p><p>The app works offline. Your data lives on this device unless you sign in to sync it.</p>'],
     ['Today','<p>A plan for the day built from your to dos and your regular schedule. Start, pause and finish a timer on a task. Lifebrained learns how long a task usually takes from your timed history. You can change your day start and end times and your breaks.</p>'],
-    ['To do','<p>Add tasks with a due date and an estimate in minutes. Break a task into sub-tasks, give it a category or project, filter the list, select several at once, and drag to reorder.</p>'],
+    ['To do','<p>Add tasks with a due date and an estimate in minutes. Break a task into sub-tasks, give it a category or project, filter the list, select several at once, and drag to reorder. To skip one without doing it, open it and tap Skip: a repeating one moves to its next date, and skipped ones are listed under Skipped in Logs, not counted as done.</p>'],
     ['Money','<p><b>Accounts:</b> a balance is what you set it to, plus everything you log after that. Log income, expenses and transfers as they happen.</p><p><b>Bills:</b> unpaid bills count toward your planned total until you mark them paid. <b>Expected income:</b> you confirm each paycheck when it arrives; nothing is assumed.</p><p><b>Planned purchases</b> do not count as spending until you mark them spent. <b>Debts:</b> payments you log lower the debt and count as spending. <b>Goals</b> track money you set aside or an account balance.</p>'],
     ['Calendar','<p>Add events and tap one to edit it. Use the regular schedule for things that repeat every week, like work or class. A repeating to do shows on every day it comes back, marked Repeats; tap it to edit the to do.</p>'],
     ['Patterns','<p>See where your money and time go. Pick Spending, Time or To dos done, a period (week, month, 3 months or year) and whether to group by category or project. Use ‹ and › to step through earlier periods.</p><p>The tiles show the total, the change from the period before and the average. Tap a column in the chart to see its amount. Tap a category or project in the list to show only it in the chart; tap it again to show all. With projects, › opens a project\'s sub-projects, and the path above the tiles takes you back. Spending counts money out only. To dos you clear from Logs drop out of these charts.</p>'],
@@ -1561,7 +1565,7 @@ function patRange(per,off){
 function patRecs(meas){
   if(meas==='spend')return state.txns.filter(function(x){return x.type==='out'&&x.date}).map(function(x){return {date:x.date,v:x.amount,catId:x.catId,projId:x.projId}});
   if(meas==='time')return state.times.filter(function(r){return r.date}).map(function(r){return {date:r.date,v:r.ms/60000,catId:r.catId,projId:r.projId}});
-  return state.tasks.filter(function(x){return x.done&&x.doneAt}).map(function(x){return {date:x.doneAt,v:1,catId:x.catId,projId:x.projId}});
+  return state.tasks.filter(function(x){return x.done&&!x.skipped&&x.doneAt}).map(function(x){return {date:x.doneAt,v:1,catId:x.catId,projId:x.projId}});
 }
 /* group key: category id, or the top-level project (or, inside parent, the parent's direct child or the parent itself); '' = none */
 function patKey(r,by,parent){
@@ -1604,7 +1608,7 @@ function patData(o){
 }
 /* done to dos and logged time for a category or project; match(x) tests catId/projId */
 function trackSub(match){
-  var d=state.tasks.filter(function(t){return t.done&&match(t)}).length;
+  var d=state.tasks.filter(function(t){return t.done&&!t.skipped&&match(t)}).length;
   var ms=state.times.reduce(function(s,r){return s+(match(r)?r.ms:0)},0);
   return (d?' · '+d+' done':'')+(ms>=60000?' · '+fmtMins(ms/60000)+' logged':'');
 }
@@ -1739,10 +1743,10 @@ function renderSheet(){
     h+='<div id="g-repd" class="field"'+(rp&&rp.unit==='wdays'?'':' hidden')+'><span>On</span><div class="chips">'+wkOrder().map(function(i){var n=DN[i];return '<button type="button" class="chip" data-act="wday" data-d="'+i+'" aria-pressed="'+(sheet.days.indexOf(i)>=0)+'">'+n+'</button>'}).join('')+'</div></div>';
     h+='<p class="sub help">A subtask with no due date uses its supertask’s. A repeating to do needs a due date; completing it adds the next one.</p>';
     if(et&&et.done){
-      h+='<label class="chkrow"><input type="checkbox" id="f-done" name="done" checked> Done</label>'+field('Completed on','<input id="f-doneat" name="doneat" type="date" value="'+esc(et.doneAt||todayStr())+'">');
+      h+='<label class="chkrow"><input type="checkbox" id="f-done" name="done" checked> '+(et.skipped?'Skipped':'Done')+'</label>'+field(et.skipped?'Skipped on':'Completed on','<input id="f-doneat" name="doneat" type="date" value="'+esc(et.doneAt||todayStr())+'">');
     }
     if(et){
-      extra='<button type="button" class="btn ghost" data-act="sheetDel">Delete</button>';
+      extra=(et.done?'':'<button type="button" class="btn ghost" data-act="sheetSkip">Skip</button>')+'<button type="button" class="btn ghost" data-act="sheetDel">Delete</button>';
       if(!et.parentId&&!et.done)h+='<p class="help"><button type="button" class="lnk" data-act="addSub" data-id="'+et.id+'">+ Add a subtask to this</button></p>';
     }
   }else if(k==='spend'){
@@ -2256,6 +2260,11 @@ document.addEventListener('click',function(e){
   }
   if(a==='clearDate'){var inp=document.getElementById(d.for);if(inp){inp.value='';inp.dispatchEvent(new Event('change',{bubbles:true}))}return}
   if(a==='sheetDel'){deleteFromSheet();return}
+  if(a==='sheetSkip'){
+    var sk=byId(state.tasks,sheet.id);if(!sk||sk.done)return;
+    snapUndo();var sr=completeTask(sk,true);closeSheet();commit();
+    showToast('Skipped: '+sk.title+(sr.next?'. Next one due '+relInline(sr.next.due):''),true);return;
+  }
   if(a==='exportData'){exportData();return}
   if(a==='sbSetup'){openSheet('sbcfg',{back:'organize'});return}
   if(a==='sbForget'){try{localStorage.removeItem(LSSB)}catch(x){}if(SY.client&&SY.user)SY.client.auth.signOut({scope:'local'});initSync();closeSheet();return}
@@ -2366,7 +2375,8 @@ document.addEventListener('click',function(e){
     if(pb.paid[d.ym]){snapUndo();unpayBill(pb,d.ym);commit();showToast(pb.name+' marked unpaid');return}
     openSheet('billpay',{id:id,ym:d.ym});return;
   }
-  if(a==='clearDone'){snapUndo();state.tasks=state.tasks.filter(function(x){return !x.done});commit();showToast('Cleared finished to dos');return}
+  if(a==='clearDone'){snapUndo();state.tasks=state.tasks.filter(function(x){return !x.done||x.skipped});commit();showToast('Cleared finished to dos');return}
+  if(a==='clearSkipped'){snapUndo();state.tasks=state.tasks.filter(function(x){return !(x.done&&x.skipped)});commit();showToast('Cleared skipped to dos');return}
   if(a==='delEvent'){snapUndo();state.events=state.events.filter(function(x){return x.id!==id});commit();showToast('Event deleted');return}
   if(a==='delTx'){snapUndo();state.txns=state.txns.filter(function(x){return x.id!==id});
     state.bills.forEach(function(bl){for(var k in bl.paid){if(bl.paid[k]===id)delete bl.paid[k]}});
