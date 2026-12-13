@@ -13,8 +13,6 @@ _none logged yet_
 - [ ] (R261129) Vacation Packing Checklist, with standard sets (that can be set and edited by the user, and titled; e.g. "Camping", "Europe") and trip-specific custom items that can be added a la carte. And it can have separate sections for each piece of luggage.
 
 ## Built on Nightly-backlog (not yet published)
-- [x] (C261212) backlog: Skip to dos (Skip button in the edit sheet, Skipped section in Logs, not counted as done); tests/todos.js
-- [x] (C261212) backlog: Efficiency: tests/helpers.js open() seeds the UI state, saved() waits for the app's save; tests/todos.js
 
 ## Nightly Sweep Questions
 - [ ] (C261212) perf-etc: Efficiency: keep the big-state measuring and before/after screen comparison scripts (now in sweep-reports/2026-12-12-perf-etc/) as tools/perf.js, with a clock frozen for both Date.now and new Date(), so each night reuses them instead of rebuilding them and the comparison doesn't need re-runs; Q: make it?; Rec: yes (85%); SWEEP-PERF-ETC.md, The work: slices 1 to 4
