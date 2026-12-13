@@ -96,3 +96,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-12 13:11 | Nightly-backlog | backlog: built Skip to dos and the test helpers (2026-12-12 run 2); report sweep-reports/2026-12-12-run2-backlog.md; 2 min, efficiency 88
 - 2026-12-12 13:21 | Nightly-perf-etc | perf-etc: slice 2, cached date formatters in Logs, Calendar, header and Patterns (Logs redraw 589 to 276 ms); report sweep-reports/2026-12-12-run2-perf-etc.md; 9 min, efficiency 74
 - 2026-12-12 22:05 | v8.2 | Published with the Docs page's Publish button (Gh_stF_ssil): next, Nightly-backlog, Nightly-perf-etc; version 8 to 8.2; 2 parked BACKLOG entries deleted; no SQL change
+- 2026-12-13 02:16 | Nightly-backlog | Logs: closed to do groups draw their rows only when opened (a year of logs redrew in ~276 ms; Ricky's yes to the perf-etc question); tests/todos.js

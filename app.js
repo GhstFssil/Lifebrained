@@ -1141,8 +1141,11 @@ function txRow(t){
 }
 function list(items,emptyMsg,attr){return items.length?'<ul class="list"'+(attr||'')+'>'+items.join('')+'</ul>':'<div class="list"><p class="empty">'+emptyMsg+'</p></div>'}
 function kv(k,v,cls){return '<div class="kv'+(cls?' '+cls:'')+'"><dt>'+esc(k)+'</dt><dd class="num">'+v+'</dd></div>'}
+/* body may be a function: a closed group's rows are drawn only when it opens (LAZY, the toggle listener) */
+var LAZY={};
 function details(key,defOpen,summary,body){
   var open=ui.open[key]===undefined?defOpen:ui.open[key];
+  if(typeof body==='function'){if(open)body=body();else{LAZY[key]=body;body=''}}
   return '<details class="grp" data-key="'+esc(key)+'"'+(open?' open':'')+'><summary>'+summary+'</summary><div class="gbody">'+body+'</div></details>';
 }
 
@@ -1223,11 +1226,11 @@ function viewLogs(){
     var groups=[],idx={};
     done.forEach(function(t){var b=doneBucket(t.doneAt||todayStr());if(!idx[b[0]]){idx[b[0]]={label:b[1],key:b[0],items:[]};groups.push(idx[b[0]])}idx[b[0]].items.push(t)});
     groups.forEach(function(g,i){
-      h+=details('done:'+g.key,i===0,'<span class="sl">'+esc(g.label)+'</span><span class="sc">'+g.items.length+'</span>','<ul class="list">'+g.items.map(function(t){return taskRow(t,{flat:true})}).join('')+'</ul>');
+      h+=details('done:'+g.key,i===0,'<span class="sl">'+esc(g.label)+'</span><span class="sc">'+g.items.length+'</span>',function(){return '<ul class="list">'+g.items.map(function(t){return taskRow(t,{flat:true})}).join('')+'</ul>'});
     });
   }
   h+='</section>';
-  if(skipped.length)h+='<section class="blk"><h2>Skipped<button data-act="clearSkipped">Clear all</button></h2>'+details('skipped',false,'<span class="sl">Skipped to dos</span><span class="sc">'+skipped.length+'</span>','<ul class="list">'+skipped.map(function(t){return taskRow(t,{flat:true})}).join('')+'</ul>')+'</section>';
+  if(skipped.length)h+='<section class="blk"><h2>Skipped<button data-act="clearSkipped">Clear all</button></h2>'+details('skipped',false,'<span class="sl">Skipped to dos</span><span class="sc">'+skipped.length+'</span>',function(){return '<ul class="list">'+skipped.map(function(t){return taskRow(t,{flat:true})}).join('')+'</ul>'})+'</section>';
   h+='<section class="blk"><h2>Completion times</h2>';
   if(!state.times.length)return h+'<div class="list"><p class="empty">Start a timer on a to do, then tap Done to log how long it took.</p></div></section>';
   h+='<div class="sortbar"><label class="vh" for="f-logsort">Sort times</label><select id="f-logsort" data-change="logSort" aria-label="Sort times">'+LOGSORTS.map(function(s){return opt(s[0],'Sort: '+s[1],ui.logSort)}).join('')+'</select></div>';
@@ -1373,7 +1376,7 @@ function renderSelBar(){
 }
 function render(){
   if(!state)return;
-  computeTS();computeKids();
+  LAZY={};computeTS();computeKids();
   PLAN=planDay(todayStr());
   var t=new Date();
   if(tab==='today'){$('#h-title').textContent=dfmt({weekday:'long'}).format(t);$('#h-sub').textContent=dfmt({month:'long',day:'numeric'}).format(t)}
@@ -2393,7 +2396,7 @@ document.addEventListener('keydown',function(e){
   if(sheet){closeSheet();return}
   if(SEL){SEL=null;render()}
 });
-document.addEventListener('toggle',function(e){var el=e.target;if(el&&el.tagName==='DETAILS'&&el.dataset.key){ui.open[el.dataset.key]=el.open;saveUI()}},true);
+document.addEventListener('toggle',function(e){var el=e.target;if(el&&el.tagName==='DETAILS'&&el.dataset.key){var k=el.dataset.key;ui.open[k]=el.open;saveUI();if(el.open&&LAZY[k]){var b=el.querySelector('.gbody');if(b&&!b.firstChild)b.innerHTML=LAZY[k]();delete LAZY[k]}}},true);
 document.addEventListener('change',function(e){
   var tg=e.target,id=tg.id;
   if(id==='f-import'){if(tg.files&&tg.files[0])readBackup(tg.files[0]);return}
