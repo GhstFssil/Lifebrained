@@ -6,7 +6,7 @@ Tag `backlog`, branch `Nightly-backlog`, share: up to two BACKLOG.md items built
 `sweep-reports/STATE-backlog.md` holds only "Tests added by nights" (nothing to start with). The test areas (for "Too big", below) are SWEEP-TESTS.md's.
 
 ## The work
-Read BACKLOG.md as it is on `main` (after step 1 the branch has the same copy). Go through the items in this order: questions in "## Nightly Sweep Questions" that Ricky has answered, then "## Bugs", then "## Unsorted Improvements", then "## Ideas", each top to bottom. Skip entries marked "Parked by Ricky", the "Built on Nightly-backlog" section, "## Watch (untested)", and open questions. An entry that lists several separate points counts as one item per point.
+Read BACKLOG.md as it is on `main` (after step 1 the branch has the same copy). Go through the items in this order (Ricky, 2026-12-12): first any answered question whose answer says to build it now ("build now", "do this next", "first", or the like), oldest first; then "## Bugs", then "## Unsorted Improvements", then "## Ideas", then the other questions in "## Nightly Sweep Questions" that Ricky has answered. Within each section, oldest first: by the date in the entry's `(XYYMMDD)` code (same date or no code: the file's order; the parts of a split entry: their build order). Skip entries marked "Parked by Ricky", the "Built on Nightly-backlog" section, "## Watch (untested)", and open questions. An entry that lists several separate points counts as one item per point.
 
 For each item, in order:
 1. **Already done** (the app already does it): remove it from BACKLOG.md and say what you checked in the report.
