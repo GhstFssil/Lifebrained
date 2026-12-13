@@ -99,3 +99,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-13 02:17 | Nightly-backlog | backlog: built lazy Logs groups and the ARCHITECTURE.md done-count list; 3 items moved to questions; report sweep-reports/2026-12-13-0215-backlog.md; 2 min, efficiency 88
 - 2026-12-13 03:01 | Nightly-perf-etc | perf-etc: reviewed slice 3 (app.js sheets, save, undo, events, boot), nothing built; report sweep-reports/2026-12-13-0300-perf-etc.md; 1 min, efficiency 86
 - 2026-12-13 06:00 | main (docs) | docs: benchmark noted its open HANDOFF version question as asked again (now 8.2)
+- 2026-12-13 07:24 | main (docs) | SWEEPS.md, Answers from Ricky: answered .md-only docs: entries are the docs benchmark's to apply, not the backlog sweep's (Ricky)
