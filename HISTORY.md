@@ -82,7 +82,18 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-12 09:10 | main (docs) | SWEEP-TESTS: tests sweep: after a change only the changed tests re-run (no area or whole-suite re-run) (Ricky)
 - 2026-12-12 09:22 | main (docs) | SWEEPS: test budget, waits on a background test use its output file or process ID, never pgrep -f (it matched its own wait loop twice on 2026-12-12) (Ricky)
 - 2026-12-12 11:07 | v8 | published: service worker fetches revalidate with the server (cache: no-cache) so Safari stops showing old files after a deploy; server Caddyfile now sends Cache-Control: no-cache instead of max-age=600 (v7.2 to 8)
+- 2026-12-12 13:11 | Nightly-backlog | backlog: built Skip to dos and the test helpers (2026-12-12 run 2); report sweep-reports/2026-12-12-run2-backlog.md; 2 min, efficiency 88
+- 2026-12-12 13:21 | Nightly-perf-etc | perf-etc: slice 2, cached date formatters in Logs, Calendar, header and Patterns (Logs redraw 589 to 276 ms); report sweep-reports/2026-12-12-run2-perf-etc.md; 9 min, efficiency 74
+- 2026-12-12 15:02 | main (backlog editor) | BACKLOG: Nightly Sweep Questions: 3 answers (Gh_stF_ssil)
+- 2026-12-12 18:39 | main (docs) | docs: 1 docs benchmark question(s) in BACKLOG.md, Nightly Sweep Questions (2026-12-12 run 2)
+- 2026-12-12 19:47 | main | docs: backlog sweep order is build-now answers, then bugs, then ideas, then other answered questions, oldest first (SWEEP-BACKLOG.md); every sweep ends its report and message with a Counts line for the Trends page (SWEEPS.md) (Ricky)
+- 2026-12-12 20:05 | main | docs: CLAUDE.md Shipping: before each commit, check for another session working in the repo and warn Ricky (Ricky approved; rule count unchanged)
+- 2026-12-12 20:15 | main | CLAUDE.md Shipping: publishing may also be done with the Tavern Docs page's Publish button (Ricky approved)
+- 2026-12-12 21:43 | main (docs) | SWEEP-DIALS.md: the sweeps' dials (backlog items, efficiency improvements, questions as a guide, edits per sweep), set from the landing's Docs page; SWEEPS.md Dials and the sweep files point at it (Ideas plan step 5, Ricky)
+- 2026-12-12 22:00 | main (docs) | SWEEPS.md: the sweeps run on the sweep cycle (Tavern SWEEPS.md, The sweep cycle), one a slot; a run's label <date> HH:MM is "tonight", logs <date>-<HHMM>-<repo>-<tag> (Ricky, Ideas plan step 7)
 - 2026-12-12 13:11 | Nightly-backlog | Skip to dos: a Skip button in the edit sheet; a repeating one moves to its next date, skipped ones listed under Skipped in Logs and not counted as done (Ricky's answer, 2026-12-12)
 - 2026-12-12 13:11 | Nightly-backlog | Tests: helpers.js open() seeds the UI state and saved() waits for the app's save (Efficiency answer from Ricky, 2026-12-12; commit 5f76179)
 - 2026-12-12 13:11 | Nightly-backlog | backlog: built Skip to dos and the test helpers (2026-12-12 run 2); report sweep-reports/2026-12-12-run2-backlog.md; 2 min, efficiency 88
 - 2026-12-12 13:21 | Nightly-perf-etc | perf-etc: slice 2, cached date formatters in Logs, Calendar, header and Patterns (Logs redraw 589 to 276 ms); report sweep-reports/2026-12-12-run2-perf-etc.md; 9 min, efficiency 74
+- 2026-12-12 22:05 | v8.2 | Published with the Docs page's Publish button (Gh_stF_ssil): next, Nightly-backlog, Nightly-perf-etc; version 8 to 8.2; 2 parked BACKLOG entries deleted; no SQL change
+- 2026-12-13 02:17 | Nightly-backlog | backlog: built lazy Logs groups and the ARCHITECTURE.md done-count list; 3 items moved to questions; report sweep-reports/2026-12-13-0215-backlog.md; 2 min, efficiency 88
