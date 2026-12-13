@@ -103,3 +103,6 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-13 07:33 | main (docs) | Portent's backlog and performance & etc. sweeps join the cycle (SWEEPS.md Order); answers no sweep can carry out get a Needs a session line (SWEEPS.md, Answers from Ricky; SWEEP-BACKLOG.md) (Ricky)
 - 2026-12-13 07:35 | main (backlog editor) | BACKLOG: Nightly Sweep Questions: 5 answers (Gh_stF_ssil)
 - 2026-12-13 09:02 | main (Docs page) | Dials: backlog 2 to 3, questions 5 to 3 (Gh_stF_ssil)
+- 2026-12-13 02:16 | Nightly-backlog | Logs: closed to do groups draw their rows only when opened (a year of logs redrew in ~276 ms; Ricky's yes to the perf-etc question); tests/todos.js
+- 2026-12-13 02:16 | Nightly-backlog | ARCHITECTURE.md (Data): lists where done to dos are counted, so a to do change needn't grep app.js (Ricky's yes to the backlog Efficiency question)
+- 2026-12-13 02:17 | Nightly-backlog | backlog: built lazy Logs groups and the ARCHITECTURE.md done-count list; 3 items moved to questions; report sweep-reports/2026-12-13-0215-backlog.md; 2 min, efficiency 88
