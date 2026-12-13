@@ -1,7 +1,7 @@
 (function(){
 "use strict";
 var DEFAULT_CATS=[['Food',400],['Transport',120],['School',150],['Fun',100],['Health',60],['Bills',0],['Other',100]];
-var APP_VERSION='8';
+var APP_VERSION='8.2';
 var LS='life-app-state-v1', LSTAB='life-app-tab', LSUI='lifebrained-ui';
 var MIGRATED=false;
 var DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -1212,7 +1212,7 @@ function viewTasks(){
 function doneBucket(ds){
   var d=diffDays(todayStr(),ds);
   if(d<=0)return ['0','Today'];if(d===1)return ['1','Yesterday'];if(d<7)return ['2','Earlier this week'];
-  return ['m'+ds.slice(0,7),parse(ds).toLocaleDateString('en-US',{month:'long',year:'numeric'})];
+  return ['m'+ds.slice(0,7),dfmt({month:'long',year:'numeric'}).format(parse(ds))];
 }
 function viewLogs(){
   var byDone=function(a,b){var x=a.doneAt||'',y=b.doneAt||'';return x<y?1:x>y?-1:0};
@@ -1335,7 +1335,7 @@ function moneyPlans(){
 /* ---------- Calendar ---------- */
 function viewCalendar(){
   var first=new Date(calY,calM,1),lead=(first.getDay()-wk0()+7)%7,dim=daysIn(calY,calM+1),ym=calY+'-'+pad(calM+1),t=todayStr();
-  var label=first.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+  var label=dfmt({month:'long',year:'numeric'}).format(first);
   var h='<div class="calhead"><button data-act="calprev" aria-label="Previous month">‹</button><h3>'+esc(label)+'</h3><button data-act="calnext" aria-label="Next month">›</button></div>';
   h+='<div class="dow">'+wkOrder().map(function(i){return '<span>'+'SMTWTFS'[i]+'</span>'}).join('')+'</div><div class="cal">';
   for(var i=0;i<lead;i++)h+='<span></span>';
@@ -1346,13 +1346,13 @@ function viewCalendar(){
     if(items.some(function(x){return x.kind==='routine'}))dots+='<i class="dot r"></i>';
     if(state.tasks.some(function(x){return !x.done&&!isSuper(x)&&effDue(x)===ds})||reps[ds])dots+='<i class="dot t"></i>';
     if(billsOn(ds).some(function(o){return !o.bill.paid[o.ym]}))dots+='<i class="dot b"></i>';
-    h+='<button class="day'+(ds===t?' today':'')+'" data-act="calday" data-date="'+ds+'" aria-pressed="'+(ds===calSel)+'" aria-label="'+esc(parse(ds).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))+'">'+d+'<span class="dots">'+dots+'</span></button>';
+    h+='<button class="day'+(ds===t?' today':'')+'" data-act="calday" data-date="'+ds+'" aria-pressed="'+(ds===calSel)+'" aria-label="'+esc(dfmt({weekday:'long',month:'long',day:'numeric'}).format(parse(ds)))+'">'+d+'<span class="dots">'+dots+'</span></button>';
   }
   h+='</div><div class="legend"><span><i class="dot e"></i>Event</span><span><i class="dot r"></i>Regular</span><span><i class="dot t"></i>To do</span><span><i class="dot b"></i>Bill</span></div>';
   var evs=dayItems(calSel);
   var tks=state.tasks.filter(function(x){return !isSuper(x)&&effDue(x)===calSel}).sort(byDueOrder);
   var bl=billsOn(calSel);
-  var title=parse(calSel).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  var title=dfmt({weekday:'long',month:'long',day:'numeric'}).format(parse(calSel));
   h+='<section class="blk"><h2>'+esc(title)+'<button data-act="add">Add</button></h2>';
   var rows=evs.map(function(i){return itemRow(i,calSel)}).concat(tks.map(function(x){return taskRow(x,{flat:true})}),repeatsOn(calSel).map(repeatRow),bl.map(function(o){return billRow(o,false)}));
   var hh=hoursFor(calSel);
@@ -1376,10 +1376,10 @@ function render(){
   computeTS();computeKids();
   PLAN=planDay(todayStr());
   var t=new Date();
-  if(tab==='today'){$('#h-title').textContent=t.toLocaleDateString('en-US',{weekday:'long'});$('#h-sub').textContent=t.toLocaleDateString('en-US',{month:'long',day:'numeric'})}
+  if(tab==='today'){$('#h-title').textContent=dfmt({weekday:'long'}).format(t);$('#h-sub').textContent=dfmt({month:'long',day:'numeric'}).format(t)}
   else{
     $('#h-title').textContent={tasks:'To do',money:'Money',calendar:'Calendar',patterns:'Patterns'}[tab];
-    $('#h-sub').textContent=tab==='tasks'?state.tasks.filter(function(x){return !x.done&&!isSuper(x)}).length+' open':tab==='money'?t.toLocaleDateString('en-US',{month:'long',year:'numeric'}):tab==='patterns'?patRange(ui.pat.per,ui.pat.off).label:'';
+    $('#h-sub').textContent=tab==='tasks'?state.tasks.filter(function(x){return !x.done&&!isSuper(x)}).length+' open':tab==='money'?dfmt({month:'long',year:'numeric'}).format(t):tab==='patterns'?patRange(ui.pat.per,ui.pat.off).label:'';
   }
   $('#banner').innerHTML=state.examples?'<div class="note"><span>These are example entries so you can see how it works.</span><button data-act="clearExamples">Clear them</button></div>':'';
   var v={today:viewToday,tasks:viewTasks,money:viewMoney,calendar:viewCalendar,patterns:viewPatterns}[tab]();
@@ -1421,7 +1421,7 @@ function patTrend(D,m){
   var cap=PSEL!==null&&T[PSEL]?'<b>'+esc(patSpan(T[PSEL]))+'</b> '+esc(patFmt(m,T[PSEL].v)):'Tap a column to see its amount.';
   return h+svg+'<p class="pcap" aria-live="polite">'+cap+'</p></div></section>';
 }
-function patSpan(t){if(t.from===t.to)return parse(t.from).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+function patSpan(t){if(t.from===t.to)return dfmt({weekday:'short',month:'short',day:'numeric'}).format(parse(t.from));
   var a=parse(t.from),b=parse(t.to);if(a.getDate()===1&&ymd(new Date(b.getFullYear(),b.getMonth()+1,0))===t.to&&a.getMonth()===b.getMonth())return monthLabel(t.from);return short(t.from)+' – '+short(t.to)}
 function patAxis(m,v){if(m==='spend')return v>=1000?'$'+(Math.round(v/100)/10)+'k':'$'+Math.round(v);if(m==='time')return v>=60?(Math.round(v/6)/10)+'h':Math.round(v)+'m';return String(Math.round(v*10)/10)}
 function viewPatterns(){
@@ -1547,15 +1547,15 @@ function patRange(per,off){
   function mon(y,m){var a=new Date(y,m,1);return {from:ymd(a),to:ymd(new Date(a.getFullYear(),a.getMonth()+1,0))}}
   if(per==='week'){
     from=addDays(todayStr(),-wkLead(todayStr())-7*off);to=addDays(from,6);
-    for(i=0;i<7;i++){d=addDays(from,i);b.push({from:d,to:d,label:parse(d).toLocaleDateString('en-US',{weekday:'narrow'})})}
+    for(i=0;i<7;i++){d=addDays(from,i);b.push({from:d,to:d,label:dfmt({weekday:'narrow'}).format(parse(d))})}
     lbl=short(from)+' – '+short(to);
   }else if(per==='month'){
     var r=mon(t.getFullYear(),t.getMonth()-off);from=r.from;to=r.to;
     d=from;while(d<=to){var e=addDays(d,6-wkLead(d));if(e>to)e=to;b.push({from:d,to:e,label:short(d)});d=addDays(e,1)}
-    lbl=parse(from).toLocaleDateString('en-US',{month:'long',year:'numeric'});
+    lbl=dfmt({month:'long',year:'numeric'}).format(parse(from));
   }else{
     var n=per==='year'?12:3,y=per==='year'?t.getFullYear()-off:t.getFullYear(),m0=per==='year'?0:t.getMonth()-2-3*off;
-    for(i=0;i<n;i++){var mr=mon(y,m0+i);b.push({from:mr.from,to:mr.to,label:parse(mr.from).toLocaleDateString('en-US',{month:per==='year'?'narrow':'short'})})}
+    for(i=0;i<n;i++){var mr=mon(y,m0+i);b.push({from:mr.from,to:mr.to,label:dfmt({month:per==='year'?'narrow':'short'}).format(parse(mr.from))})}
     from=b[0].from;to=b[n-1].to;
     lbl=per==='year'?String(y):monthLabel(from)+' – '+monthLabel(to);
   }

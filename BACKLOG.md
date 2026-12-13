@@ -15,12 +15,15 @@ _none logged yet_
 ## Built on Nightly-backlog (not yet published)
 
 ## Nightly Sweep Questions
-- [ ] (C261212) backlog: Skip to dos (R261206: skip without deleting or completing, still logged as skipped, not in Completed); Q: put a Skip button in the to do's edit sheet beside Delete, a skipped repeating one moves to its next date and a skipped one-off leaves the list, skipped ones listed in their own "Skipped" section under Completed in Logs and not counted as done anywhere (times, Pattern View)?; Rec: yes (70%); app.js completeOne(), viewLogs(), sheet 'task'; asked 2026-12-12
-  - A (Ricky, 2026-12-12): yes
-- [ ] (C261212) backlog: Efficiency: tests/helpers.js open() also seeds the UI state (lifebrained-ui, e.g. the Money sub-tab) and a saved(page, check) helper waits for the app's save; Q: make it?; Rec: yes (70%); tests/helpers.js; asked 2026-12-12
-  - A (Ricky, 2026-12-12): yes
 - [ ] (C261212) perf-etc: Efficiency: keep the big-state measuring and before/after screen comparison scripts (now in sweep-reports/2026-12-12-perf-etc/) as tools/perf.js, with a clock frozen for both Date.now and new Date(), so each night reuses them instead of rebuilding them and the comparison doesn't need re-runs; Q: make it?; Rec: yes (85%); SWEEP-PERF-ETC.md, The work: slices 1 to 4
   - A (Ricky, 2026-12-12): yes
+- [ ] (C261212) backlog: Efficiency: list in ARCHITECTURE.md (Data) the places that count done to dos (Logs, patRecs, trackSub, taskCore, supertask progress), so a to do change needn't grep app.js for every .done; Q: make it?; Rec: yes (60%); ARCHITECTURE.md, Data; asked 2026-12-12
+  - A (Ricky, 2026-12-12): yes
 
+- [ ] (C261212) perf-etc: To do > Logs draws all 26k rows of a year's logs though only the newest group starts open; drawing a closed group's rows when it opens would cut its redraw from about 276 to about 60 ms; Q: make it?; Rec: yes (70%); app.js viewLogs and details()
+  - A (Ricky, 2026-12-12): yes
+- [ ] (C261212) perf-etc: Efficiency: say in the sweep file how to time a redraw (click the view's own button inside page.evaluate, since render() is private and Playwright's click is blocked by the ask modal); Q: make it?; Rec: yes (80%); SWEEP-PERF-ETC.md, The work: slices 1 to 4
+  - A (Ricky, 2026-12-12): yes
+- [ ] (C261212) docs: [fact] HANDOFF.md still says version 7: Gotchas "Version is 7; the next release makes it 8." -> "Version is 8 (cache `lifebrained-v10`); the next whole release makes it 9."; Done, add "2026-12-12: 7.2 published (`Nightly-backlog` and `Nightly-perf-etc` merged), then 8 (the service worker revalidates with the server so Safari shows new deploys)."; update "Last updated"; Q: make it?; Rec: yes (90%); HANDOFF.md, Gotchas and Done
 ## Watch (untested)
 _none_
