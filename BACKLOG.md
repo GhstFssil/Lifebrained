@@ -12,8 +12,6 @@ _none logged yet_
 _none_
 
 ## Built on Nightly-backlog (not yet published)
-- [x] (C261213) backlog: Logs draws a closed group's rows only when it opens (perf-etc question, Ricky: yes); tests/todos.js
-- [x] (C261213) backlog: ARCHITECTURE.md (Data) lists where done to dos are counted (Efficiency, Ricky: yes); docs only
 
 ## Nightly Sweep Questions
 - [ ] (C261212) perf-etc: Efficiency: keep the big-state measuring and before/after screen comparison scripts (now in sweep-reports/2026-12-12-perf-etc/) as tools/perf.js, with a clock frozen for both Date.now and new Date(), so each night reuses them instead of rebuilding them and the comparison doesn't need re-runs; Q: make it?; Rec: yes (85%); SWEEP-PERF-ETC.md, The work: slices 1 to 4
