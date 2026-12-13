@@ -15,6 +15,8 @@
 ## Data
 - All data is one JSON `state` object in localStorage key `life-app-state-v1`. Never rename it. `normalize()` upgrades older data; upgrades must be additive.
 - A skipped to do is `done` with `skipped: true` (Skip in its edit sheet): no time logged, a repeating one spawns its next as usual, Logs lists it under Skipped, and Completed, Pattern View and the done counts leave it out.
+- Where done to dos are counted (check these when a to do's finished state changes): `viewLogs` (Completed and Skipped lists), `patRecs` (Pattern View's "To dos done"), `trackSub` (category/project done counts), `taskCore` (a row's "Done"/"Skipped" line and a supertask's "n of m done"), `completeOne`/`reopenTask` (a supertask finishes when all its subtasks are done), and the open-only filters on `KIDS` (`topDue`, `baseEst`, `taskEstMin`).
+- Logs groups that start closed draw their rows only when opened: `details()` takes the body as a function and keeps it in `LAZY` until the toggle listener fills it.
 - Other keys: `life-app-tab`, `lifebrained-ui`, `lifebrained-sync` (sync meta), `lifebrained-supabase` (URL/key entered in-app), `lifebrained-auth` (Supabase session), `lifebrained-kept-copy` (the device copy kept before another account's data replaces it).
 - Saved data belongs to the site's address, so keep serving it at https://lifebrained.theunassumingtavern.dev.
 
