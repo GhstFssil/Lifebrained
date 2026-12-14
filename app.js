@@ -523,6 +523,7 @@ function billStats(b){
 function payBill(b,ym,amt,acct,date){
   var tx=addTx({date:date||(keyPast(ym)?keyDate(b,ym):todayStr()),amount:amt,type:'out',catId:b.catId||null,acct:acctOf(acct)?acct:(acctOf(b.acct)?b.acct:defAcct()),billId:b.id,note:b.name+' (bill)'});
   b.paid[ym]=tx.id;
+  if(b.payOn&&b.payOn.ym===ym)delete b.payOn;
 }
 function unpayBill(b,ym){var tid=b.paid[ym];state.txns=state.txns.filter(function(t){return t.id!==tid});delete b.paid[ym]}
 function debtBal(d){var b=d.base||0;state.txns.forEach(function(t){if(t.debtId===d.id&&(t.ts||0)>=(d.baseAt||0))b-=t.amount});return Math.max(0,r2(b))}
@@ -555,10 +556,21 @@ function winEnd(){
   if(w.unit==='week')return addDays(t,7*n);
   return addMonthsDs(t,n);
 }
+/* the next unpaid occurrence of a bill (overdue ones first), or null */
+function nextUnpaid(b){var t=todayStr(),l=billOccs(b,'0000-01-01',addDays(t,800));for(var i=0;i<l.length;i++)if(!b.paid[l[i].ym])return l[i];return null}
+/* Pay on: b.payOn {ym, date} moves one unpaid occurrence to the date Ricky plans to pay it (early or late);
+   used by the overdue-bill ask and the Plans window; the schedule is unchanged and it clears once that one is paid */
+function payOnOf(b){var po=b.payOn;return po&&po.ym&&/^\d{4}-\d{2}-\d{2}$/.test(po.date||'')&&!b.paid[po.ym]?po:null}
+function withPayOn(b,list,end){
+  var po=payOnOf(b);if(!po)return list;
+  list=list.filter(function(o){return o.ym!==po.ym});
+  if(po.date<=end)list.push({bill:b,ym:po.ym,date:po.date,payOn:true});
+  return list;
+}
 function billOccTo(end){
   var out=[];
   state.bills.forEach(function(b){
-    billOccs(b,'0000-01-01',end).forEach(function(o){if(!b.paid[o.ym])out.push(o)});
+    withPayOn(b,billOccs(b,'0000-01-01',end).filter(function(o){return !b.paid[o.ym]}),end).forEach(function(o){out.push(o)});
   });
   return out.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
 }
@@ -656,7 +668,7 @@ var asked=false,askQ=[],askTotal=0;
 function overdueBills(){
   var t=todayStr(),cur=monthKey(),out=[];
   state.bills.forEach(function(b){
-    billOccs(b,'0000-01-01',addDays(t,-1)).forEach(function(o){if(!b.paid[o.ym])out.push(o)});
+    var y=addDays(t,-1);withPayOn(b,billOccs(b,'0000-01-01',y).filter(function(o){return !b.paid[o.ym]}),y).forEach(function(o){out.push(o)});
   });
   return out.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:a.bill.name.localeCompare(b.bill.name)});
 }
@@ -676,7 +688,7 @@ function showAsk(){
   if(o.type==='income'){showAskIncome(o,idx);return}
   $('#modal').className='modal';
   $('#modal').innerHTML='<p class="mk">Overdue bill'+(askTotal>1?' '+idx+' of '+askTotal:'')+'</p><h3 id="m-title">Have you paid '+esc(o.bill.name)+'?</h3>'+
-    '<p class="sub">'+money(o.bill.amount)+' was due '+esc(dateY(o.date))+' ('+esc(billDue(o.date,false))+'). It stays marked unpaid until you say it is paid.</p>'+
+    '<p class="sub">'+money(o.bill.amount)+(o.payOn?' was planned for ':' was due ')+esc(dateY(o.date))+' ('+esc(billDue(o.date,false))+'). It stays marked unpaid until you say it is paid.</p>'+
     '<div class="two-f"><label class="field"><span>Amount paid</span><input id="m-amt" type="number" inputmode="decimal" step="0.01" min="0" value="'+o.bill.amount+'"></label>'+
     '<label class="field"><span>Paid from</span><select id="m-acct">'+acctOptions(acctOf(o.bill.acct)?o.bill.acct:defAcct())+'</select></label></div>'+
     '<p class="err" id="m-err" role="alert"></p>'+
@@ -1533,7 +1545,7 @@ function guideHTML(){
     ['Getting around','<p>Five tabs run along the bottom: Today, To do, Money, Calendar and Patterns. The + button adds something to the tab you are on. Settings is at the top right.</p><p>The app works offline. Your data lives on this device unless you sign in to sync it.</p>'],
     ['Today','<p>A plan for the day built from your to dos and your regular schedule. Start, pause and finish a timer on a task. Lifebrained learns how long a task usually takes from your timed history. You can change your day start and end times and your breaks.</p>'],
     ['To do','<p>Add tasks with a due date and an estimate in minutes. Break a task into sub-tasks, give it a category or project, filter the list, select several at once, and drag to reorder. To skip one without doing it, open it and tap Skip: a repeating one moves to its next date, and skipped ones are listed under Skipped in Logs, not counted as done.</p>'],
-    ['Money','<p><b>Accounts:</b> a balance is what you set it to, plus everything you log after that. Log income, expenses and transfers as they happen.</p><p><b>Bills:</b> unpaid bills count toward your planned total until you mark them paid. <b>Expected income:</b> you confirm each paycheck when it arrives; nothing is assumed.</p><p><b>Planned purchases</b> do not count as spending until you mark them spent. <b>Debts:</b> payments you log lower the debt and count as spending. <b>Goals</b> track money you set aside or an account balance.</p>'],
+    ['Money','<p><b>Accounts:</b> a balance is what you set it to, plus everything you log after that. Log income, expenses and transfers as they happen.</p><p><b>Bills:</b> unpaid bills count toward your planned total until you mark them paid. To pay the next one early or late, set <b>Pay on</b> in the bill: only that one moves, for the overdue question and Plans, and the date clears once it is paid. <b>Expected income:</b> you confirm each paycheck when it arrives; nothing is assumed.</p><p><b>Planned purchases</b> do not count as spending until you mark them spent. <b>Debts:</b> payments you log lower the debt and count as spending. <b>Goals</b> track money you set aside or an account balance.</p>'],
     ['Calendar','<p>Add events and tap one to edit it. Use the regular schedule for things that repeat every week, like work or class. A repeating to do shows on every day it comes back, marked Repeats; tap it to edit the to do.</p>'],
     ['Patterns','<p>See where your money and time go. Pick Spending, Time or To dos done, a period (week, month, 3 months or year) and whether to group by category or project. Use ‹ and › to step through earlier periods.</p><p>The tiles show the total, the change from the period before and the average. Tap a column in the chart to see its amount. Tap a category or project in the list to show only it in the chart; tap it again to show all. With projects, › opens a project\'s sub-projects, and the path above the tiles takes you back. Spending counts money out only. To dos you clear from Logs drop out of these charts.</p>'],
     ['Settings','<p><b>Tavern account:</b> the same account as the other Tavern apps (each app signs in separately). Sign in to sync between devices and keep cloud backups. <b>Categories</b> are shared by to dos and money and can have a monthly budget. <b>Projects</b> group to dos and spending, with sub-projects. <b>Week starts on:</b> the first day of the week for the calendar, weekday pickers and Pattern View weeks. <b>Backup file:</b> save one now and then somewhere safe, and restore from it if you lose data.</p>'],
@@ -1781,6 +1793,8 @@ function renderSheet(){
     h+='<div id="g-bday"'+(bf==='month'?'':' hidden')+'>'+field('Due day of month','<input id="f-day" name="day" type="number" inputmode="numeric" min="1" max="31" placeholder="1–31" value="'+(bb&&bb.day?bb.day:'')+'">')+'</div>';
     h+='<div id="g-bstart"'+(bf==='month'?' hidden':'')+'>'+field('First due date','<input id="f-bstart" name="bstart" type="date" value="'+esc(bb&&bb.start||todayStr())+'">')+'<p class="sub help">Repeats from this date on the same weekday (weekly) or the same day of the year (yearly).</p></div>';
     h+='<div class="two-f">'+field('Category','<select id="f-cat" name="cat">'+catOptions(bb?bb.catId:(bc?bc.id:''))+'</select>')+field('Paid from','<select id="f-acct" name="acct">'+acctOptions(bb&&acctOf(bb.acct)?bb.acct:defAcct())+'</select>')+'</div>';
+    var bnx=bb?nextUnpaid(bb):null,bpo=bb?payOnOf(bb):null;
+    h+=field('Pay on (optional)','<input id="f-payon" name="payon" type="date" value="'+esc(bpo&&bnx&&bpo.ym===bnx.ym?bpo.date:'')+'">')+'<p class="sub help">A date to pay the next unpaid one'+(bnx?' (due '+esc(dateY(bnx.date))+')':'')+' early or late. Only that one moves, for the overdue question and Plans; the schedule stays, and the date clears once it is paid.</p>';
     if(bb){var bs=billStats(bb);h+='<p class="sub help">'+(bs?'Paid '+bs.n+' time'+(bs.n===1?'':'s')+' · average '+money(bs.avg)+' · last '+money(bs.last)+'. Changing the planned amount does not change past payments.':'No payments recorded yet.')+'</p>';extra='<button type="button" class="btn ghost" data-act="sheetDel">Delete</button>'}
     else h+='<label class="chkrow" id="g-bpaid"><input type="checkbox" id="f-paid" name="paid"> Already paid for this month (no expense is logged)</label>';
   }else if(k==='billpay'){
@@ -1992,6 +2006,8 @@ function submitSheet(f){
       if(bfq==='month'&&f.elements.paid&&f.elements.paid.checked)bpd[monthKey()]='manual';
       state.bills.push(Object.assign({id:uid(),name:v('name'),amount:r2(ba),from:monthKey(),paid:bpd,catId:v('cat')||null,acct:v('acct')||defAcct()},sched));
     }
+    var bpo2=editing?byId(state.bills,sheet.id):state.bills[state.bills.length-1],pon=v('payon'),bnx2=nextUnpaid(bpo2);
+    if(/^\d{4}-\d{2}-\d{2}$/.test(pon)&&bnx2)bpo2.payOn={ym:bnx2.ym,date:pon};else delete bpo2.payOn;
   }else if(k==='billpay'){
     var bpb=byId(state.bills,sheet.id),bam=num(v('amount'));
     if(!(bam>0))return err('Enter the amount you paid.');

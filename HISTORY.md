@@ -110,3 +110,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-13 10:10 | v8.4 | Published with the Docs page's Publish button (Gh_stF_ssil): next, Nightly-backlog, Nightly-perf-etc; version 8.2 to 8.4; 2 parked BACKLOG entries deleted; no SQL change
 - 2026-12-13 18:50 | Nightly-backlog | backlog: tools/perf.js, the perf sweep's big-state measuring and before/after comparison kept as one tool with a frozen clock (Ricky's yes, efficiency C261212)
 - 2026-12-13 18:50 | Nightly-backlog | backlog: SWEEP-PERF-ETC.md says how to time a redraw (click inside page.evaluate; a tick saves about 1.7 s later) (Ricky's yes, efficiency C261212)
+- 2026-12-13 18:52 | Nightly-backlog | backlog: bills get an optional Pay on date in their sheet: moves the next unpaid one early or late for the overdue question and Plans only, cleared once paid (Ricky's yes, R261210)
