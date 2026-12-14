@@ -15,11 +15,14 @@ _none_
 - [x] (C261213) backlog: Planned Pay Date for bills (R261210): optional Pay on date in the bill's sheet for the next unpaid one, used by the overdue question and Plans, cleared once paid; tests/money.js
 - [x] (C261213) backlog: Sub-orders for to dos (R261210): a Then by picker under Sort, dragging within a day for Manual; tests/todos.js
 - [x] (C261213) backlog: Vacation Packing Checklist (R261129): To do > Packing, sets, trips and checklists by luggage; tests/todos.js
+- [x] (C261213) perf-etc: Efficiency: slice 3 timings in tools/perf.js (`tasks`); on Nightly-perf-etc
+- [x] (C261213) perf-etc: self-host Inter and Space Grotesk and cache them in sw.js; on Nightly-perf-etc
 
 ## Nightly Sweep Questions
-- [ ] (C261213) perf-etc: Efficiency: fold the slice 3 timings (open, save, delete and undo a to do on the big state; sweep-reports/2026-12-13-0300-perf-etc/m3.js) into the approved tools/perf.js, so slice 3 is one command; Q: make it?; Rec: yes (80%); tools/perf.js (to be built), SWEEP-PERF-ETC.md Slices
-  - A (Ricky, 2026-12-13): yes
-- [ ] (C261213) perf-etc: index.html loads Google Fonts before first paint and sw.js doesn't cache them (slow first screen, system fonts offline); Q: self-host Inter and Space Grotesk (woff2, OFL licence) and cache them in sw.js?; Rec: yes (60%); index.html head, sw.js file list
-  - A (Ricky, 2026-12-14): yes
+- [ ] (C261214) perf-etc: if the saved data on a device can't be read, the app shows the example data and the first change overwrites it (signed in, it could then replace the account's copy too; from reading the code, not tried); Q: keep a copy of the unreadable data and show a notice instead?; Rec: yes (75%); app.js loadLocal, boot
+- [ ] (C261214) perf-etc: when the home server is down, the error page is shown even though the app is saved on the device (only a lost connection falls back to it); Q: open the saved app on server errors too?; Rec: yes (85%); sw.js fetch
+- [ ] (C261214) perf-etc: the CNAME file is left over from GitHub Pages, which no longer hosts the app; Q: delete it?; Rec: yes (55%); CNAME
+- [ ] (C261214) perf-etc: Efficiency: write tests/sql.sh so the database check is one command; Q: make it?; Rec: yes (75%); tests/sql.sh, SWEEP-TESTS.md sql area
+- [ ] (C261214) perf-etc: Efficiency: keep the app starts with empty, damaged and very old saved data as a test; Q: make it?; Rec: yes (60%); tests/, slice 5 edge starts
 ## Watch (untested)
 _none_
