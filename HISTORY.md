@@ -126,3 +126,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-14 13:48 | Nightly-backlog | Packing view in To do: reusable sets, trips built from sets plus extras, checklists by luggage (Ricky's answer to R261129)
 - 2026-12-14 13:48 | Nightly-backlog | backlog: built Then by sorting and the Packing view; report sweep-reports/2026-12-14-1345-backlog.md; 3 min, efficiency 90
 - 2026-12-14 15:05 | Nightly-perf-etc | perf-etc: Inter and Space Grotesk self-hosted in fonts/ and cached by sw.js (fonts cache first; only good responses are cached), so the first screen no longer waits on Google and looks the same offline (Ricky's yes, C261213); tests/offline.js
+- 2026-12-14 15:05 | Nightly-perf-etc | perf-etc: tools/perf.js tasks times the To do tab's sheets, save, tick, delete and undo, so slice 3 is one command (Ricky's yes, C261213)
