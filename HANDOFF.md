@@ -1,17 +1,17 @@
 # Handoff
-Last updated 2026-12-11 21:52 (docs: branch sweeps give their minutes and efficiency in HISTORY.md; the docs benchmark scores every sweep's efficiency in DOCS-SCORECARD.md; before that, docs: sweep run times, efficiency scores and Nightly Sweep Questions; before that, docs: performance & etc. sweep and economy reading added to the sweeps; before that, backlog sweeps fall back to a test sweep).
+Last updated 2026-12-14 12:06 (docs: the backlog sweep's new order; other sweeps' entries left to them).
 
 ## Goal
 Lifebrained: one phone-first place for to dos, money and calendar, synced per person through Supabase accounts. Never assume for Ricky (bills paid / income received only when he confirms).
 
 ## Done
-- Shipped 0.1 to 0.5, then versions 1 to 5 (0.4 = Supabase accounts, sync, cloud backups; 0.5 = edit events, money entries, regular events; 1 = user guide in Settings; 2 = Look ahead expected income, supertask schedule blocks; 3 = expected income in "Accounts after planned" on Plans and Overview; 4 = finished to dos keep counting for category/project, bills repeat weekly/monthly/yearly, To dos Upcoming grouped per day; 5 = Pattern View tab (`viewPatterns`, `patTrend`, `patData`) and week-start setting (`state.settings.weekStart`, `wk0()`/`wkOrder()`/`wkLead()`; weekly bills and paydays keep their own weekday); 6 = release notes wording only (zip is an archive copy), no app change; 7 = Tavern account: `config.js` points at the Tavern project (BSH's), sign-up asks display name and username, unsynced device data backed up before another account's copy replaces it).
+- Shipped 0.1 to 0.5, then versions 1 to 5 (0.4 = Supabase accounts, sync, cloud backups; 0.5 = edit events, money entries, regular events; 1 = user guide in Settings; 2 = Look ahead expected income, supertask schedule blocks; 3 = expected income in "Accounts after planned" on Plans and Overview; 4 = finished to dos keep counting for category/project, bills repeat weekly/monthly/yearly, To dos Upcoming grouped per day; 5 = Pattern View tab (`viewPatterns`, `patTrend`, `patData`) and week-start setting (`state.settings.weekStart`, `wk0()`/`wkOrder()`/`wkLead()`; weekly bills and paydays keep their own weekday); 6 = release notes wording only (zip is an archive copy), no app change; 7 = Tavern account: `config.js` points at the Tavern project (BSH's), sign-up asks display name and username, unsynced device data backed up before another account's copy replaces it). 2026-12-14 (Ricky): every sweep but the backlog tags its BACKLOG.md entries and completes its own and assigned ones first (SWEEPS.md, Your own entries first).
 - v4 details: finished to dos keep counting for their category and project (Organize shows done count and time logged; time entries now store catId/projId/taskId, older ones matched by title). Bills repeat monthly, weekly or yearly, every N (`b.freq`, `b.every`, `b.start`; monthly keys stay 'YYYY-MM', weekly/yearly keys are the due date; `billOccs()` is the one place that lists due dates).
 - 2026-12-04: docs consistency pass across the four repos: Netlify removed (site at https://lifebrained.theunassumingtavern.dev), shared Shipping rules in CLAUDE.md (Ricky approved).
 - 2026-12-01: backlog reviewed (nothing stale); docs cleaned up. The merged `edit-entries` branch is deleted.
 - 2026-12-06: BACKLOG entries use the `(XYYMMDD)` code (CLAUDE.md, Ricky approved).
 - 2026-12-07: CLAUDE.md docs rules (Ricky, docs benchmark): the two task bullets merged into one; HANDOFF no longer counts BACKLOG entries; "Last updated" gives the Chicago date and time; rule limit 25 +/- 3 (22 to 28).
-
+- 2026-12-12: 7.2 published (`Nightly-backlog` and `Nightly-perf-etc` merged), then 8 (the service worker revalidates with the server so Safari shows new deploys), then 8.2; 2026-12-13: 8.4 (nightly merges).
 ## In progress
 - Nothing running. Tavern server Part A done 2026-12-08 (Ricky: data check good). Old Lifebrained project (`dngwnqnrqbhmwqwdvrkk`) stays as the rollback until Ricky retires it. Part B (home server) is tracked in Tavern-Manager.
 
@@ -29,7 +29,7 @@ Lifebrained: one phone-first place for to dos, money and calendar, synced per pe
 2. Ricky, when he chooses: retire the old project.
 
 ## Gotchas
-- Version is 7; the next release makes it 8.
+- Version is 8.4 (cache `lifebrained-v12`); the next whole release makes it 9.
 - Supabase project is shared with BSH: its Authentication > URL Configuration must list https://lifebrained.theunassumingtavern.dev under Redirect URLs, or password-reset emails land on BSH's site.
 - Done counts come from to dos still in the list: "Clear finished" removes them from the count (logged time stays).
 - Real Supabase sign-in, sync and backup restore verified; the two-device conflict prompt is untested.

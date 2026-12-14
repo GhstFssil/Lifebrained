@@ -113,3 +113,11 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-13 18:52 | Nightly-backlog | backlog: bills get an optional Pay on date in their sheet: moves the next unpaid one early or late for the overdue question and Plans only, cleared once paid (Ricky's yes, R261210)
 - 2026-12-13 18:52 | Nightly-backlog | backlog: built tools/perf.js, the redraw-timing note in SWEEP-PERF-ETC.md, and a bill's Pay on date; report sweep-reports/2026-12-13-1845-backlog.md; 9 min, efficiency 82
 - 2026-12-13 20:00 | Nightly-perf-etc | perf-etc: slice 4 (style.css, index.html): removed unused .mv rule, scroll measured clean; report sweep-reports/2026-12-13-2000-perf-etc.md; 4 min, efficiency 88
+- 2026-12-13 23:46 | main (docs) | docs: applied Ricky's answers (2026-12-13 23:45 run): HANDOFF version and publishes
+- 2026-12-14 11:44 | main (backlog editor) | BACKLOG: Nightly Sweep Questions: 2 answers (Gh_stF_ssil)
+- 2026-12-14 12:00 | main (docs) | SWEEPS.md: every sweep but the backlog tags its BACKLOG.md entries and completes its own and assigned ones before its own work (Ricky)
+- 2026-12-14 12:00 | main (docs) | HANDOFF.md: the sweeps' new own-entries-first rule
+- 2026-12-14 12:02 | main (docs) | sweep types on untagged BACKLOG.md entries (Ricky); SWEEPS.md, own entries first: the search finds split entries, Watch sections left alone
+- 2026-12-14 12:06 | main (docs) | backlog sweep: unassigned entries first, then its own oldest first; other sweeps' entries left to them (Ricky)
+- 2026-12-14 13:11 | main (docs) | BACKLOG.md: removed the answered efficiency entry on the backlog sweep building other sweeps' efficiency entries; overridden by the new ownership rule (Ricky)
+- 2026-12-14 13:48 | Nightly-backlog | backlog: built Then by sorting and the Packing view; report sweep-reports/2026-12-14-1345-backlog.md; 3 min, efficiency 90
