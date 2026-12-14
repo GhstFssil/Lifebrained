@@ -39,4 +39,55 @@ h.run(process.argv[2],async t=>{
     t.ok('no console errors ('+scheme+')',!page.errors.length,page.errors.join(' | '));
     await page.ctx.close();
   }
+  /* 4: Then by, a second ordering; with Due date then Manual, dragging stays within a day */
+  const day=h.addDays(today,-2),later=h.addDays(today,-1);
+  const st2={tasks:[
+    {id:'a',title:'Cherry',due:day,order:1},
+    {id:'b',title:'Apple',due:day,order:2},
+    {id:'c',title:'Banana',due:later,order:3}]};
+  for(const scheme of ['light','dark']){
+    const page=await t.open(st2,{tab:'tasks',scheme,ui:{tf:'open',sort:'due'}});
+    const titles=()=>page.$$eval('#view li[data-id] .tbtn',l=>l.map(x=>x.textContent).join());
+    await page.selectOption('#f-sort2','az');
+    t.ok('Then by A to Z orders a day, days stay in date order ('+scheme+')',await titles()==='Apple,Cherry,Banana',await titles());
+    await page.selectOption('#f-sort2','manual');
+    t.ok('Then by Manual keeps your order ('+scheme+')',await titles()==='Cherry,Apple,Banana',await titles());
+    /* drag the first row far past the bottom: it ends last in its day, not after the next day */
+    const g=await page.locator('li[data-id="a"] .grip').boundingBox();
+    await page.mouse.move(g.x+g.width/2,g.y+g.height/2);await page.mouse.down();
+    await page.mouse.move(g.x+g.width/2,g.y+400,{steps:8});await page.mouse.up();
+    const s=await t.saved(page,s=>s.tasks.find(x=>x.id==='a').order===2);
+    t.ok('drag reorders within the day only ('+scheme+')',!!s&&s.tasks.find(x=>x.id==='b').order===1&&s.tasks.find(x=>x.id==='c').order===3&&await titles()==='Apple,Cherry,Banana',await titles());
+    await page.selectOption('#f-sort','manual');
+    t.ok('no Then by under Manual sort ('+scheme+')',!(await page.$('#f-sort2')));
+    t.ok('no console errors with Then by ('+scheme+')',!page.errors.length,page.errors.join(' | '));
+    await page.ctx.close();
+  }
+  /* 5: Packing: saved data without it loads whole; a set, a trip from it plus extras, ticks, edit, delete */
+  for(const scheme of ['light','dark']){
+    const page=await t.open({tasks:[{id:'k',title:'Keep me',order:1}]},{tab:'tasks',scheme,ui:{tf:'pack'}});
+    const save=async()=>{await page.click('#sheet button[type="submit"]');await page.waitForSelector('#sheet',{state:'hidden'})};
+    await page.click('[data-act="addKind"][data-kind="packset"]');
+    await page.fill('#f-name','Basics');await page.fill('#f-items','Carry-on:\nPassport\nSuitcase:\nSocks');await save();
+    await page.click('[data-act="addKind"][data-kind="trip"]');
+    await page.fill('#f-name','Beach');await page.check('#sheet input[type="checkbox"]');
+    await page.fill('#f-items','carry-on:\npassport\nSunscreen');await save();
+    let s=await t.saved(page,s=>s.trips.length===1);
+    t.ok('trip holds the set and extras once each; old data kept ('+scheme+')',!!s&&s.tasks.length===1&&s.packSets.length===1&&s.trips[0].items.map(x=>x.name).join()==='Passport,Socks,Sunscreen',JSON.stringify(s&&s.trips));
+    const heads=await page.$$eval('#view h3.dayh',l=>l.map(x=>x.firstChild.textContent).join());
+    t.ok('trip is grouped by luggage ('+scheme+')',heads==='Carry-on,Suitcase',heads);
+    await page.click('[aria-label="Mark packed: Socks"]');
+    await page.click('[data-act="editTrip"]');
+    await page.fill('#f-items',(await page.inputValue('#f-items'))+'\nHat');await save();
+    s=await t.saved(page,s=>s.trips[0].items.length===4);
+    t.ok('a tick stays through an edit ('+scheme+')',!!s&&s.trips[0].items.filter(x=>x.done).map(x=>x.name).join()==='Socks');
+    await page.click('[data-act="editSet"]');await page.click('#sheet [data-act="sheetDel"]');
+    s=await t.saved(page,s=>s.packSets.length===0);
+    t.ok('deleting a set leaves the trip ('+scheme+')',!!s&&s.trips[0].items.length===4);
+    await page.click('#toast [data-act="undo"]');
+    t.ok('Undo brings the set back ('+scheme+')',!!await t.saved(page,s=>s.packSets.length===1));
+    if(scheme==='dark'&&process.env.SHOT)await page.screenshot({path:process.env.SHOT});
+    t.ok('no console errors in Packing ('+scheme+')',!page.errors.length,page.errors.join(' | '));
+    await page.ctx.close();
+  }
 });
