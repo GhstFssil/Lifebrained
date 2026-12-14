@@ -118,3 +118,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-14 12:06 | main (docs) | backlog sweep: unassigned entries first, then its own oldest first; other sweeps' entries left to them (Ricky)
 - 2026-12-14 13:11 | main (docs) | BACKLOG.md: removed the answered efficiency entry on the backlog sweep building other sweeps' efficiency entries; overridden by the new ownership rule (Ricky)
 - 2026-12-14 13:48 | Nightly-backlog | backlog: built Then by sorting and the Packing view; report sweep-reports/2026-12-14-1345-backlog.md; 3 min, efficiency 90
+- 2026-12-14 15:07 | Nightly-perf-etc | perf-etc: two answered entries built (self-hosted fonts, tools/perf.js tasks) and slice 5 reviewed; report sweep-reports/2026-12-14-1500-perf-etc.md; 7 min, efficiency 80
