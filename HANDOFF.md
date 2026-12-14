@@ -1,5 +1,5 @@
 # Handoff
-Last updated 2026-12-14 12:02 (docs: sweep types on backlog entries).
+Last updated 2026-12-14 12:06 (docs: the backlog sweep's new order; other sweeps' entries left to them).
 
 ## Goal
 Lifebrained: one phone-first place for to dos, money and calendar, synced per person through Supabase accounts. Never assume for Ricky (bills paid / income received only when he confirms).
