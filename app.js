@@ -65,7 +65,7 @@ function listJoin(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and
 /* ---------- state ---------- */
 function defaultCats(){return DEFAULT_CATS.map(function(c){return {id:'c-'+c[0].toLowerCase(),name:c[0],budget:c[1]}})}
 function defSettings(){return {weekStart:0,dayStart:'08:00',dayEnd:'22:00',breakEvery:50,breakLen:10,defaultTask:60,defaultAcct:'a-main',planWin:{unit:'month',n:1,date:''}}}
-function empty(){return {examples:false,tasks:[],txns:[],bills:[],events:[],times:[],routines:[],incomes:[],categories:defaultCats(),projects:[],accounts:[{id:'a-main',name:'Main account',start:0,startAt:0}],planned:[],debts:[],goals:[],dayHours:{},settings:defSettings()}}
+function empty(){return {examples:false,tasks:[],txns:[],bills:[],events:[],times:[],routines:[],incomes:[],categories:defaultCats(),projects:[],accounts:[{id:'a-main',name:'Main account',start:0,startAt:0}],planned:[],debts:[],goals:[],packSets:[],trips:[],dayHours:{},settings:defSettings()}}
 function sampleRoutines(){
   return [
     {id:'exr1',title:'Statistics class',days:[1,3],start:'10:00',end:'11:15',from:'',skips:{}},
@@ -80,7 +80,7 @@ function sampleTimes(){
     {id:'ex3',key:'do laundry',name:'Do laundry',ms:45*60000+5000,date:addDays(t,-1)}
   ];
 }
-var ARR=['tasks','txns','bills','events','times','routines','incomes','projects','planned','debts','goals'];
+var ARR=['tasks','txns','bills','events','times','routines','incomes','projects','planned','debts','goals','packSets','trips'];
 function normalize(s){
   var e=empty();
   s=s&&typeof s==='object'?s:{};
@@ -144,6 +144,7 @@ function normalize(s){
     for(var ym in b.paid){var tx=byId(e.txns,b.paid[ym]);if(tx&&!tx.billId)tx.billId=b.id}
   });
   e.goals.forEach(function(g){if(!Array.isArray(g.contribs))g.contribs=[]});
+  e.packSets.concat(e.trips).forEach(function(p){if(!Array.isArray(p.items))p.items=[]});
   /* v4: time entries carry the to do's category and project; older ones are matched by title */
   e.times.forEach(function(r){
     if(r.catId!==undefined)return;
@@ -275,7 +276,7 @@ function initSync(){
   });
 }
 function refreshSettings(){if(sheet&&(sheet.kind==='organize'))renderSheet()}
-function meaningful(s){return !s.examples&&(s.tasks.length+s.txns.length+s.events.length+s.bills.length+s.incomes.length+s.planned.length+s.routines.length+s.times.length)>0}
+function meaningful(s){return !s.examples&&(s.tasks.length+s.txns.length+s.events.length+s.bills.length+s.incomes.length+s.planned.length+s.routines.length+s.times.length+(s.packSets||[]).length+(s.trips||[]).length)>0}
 function onSignedIn(){
   if(!SY.user)return;
   var uid=SY.user.id,m=SY.meta;
@@ -1189,8 +1190,9 @@ function viewToday(){
 /* ---------- To do: open list & logs ---------- */
 function viewTasks(){
   var open=state.tasks.filter(function(x){return !x.done});
-  var h='<div class="seg" role="group" aria-label="View"><button data-act="tfilter" data-f="open" aria-pressed="'+(ui.tf!=='logs')+'">Open ('+open.filter(function(x){return !isSuper(x)}).length+')</button><button data-act="tfilter" data-f="logs" aria-pressed="'+(ui.tf==='logs')+'">Logs</button></div>';
+  var h='<div class="seg" role="group" aria-label="View"><button data-act="tfilter" data-f="open" aria-pressed="'+(ui.tf!=='logs'&&ui.tf!=='pack')+'">Open ('+open.filter(function(x){return !isSuper(x)}).length+')</button><button data-act="tfilter" data-f="logs" aria-pressed="'+(ui.tf==='logs')+'">Logs</button><button data-act="tfilter" data-f="pack" aria-pressed="'+(ui.tf==='pack')+'">Packing</button></div>';
   if(ui.tf==='logs')return h+viewLogs();
+  if(ui.tf==='pack')return h+viewPack();
   var fc=fltCount();
   /* "Then by": a second ordering for ties on the first; pointless after A to Z or Manual. Due date is already the tie-break of the other sorts */
   var s=ui.sort,thenOn=s!=='az'&&s!=='manual',s2=thenOn&&ui.sort2!==s&&!(s!=='due'&&ui.sort2==='due')?ui.sort2||'':'';
@@ -1237,6 +1239,45 @@ function viewTasks(){
     h+='<section class="blk"><h2>Upcoming</h2>'+days.map(function(d){return '<h3 class="dayh">'+esc(upDay(d))+'<span>'+by[d].length+'</span></h3><ul class="list"'+(man&&!SEL?' data-dnd="top"':'')+'>'+by[d].map(function(x){return taskTree(x,{manual:man},kidF(x))}).join('')+'</ul>'}).join('')+'</section>'});
   return h;
 }
+/* ---------- To do: packing ---------- */
+/* a set or a trip is a list of {id,name,bag}; typed one item per line, a line ending in ":" starting a piece of luggage */
+function packParse(text){
+  var bag='',out=[];
+  text.split('\n').forEach(function(l){l=l.trim();if(!l)return;if(l.slice(-1)===':'){bag=l.slice(0,-1).trim();return}out.push({name:l,bag:bag})});
+  return out;
+}
+/* by luggage (ignoring capitals), items with none first, so the typed form reads back the same */
+function packBags(items){
+  var groups=[{bag:'',items:[]}],idx={'':groups[0]};
+  items.forEach(function(x){var k=(x.bag||'').toLowerCase();if(!idx[k]){idx[k]={bag:x.bag,items:[]};groups.push(idx[k])}idx[k].items.push(x)});
+  return groups.filter(function(g){return g.items.length});
+}
+function packText(items){return packBags(items).map(function(g){return (g.bag?g.bag+':\n':'')+g.items.map(function(x){return x.name}).join('\n')}).join('\n')}
+function packKey(x){return (x.bag||'').toLowerCase()+'\n'+x.name.toLowerCase()}
+/* the items once each, keeping the id and the tick of one already on the trip */
+function packItems(items,old){
+  var seen={},was={};(old||[]).forEach(function(x){was[packKey(x)]=x});
+  return items.filter(function(x){var k=packKey(x);if(seen[k])return false;seen[k]=1;return true}).map(function(x){var o=was[packKey(x)];return {id:o?o.id:uid(),name:x.name,bag:x.bag,done:!!(o&&o.done)}});
+}
+function packArea(label,val){return field(label,'<textarea id="f-items" name="items" rows="7" placeholder="Carry-on:&#10;Passport&#10;Charger">'+esc(val)+'</textarea>')+'<p class="sub help">One item per line. A line ending in a colon, like “Suitcase:”, starts a piece of luggage.</p>'}
+function viewPack(){
+  var h='<section class="blk"><h2>Trips<button data-act="addKind" data-kind="trip">New trip</button></h2>';
+  if(!state.trips.length)h+=list([],'Make a trip from your sets, then tick things off as you pack.');
+  state.trips.slice().reverse().forEach(function(tr){
+    var n=tr.items.filter(function(x){return x.done}).length;
+    h+=details('trip:'+tr.id,true,'<span class="sl">'+esc(tr.title)+'</span><span class="sc">'+n+' of '+tr.items.length+' packed</span>',function(){
+      var groups=packBags(tr.items);
+      return '<div class="pack">'+groups.map(function(g){
+        return (g.bag||groups.length>1?'<h3 class="dayh">'+esc(g.bag||'Other')+'<span>'+g.items.filter(function(x){return x.done}).length+'/'+g.items.length+'</span></h3>':'')+
+          '<ul class="list">'+g.items.map(function(x){return '<li class="row'+(x.done?' done':'')+'"><button class="chk" data-act="packTick" data-trip="'+tr.id+'" data-id="'+x.id+'" aria-pressed="'+!!x.done+'" aria-label="'+(x.done?'Mark not packed: ':'Mark packed: ')+esc(x.name)+'"></button><div class="grow"><div class="ttl">'+esc(x.name)+'</div></div></li>'}).join('')+'</ul>';
+      }).join('')+'<button class="lnk" data-act="editTrip" data-id="'+tr.id+'" aria-label="Edit trip '+esc(tr.title)+'">Edit trip</button></div>';
+    });
+  });
+  h+='</section><section class="blk"><h2>Your sets<button data-act="addKind" data-kind="packset">New set</button></h2>';
+  return h+list(state.packSets.map(function(p){return '<li class="row"><div class="grow"><div class="ttl"><button class="tbtn" data-act="editSet" data-id="'+p.id+'" aria-label="Edit set '+esc(p.title)+'">'+esc(p.title)+'</button></div><div class="sub">'+p.items.length+' item'+(p.items.length===1?'':'s')+'</div></div></li>'}),'A set is a list you reuse, like Toiletries or Beach.')+'</section>';
+}
+
+/* ---------- To do: logs ---------- */
 function doneBucket(ds){
   var d=diffDays(todayStr(),ds);
   if(d<=0)return ['0','Today'];if(d===1)return ['1','Yesterday'];if(d<7)return ['2','Earlier this week'];
@@ -1411,7 +1452,7 @@ function render(){
   }
   $('#banner').innerHTML=state.examples?'<div class="note"><span>These are example entries so you can see how it works.</span><button data-act="clearExamples">Clear them</button></div>':'';
   var v={today:viewToday,tasks:viewTasks,money:viewMoney,calendar:viewCalendar,patterns:viewPatterns}[tab]();
-  $('.fab').style.display=tab==='patterns'?'none':'';
+  $('.fab').style.display=tab==='patterns'||(tab==='tasks'&&ui.tf==='pack')?'none':'';
   $('#view').innerHTML=v;
   renderNow();
   renderOverdue();
@@ -1532,7 +1573,7 @@ function applyOrder(ids){
 
 /* ---------- sheet ---------- */
 var KINDS=[['task','To do'],['spend','Money'],['planned','Planned'],['bill','Bill'],['event','Event'],['routine','Regular']];
-var NOCHIPS={plan:1,est:1,income:1,organize:1,cat:1,proj:1,acct:1,debt:1,debtpay:1,goal:1,goaladd:1,time:1,filter:1,bulk:1,billpay:1,sbcfg:1,signin:1,newpass:1,cloudbk:1};
+var NOCHIPS={packset:1,trip:1,plan:1,est:1,income:1,organize:1,cat:1,proj:1,acct:1,debt:1,debtpay:1,goal:1,goaladd:1,time:1,filter:1,bulk:1,billpay:1,sbcfg:1,signin:1,newpass:1,cloudbk:1};
 function field(label,inner){return '<label class="field"><span>'+label+'</span>'+inner+'</label>'}
 function openSheet(kind,opts){
   sheet=Object.assign({kind:kind,type:'out',date:todayStr(),days:[],mdays:[],scope:'day'},opts||{});
@@ -1560,7 +1601,7 @@ function guideHTML(){
   var g=[
     ['Getting around','<p>Five tabs run along the bottom: Today, To do, Money, Calendar and Patterns. The + button adds something to the tab you are on. Settings is at the top right.</p><p>The app works offline. Your data lives on this device unless you sign in to sync it.</p>'],
     ['Today','<p>A plan for the day built from your to dos and your regular schedule. Start, pause and finish a timer on a task. Lifebrained learns how long a task usually takes from your timed history. You can change your day start and end times and your breaks.</p>'],
-    ['To do','<p>Add tasks with a due date and an estimate in minutes. Break a task into sub-tasks, give it a category or project, filter the list, select several at once, and drag to reorder. <b>Then by</b>, under Sort, orders the ties: with Due date then Manual, drag to dos within a day. To skip one without doing it, open it and tap Skip: a repeating one moves to its next date, and skipped ones are listed under Skipped in Logs, not counted as done.</p>'],
+    ['To do','<p>Add tasks with a due date and an estimate in minutes. Break a task into sub-tasks, give it a category or project, filter the list, select several at once, and drag to reorder. <b>Then by</b>, under Sort, orders the ties: with Due date then Manual, drag to dos within a day. <b>Packing:</b> save sets of things you always take, then make a trip from the sets you want plus extras, and tick each item off under its piece of luggage. To skip one without doing it, open it and tap Skip: a repeating one moves to its next date, and skipped ones are listed under Skipped in Logs, not counted as done.</p>'],
     ['Money','<p><b>Accounts:</b> a balance is what you set it to, plus everything you log after that. Log income, expenses and transfers as they happen.</p><p><b>Bills:</b> unpaid bills count toward your planned total until you mark them paid. To pay the next one early or late, set <b>Pay on</b> in the bill: only that one moves, for the overdue question and Plans, and the date clears once it is paid. <b>Expected income:</b> you confirm each paycheck when it arrives; nothing is assumed.</p><p><b>Planned purchases</b> do not count as spending until you mark them spent. <b>Debts:</b> payments you log lower the debt and count as spending. <b>Goals</b> track money you set aside or an account balance.</p>'],
     ['Calendar','<p>Add events and tap one to edit it. Use the regular schedule for things that repeat every week, like work or class. A repeating to do shows on every day it comes back, marked Repeats; tap it to edit the to do.</p>'],
     ['Patterns','<p>See where your money and time go. Pick Spending, Time or To dos done, a period (week, month, 3 months or year) and whether to group by category or project. Use ‹ and › to step through earlier periods.</p><p>The tiles show the total, the change from the period before and the average. Tap a column in the chart to see its amount. Tap a category or project in the list to show only it in the chart; tap it again to show all. With projects, › opens a project\'s sub-projects, and the path above the tiles takes you back. Spending counts money out only. To dos you clear from Logs drop out of these charts.</p>'],
@@ -1747,7 +1788,7 @@ function renderSheet(){
   if(k==='cloudbk'){$('#sheet').innerHTML=h+cloudHTML()+'</div>';return}
   var editing=!!sheet.id;
   var titles={task:editing?'Edit to do':(sheet.pre&&sheet.pre.parentId&&!sheet.pre.title?'New subtask':sheet.pre?'Do again':'New to do'),spend:editing?'Edit entry':sheet.plannedId?'Record planned expense':sheet.type==='in'?'New income':sheet.type==='xfer'?'Transfer':'New expense',bill:editing?'Edit bill':'New bill',event:editing?'Edit event':'New event',routine:editing?'Edit regular event':'New regular event',plan:'Day plan',est:'Time estimate',income:editing?'Edit expected income':'Recurring income',
-    cat:editing?'Edit category':'New category',proj:editing?'Edit project':'New project',acct:editing?'Edit account':'New account',planned:editing?'Edit planned purchase':'New planned purchase',debt:editing?'Edit debt':'New debt',debtpay:'Log a payment',goal:editing?'Edit goal':'New goal',goaladd:'Add money to goal',time:'Edit time entry',filter:'Filter to dos',bulk:'Edit selected to dos',billpay:'Mark bill paid',sbcfg:'Set up accounts',signin:sheet.mode==='up'?'Create Tavern account':'Sign in to your Tavern account',newpass:'Set a new password'};
+    cat:editing?'Edit category':'New category',proj:editing?'Edit project':'New project',acct:editing?'Edit account':'New account',planned:editing?'Edit planned purchase':'New planned purchase',debt:editing?'Edit debt':'New debt',debtpay:'Log a payment',goal:editing?'Edit goal':'New goal',packset:editing?'Edit set':'New set',trip:editing?'Edit trip':'New trip',goaladd:'Add money to goal',time:'Edit time entry',filter:'Filter to dos',bulk:'Edit selected to dos',billpay:'Mark bill paid',sbcfg:'Set up accounts',signin:sheet.mode==='up'?'Create Tavern account':'Sign in to your Tavern account',newpass:'Set a new password'};
   h+='<h3>'+titles[k]+'</h3>';
   if(!NOCHIPS[k]&&!editing&&!sheet.pre&&!sheet.plannedId){
     h+='<div class="chips" role="group" aria-label="What to add">'+KINDS.map(function(x){return '<button type="button" class="chip" data-act="kind" data-kind="'+x[0]+'" aria-pressed="'+(k===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>';
@@ -1896,6 +1937,16 @@ function renderSheet(){
       h+='<div class="field"><span>Money added</span><ul class="list">'+gl.contribs.slice().sort(function(a,b){return a.date<b.date?1:-1}).map(function(c){return '<li class="row"><div class="grow">'+esc(dateY(c.date))+'</div><div class="amt num">'+money(c.amount)+'</div><button type="button" class="x" data-act="delContrib" data-id="'+c.id+'" aria-label="Remove '+money(c.amount)+' from '+esc(dateY(c.date))+'">×</button></li>'}).join('')+'</ul></div>';
     }
     h+='<p class="sub help">Money you add to a goal is a record of what you set aside. It does not move money between accounts.</p>';
+    if(editing)extra='<button type="button" class="btn ghost" data-act="sheetDel">Delete</button>';
+  }else if(k==='packset'){
+    var ps=editing?byId(state.packSets,sheet.id):{title:'',items:[]};
+    h+=field('Set name','<input id="f-name" name="name" autocomplete="off" required value="'+esc(ps.title)+'" placeholder="Toiletries">')+packArea('Items',packText(ps.items));
+    if(editing)extra='<button type="button" class="btn ghost" data-act="sheetDel">Delete</button>';
+  }else if(k==='trip'){
+    var tp=editing?byId(state.trips,sheet.id):{title:'',items:[]};
+    h+=field('Trip name','<input id="f-name" name="name" autocomplete="off" required value="'+esc(tp.title)+'" placeholder="Beach week">');
+    if(state.packSets.length)h+='<div class="field"><span>'+(editing?'Add sets':'Sets to pack')+'</span>'+state.packSets.map(function(p){return '<label class="chkrow"><input type="checkbox" name="set_'+p.id+'"> '+esc(p.title)+'</label>'}).join('')+'</div>';
+    h+=packArea(editing?'Items':'Extra items for this trip',packText(tp.items));
     if(editing)extra='<button type="button" class="btn ghost" data-act="sheetDel">Delete</button>';
   }else if(k==='goaladd'){
     var ga=byId(state.goals,sheet.id);
@@ -2137,6 +2188,14 @@ function submitSheet(f){
     if(gm==='account'&&!acctOf(v('gacct')))return err('Pick the account to follow.');
     var go={name:gn,target:r2(gt),date:v('date'),mode:gm,acct:gm==='account'?v('gacct'):null};
     if(editing)Object.assign(byId(state.goals,sheet.id),go);else state.goals.push(Object.assign({id:uid(),contribs:[]},go));
+  }else if(k==='packset'||k==='trip'){
+    var pn=v('name'),arr=k==='trip'?state.trips:state.packSets,old=editing?byId(arr,sheet.id):null,typed=packParse(v('items')),picked=[];
+    if(!pn)return err(k==='trip'?'Name the trip.':'Name the set.');
+    if(k==='trip')state.packSets.forEach(function(p){var c=f.elements['set_'+p.id];if(c&&c.checked)picked=picked.concat(p.items)});
+    var its=packItems(editing?typed.concat(picked):picked.concat(typed),old&&old.items);
+    if(!its.length)return err(k==='trip'?'Tick a set or type an item.':'Type at least one item.');
+    if(k==='packset')its.forEach(function(x){delete x.done});
+    if(old){old.title=pn;old.items=its}else arr.push({id:uid(),title:pn,items:its});
   }else if(k==='goaladd'){
     var gam=num(v('amount'));
     if(!isFinite(gam)||gam===0)return err('Enter an amount.');
@@ -2239,6 +2298,8 @@ function deleteFromSheet(){
     msg='Account deleted';
   }else if(k==='debt'){snapUndo();state.debts=state.debts.filter(function(x){return x.id!==id});msg='Debt deleted. Its logged payments stay in your activity'}
   else if(k==='goal'){snapUndo();state.goals=state.goals.filter(function(x){return x.id!==id});msg='Goal deleted'}
+  else if(k==='packset'){snapUndo();state.packSets=state.packSets.filter(function(x){return x.id!==id});msg='Set deleted. Trips keep their items'}
+  else if(k==='trip'){snapUndo();state.trips=state.trips.filter(function(x){return x.id!==id});msg='Trip deleted'}
   closeSheet();commit();showToast(msg,true);
 }
 
@@ -2262,6 +2323,8 @@ document.addEventListener('click',function(e){
   if(a==='add'){openSheet(tab==='money'?'spend':tab==='calendar'?'event':'task',{date:tab==='calendar'?calSel:todayStr()});return}
   if(a==='addKind'){openSheet(d.kind,{type:d.type||'out',mdays:[]});return}
   if(a==='closeSheet'){closeSheet();return}
+  if(a==='editSet'||a==='editTrip'){openSheet(a==='editSet'?'packset':'trip',{id:id});return}
+  if(a==='packTick'){var trp=byId(state.trips,d.trip),pi=trp&&byId(trp.items,id);if(pi){pi.done=!pi.done;commit()}return}
   if(a==='closeAll'){closeAllSheets();return}
   if(a==='kind'){sheet.kind=d.kind;sheet.type='out';sheet.mdays=sheet.mdays||[];renderSheet();return}
   if(a==='stype'){sheet.type=d.type;renderSheet();return}
@@ -2390,7 +2453,7 @@ document.addEventListener('click',function(e){
   if(a==='calnext'){calM++;if(calM>11){calM=0;calY++}render();return}
   if(a==='calday'){calSel=d.date;render();return}
   if(a==='undo'){if(undoJSON){state=normalize(JSON.parse(undoJSON));undoJSON=null;$('#toast').hidden=true;commit()}return}
-  if(a==='clearExamples'){var fresh=empty();fresh.settings=state.settings;fresh.settings.defaultAcct='a-main';fresh.dayHours=state.dayHours;state=fresh;commit();return}
+  if(a==='clearExamples'){var fresh=empty();fresh.settings=state.settings;fresh.settings.defaultAcct='a-main';fresh.dayHours=state.dayHours;fresh.packSets=state.packSets;fresh.trips=state.trips;state=fresh;commit();return}
   if(a==='toggleTask'){
     var t=byId(state.tasks,id);if(!t)return;
     if(t.done){reopenTask(t);commit();return}

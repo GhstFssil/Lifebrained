@@ -14,6 +14,7 @@
 
 ## Data
 - All data is one JSON `state` object in localStorage key `life-app-state-v1`. Never rename it. `normalize()` upgrades older data; upgrades must be additive.
+- Packing (To do > Packing): `packSets` `[{id,title,items:[{id,name,bag}]}]` are reusable lists; `trips` `[{id,title,items:[…,done]}]` hold their own copies, so editing a set never changes a trip. A new saved list goes in `empty()`, `ARR`, `meaningful()` and the `clearExamples` action.
 - To do sorting is per device (`lifebrained-ui`: `sort`, `sort2` = Then by). `sort2` orders ties on `sort`; `manual` there gives drag handles, and a drag moves a to do only among those with the same day (Due date) or length (Duration), or within its group (Category, Project).
 - A skipped to do is `done` with `skipped: true` (Skip in its edit sheet): no time logged, a repeating one spawns its next as usual, Logs lists it under Skipped, and Completed, Pattern View and the done counts leave it out.
 - Where done to dos are counted (check these when a to do's finished state changes): `viewLogs` (Completed and Skipped lists), `patRecs` (Pattern View's "To dos done"), `trackSub` (category/project done counts), `taskCore` (a row's "Done"/"Skipped" line and a supertask's "n of m done"), `completeOne`/`reopenTask` (a supertask finishes when all its subtasks are done), and the open-only filters on `KIDS` (`topDue`, `baseEst`, `taskEstMin`).
