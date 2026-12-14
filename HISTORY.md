@@ -112,3 +112,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-13 18:50 | Nightly-backlog | backlog: SWEEP-PERF-ETC.md says how to time a redraw (click inside page.evaluate; a tick saves about 1.7 s later) (Ricky's yes, efficiency C261212)
 - 2026-12-13 18:52 | Nightly-backlog | backlog: bills get an optional Pay on date in their sheet: moves the next unpaid one early or late for the overdue question and Plans only, cleared once paid (Ricky's yes, R261210)
 - 2026-12-13 18:52 | Nightly-backlog | backlog: built tools/perf.js, the redraw-timing note in SWEEP-PERF-ETC.md, and a bill's Pay on date; report sweep-reports/2026-12-13-1845-backlog.md; 9 min, efficiency 82
+- 2026-12-13 20:00 | Nightly-perf-etc | perf-etc: slice 4 (style.css, index.html): removed unused .mv rule, scroll measured clean; report sweep-reports/2026-12-13-2000-perf-etc.md; 4 min, efficiency 88
