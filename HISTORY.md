@@ -96,7 +96,16 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-12 13:11 | Nightly-backlog | backlog: built Skip to dos and the test helpers (2026-12-12 run 2); report sweep-reports/2026-12-12-run2-backlog.md; 2 min, efficiency 88
 - 2026-12-12 13:21 | Nightly-perf-etc | perf-etc: slice 2, cached date formatters in Logs, Calendar, header and Patterns (Logs redraw 589 to 276 ms); report sweep-reports/2026-12-12-run2-perf-etc.md; 9 min, efficiency 74
 - 2026-12-12 22:05 | v8.2 | Published with the Docs page's Publish button (Gh_stF_ssil): next, Nightly-backlog, Nightly-perf-etc; version 8 to 8.2; 2 parked BACKLOG entries deleted; no SQL change
+- 2026-12-13 02:17 | Nightly-backlog | backlog: built lazy Logs groups and the ARCHITECTURE.md done-count list; 3 items moved to questions; report sweep-reports/2026-12-13-0215-backlog.md; 2 min, efficiency 88
+- 2026-12-13 03:01 | Nightly-perf-etc | perf-etc: reviewed slice 3 (app.js sheets, save, undo, events, boot), nothing built; report sweep-reports/2026-12-13-0300-perf-etc.md; 1 min, efficiency 86
+- 2026-12-13 06:00 | main (docs) | docs: benchmark noted its open HANDOFF version question as asked again (now 8.2)
+- 2026-12-13 07:24 | main (docs) | SWEEPS.md, Answers from Ricky: answered .md-only docs: entries are the docs benchmark's to apply, not the backlog sweep's (Ricky)
+- 2026-12-13 07:33 | main (docs) | Portent's backlog and performance & etc. sweeps join the cycle (SWEEPS.md Order); answers no sweep can carry out get a Needs a session line (SWEEPS.md, Answers from Ricky; SWEEP-BACKLOG.md) (Ricky)
+- 2026-12-13 07:35 | main (backlog editor) | BACKLOG: Nightly Sweep Questions: 5 answers (Gh_stF_ssil)
+- 2026-12-13 09:02 | main (Docs page) | Dials: backlog 2 to 3, questions 5 to 3 (Gh_stF_ssil)
 - 2026-12-13 02:16 | Nightly-backlog | Logs: closed to do groups draw their rows only when opened (a year of logs redrew in ~276 ms; Ricky's yes to the perf-etc question); tests/todos.js
 - 2026-12-13 02:16 | Nightly-backlog | ARCHITECTURE.md (Data): lists where done to dos are counted, so a to do change needn't grep app.js (Ricky's yes to the backlog Efficiency question)
 - 2026-12-13 02:17 | Nightly-backlog | backlog: built lazy Logs groups and the ARCHITECTURE.md done-count list; 3 items moved to questions; report sweep-reports/2026-12-13-0215-backlog.md; 2 min, efficiency 88
 - 2026-12-13 03:01 | Nightly-perf-etc | perf-etc: reviewed slice 3 (app.js sheets, save, undo, events, boot), nothing built; report sweep-reports/2026-12-13-0300-perf-etc.md; 1 min, efficiency 86
+- 2026-12-13 10:10 | v8.4 | Published with the Docs page's Publish button (Gh_stF_ssil): next, Nightly-backlog, Nightly-perf-etc; version 8.2 to 8.4; 2 parked BACKLOG entries deleted; no SQL change
+- 2026-12-13 18:52 | Nightly-backlog | backlog: built tools/perf.js, the redraw-timing note in SWEEP-PERF-ETC.md, and a bill's Pay on date; report sweep-reports/2026-12-13-1845-backlog.md; 9 min, efficiency 82
