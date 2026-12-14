@@ -16,6 +16,10 @@ Count lines tonight (`wc -l`); a slice by line range starts and ends on whole fu
 ## The work: slices 1 to 4 (performance)
 In headless Chromium at 390px, with a big saved state put in localStorage first (a year of to dos with repeats, many bills, accounts and money entries, long logs: built by the test, never real data), measure: boot time and `normalize()`'s share of it, time to draw each tab the slice touches, DOM nodes made per redraw (whole lists redrawn for one change), localStorage writes and sync pushes per action (against a mock Supabase only), timers, repeated JSON parsing or copying, and anything that scales badly with more data. For CSS: rules nothing uses, layout work on scroll.
 
+Use `tools/perf.js` (its head says how): `measure <app>` gives boot time, nodes and the top functions per tab and one action's writes; `same <new> <old>` checks screens, saved data and errors are the same, with the clock frozen so one run settles it (narrow it with `TB=` and `SC=`). Build on it rather than writing new scripts, and keep anything new and reusable in it.
+
+To time a redraw: `render()` is private, so click the view's own button inside `page.evaluate` (`document.querySelector('#view [data-act="…"]').click()` between two `performance.now()` calls), not with Playwright's click, which the ask modal can block. A to do's tick finishes 1 s later and saves 350 ms after that: wait about 1.7 s before counting writes.
+
 Make a change only if (a) it saves a measurable amount, (b) the output is provably the same (the same screens in light and dark, the same saved data before and after, plus the related tests) and (c) it is small and local. Record before and after numbers in the report. A bigger idea (a restructure, or anything a user would notice) goes to "For Ricky" with the estimated gain and the risk, never into the code. Never trade away behaviour, accuracy or looks for speed.
 
 **A slice with no hot path**: measure its one-time cost instead (load, parse time, memory it holds on to). If there is nothing worth measuring, say "nothing to measure" in the report and the message, and go on to economy.

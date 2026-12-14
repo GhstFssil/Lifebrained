@@ -3,8 +3,10 @@
 - tests/money.js, an account balance saves below zero and its field has no decimal keypad (2026-12-12-backlog)
 - tests/todos.js, Skip in the edit sheet: a repeating to do moves to its next date, a one-off leaves the list, no time logged, Logs lists skipped ones under Skipped not Completed (2026-12-12-run2-backlog)
 - tests/todos.js, a closed Logs group holds no rows until opened, then draws them (2026-12-13-0215-backlog)
+- tests/money.js, a bill's Pay on date: not asked about before it, set and cleared in the sheet for the next unpaid one, cleared once paid (2026-12-13-1845-backlog)
 
 ## Time and efficiency by nights
 - 2026-12-12-backlog: 5 min, efficiency 85
 - 2026-12-12-run2-backlog: 2 min, efficiency 88
 - 2026-12-13-0215-backlog: 2 min, efficiency 88
+- 2026-12-13-1845-backlog: 9 min, efficiency 82
