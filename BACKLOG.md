@@ -22,6 +22,8 @@ _none_
 - [ ] (C261213) perf-etc: Efficiency: fold the slice 3 timings (open, save, delete and undo a to do on the big state; sweep-reports/2026-12-13-0300-perf-etc/m3.js) into the approved tools/perf.js, so slice 3 is one command; Q: make it?; Rec: yes (80%); tools/perf.js (to be built), SWEEP-PERF-ETC.md Slices
   - A (Ricky, 2026-12-13): yes
 - [ ] (C261213) backlog: Efficiency: say in SWEEP-BACKLOG.md (Efficiency answers) that the backlog sweep builds other sweeps' answered efficiency entries and may read just the section of their sweep file it changes; Q: make it?; Rec: yes (80%); SWEEP-BACKLOG.md, Efficiency answers; asked 2026-12-13
+  - A (Ricky, 2026-12-14): Yes
 - [ ] (C261213) perf-etc: index.html loads Google Fonts before first paint and sw.js doesn't cache them (slow first screen, system fonts offline); Q: self-host Inter and Space Grotesk (woff2, OFL licence) and cache them in sw.js?; Rec: yes (60%); index.html head, sw.js file list
+  - A (Ricky, 2026-12-14): yes
 ## Watch (untested)
 _none_
