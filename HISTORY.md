@@ -122,3 +122,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-14 12:06 | main (docs) | backlog sweep: unassigned entries first, then its own oldest first; other sweeps' entries left to them (Ricky)
 - 2026-12-14 13:11 | main (docs) | BACKLOG.md: removed the answered efficiency entry on the backlog sweep building other sweeps' efficiency entries; overridden by the new ownership rule (Ricky)
 - 2026-12-13 20:00 | Nightly-perf-etc | perf-etc: slice 4 (style.css, index.html): removed unused .mv rule, scroll measured clean; report sweep-reports/2026-12-13-2000-perf-etc.md; 4 min, efficiency 88
+- 2026-12-14 13:46 | Nightly-backlog | Then by: a second to do ordering under Sort; Due date then Manual drags within a day (Ricky's answer to R261210)

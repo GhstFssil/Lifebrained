@@ -1192,36 +1192,49 @@ function viewTasks(){
   var h='<div class="seg" role="group" aria-label="View"><button data-act="tfilter" data-f="open" aria-pressed="'+(ui.tf!=='logs')+'">Open ('+open.filter(function(x){return !isSuper(x)}).length+')</button><button data-act="tfilter" data-f="logs" aria-pressed="'+(ui.tf==='logs')+'">Logs</button></div>';
   if(ui.tf==='logs')return h+viewLogs();
   var fc=fltCount();
+  /* "Then by": a second ordering for ties on the first; pointless after A to Z or Manual. Due date is already the tie-break of the other sorts */
+  var s=ui.sort,thenOn=s!=='az'&&s!=='manual',s2=thenOn&&ui.sort2!==s&&!(s!=='due'&&ui.sort2==='due')?ui.sort2||'':'';
   h+='<div class="sortbar"><label class="vh" for="f-sort">Sort by</label><select id="f-sort" data-change="sort" aria-label="Sort by">'+SORTS.map(function(s){return opt(s[0],'Sort: '+s[1],ui.sort)}).join('')+'</select>'+
     '<button class="tb'+(fc?' on':'')+'" data-act="filter">Filter'+(fc?' ('+fc+')':'')+'</button>'+
     '<button class="tb'+(SEL?' on':'')+'" data-act="selMode">'+(SEL?'Cancel':'Select')+'</button></div>';
+  if(thenOn)h+='<div class="sortbar"><label class="vh" for="f-sort2">Then by</label><select id="f-sort2" data-change="sort2" aria-label="Then by">'+opt('','Then by: '+(s==='due'?'None':'Due date'),s2)+SORTS.filter(function(x){return x[0]!==s&&x[0]!=='due'}).map(function(x){return opt(x[0],'Then by: '+x[1],s2)}).join('')+'</select></div>';
   var tops=open.filter(topLevel);
   var shown=tops.filter(function(t){return matches(t)||(isSuper(t)&&KIDS[t.id].some(function(k){return !k.done&&matches(k)}))});
   function kidF(t){return matches(t)?null:function(k){return matches(k)}}
   if(fc)h+='<div class="fltbar"><span>Showing '+shown.length+' of '+tops.length+(ui.flt.mode==='hide'?' (hiding matches)':'')+'</span><button class="lnk" data-act="fclear">Clear filters</button></div>';
   if(!tops.length)return h+'<div class="list"><p class="empty">All clear. Tap + to add a to do.</p></div>';
   if(!shown.length)return h+'<div class="list"><p class="empty">No to dos match these filters.</p></div>';
-  var t=todayStr(),s=ui.sort;
+  var t=todayStr(),man=s2==='manual';
+  function thenCmp(a,b){
+    if(s2==='manual')return (a.order||0)-(b.order||0);
+    if(s2==='az')return a.title.localeCompare(b.title);
+    if(s2==='dur')return baseEst(a)-baseEst(b);
+    if(s2!=='cat'&&s2!=='proj')return 0;
+    var name=function(v){return s2==='cat'?(catOf(v.catId)?catName(v.catId):''):(projOf(v.projId)?projPath(v.projId):'')},x=name(a),y=name(b);
+    return x===y?0:!x?1:!y?-1:x.localeCompare(y);
+  }
+  var dragHint=man?'<p class="sub hint2">Drag the handle to order to dos '+(s==='due'?'within a day':s==='dur'?'of the same length':'within a group')+'.</p>':'';
   function sect(title,items,manual){
     return '<section class="blk"><h2>'+esc(title)+'</h2><ul class="list"'+(manual&&!SEL?' data-dnd="top"':'')+'>'+items.map(function(x){return taskTree(x,{manual:manual},kidF(x))}).join('')+'</ul></section>';
   }
   function grouped(keyFn,labelFn,order){
     var g={},keys=[];
-    shown.slice().sort(byDueOrder).forEach(function(x){var k=keyFn(x);if(!g[k]){g[k]=[];keys.push(k)}g[k].push(x)});
+    shown.slice().sort(function(a,b){return thenCmp(a,b)||byDueOrder(a,b)}).forEach(function(x){var k=keyFn(x);if(!g[k]){g[k]=[];keys.push(k)}g[k].push(x)});
     keys.sort(order);
-    return keys.map(function(k){return sect(labelFn(k),g[k])}).join('');
+    return dragHint+keys.map(function(k){return sect(labelFn(k),g[k],man)}).join('');
   }
   if(s==='cat')return h+grouped(function(x){return catOf(x.catId)?x.catId:''},function(k){return k?catName(k):'No category'},function(a,b){if(!a)return 1;if(!b)return -1;return catName(a).localeCompare(catName(b))});
   if(s==='proj')return h+grouped(function(x){return projOf(x.projId)?x.projId:''},function(k){return k?projPath(k):'No project'},function(a,b){if(!a)return 1;if(!b)return -1;return projPath(a).localeCompare(projPath(b))});
   if(s==='az')return h+sect('A to Z',shown.slice().sort(function(a,b){return a.title.localeCompare(b.title)}));
-  if(s==='dur')return h+sect('Shortest first',shown.slice().sort(function(a,b){return baseEst(a)-baseEst(b)||byDueOrder(a,b)}));
+  if(s==='dur')return h+dragHint+sect('Shortest first',shown.slice().sort(function(a,b){return baseEst(a)-baseEst(b)||thenCmp(a,b)||byDueOrder(a,b)}),man);
   if(s==='manual')return h+'<p class="sub hint2">Drag the handle to set the order. The day plan works through same-day to dos in this order.</p>'+sect('Your order',shown.slice().sort(function(a,b){return (a.order||0)-(b.order||0)}),true);
   var groups=[['Overdue',function(x){var d=topDue(x);return d&&d<t}],['Today',function(x){return topDue(x)===t}],['Upcoming',function(x){var d=topDue(x);return d&&d>t}],['No date',function(x){return !topDue(x)}]];
-  groups.forEach(function(g){var items=shown.filter(g[1]).sort(function(a,b){var x=topDue(a)||'9999',y=topDue(b)||'9999';return x<y?-1:x>y?1:(a.order||0)-(b.order||0)});if(!items.length)return;
-    if(g[0]!=='Upcoming'){h+=sect(g[0],items);return}
+  h+=dragHint;
+  groups.forEach(function(g){var items=shown.filter(g[1]).sort(function(a,b){var x=topDue(a)||'9999',y=topDue(b)||'9999';return x<y?-1:x>y?1:thenCmp(a,b)||(a.order||0)-(b.order||0)});if(!items.length)return;
+    if(g[0]!=='Upcoming'){h+=sect(g[0],items,man);return}
     var days=[],by={};
     items.forEach(function(x){var d=topDue(x);if(!by[d]){by[d]=[];days.push(d)}by[d].push(x)});
-    h+='<section class="blk"><h2>Upcoming</h2>'+days.map(function(d){return '<h3 class="dayh">'+esc(upDay(d))+'<span>'+by[d].length+'</span></h3><ul class="list">'+by[d].map(function(x){return taskTree(x,{},kidF(x))}).join('')+'</ul>'}).join('')+'</section>'});
+    h+='<section class="blk"><h2>Upcoming</h2>'+days.map(function(d){return '<h3 class="dayh">'+esc(upDay(d))+'<span>'+by[d].length+'</span></h3><ul class="list"'+(man&&!SEL?' data-dnd="top"':'')+'>'+by[d].map(function(x){return taskTree(x,{manual:man},kidF(x))}).join('')+'</ul>'}).join('')+'</section>'});
   return h;
 }
 function doneBucket(ds){
@@ -1478,12 +1491,15 @@ document.addEventListener('pointerdown',function(e){
   var li=g.closest('li[data-id]'),ul=li&&li.parentElement;if(!ul||!ul.hasAttribute('data-dnd'))return;
   e.preventDefault();
   var items=[].slice.call(ul.children).filter(function(x){return x.matches('li[data-id]')});
+  /* with Then by: Manual, a to do moves only among those that tie on the first sort (the same day, the same length) */
+  if(ul.getAttribute('data-dnd')==='top'){var key=dragKey(li.dataset.id);items=items.filter(function(x){return dragKey(x.dataset.id)===key})}
   var rects=items.map(function(x){var r=x.getBoundingClientRect();return {top:r.top+window.scrollY,h:r.height}});
   drag={li:li,items:items,rects:rects,idx:items.indexOf(li),to:items.indexOf(li),y0:e.clientY+window.scrollY,cy:e.clientY,pid:e.pointerId};
   li.classList.add('dragging');document.body.classList.add('dragmode');
   try{g.setPointerCapture(e.pointerId)}catch(x){}
   requestAnimationFrame(autoScroll);
 });
+function dragKey(id){var t=byId(state.tasks,id);return !t?'':ui.sort==='due'?topDue(t):ui.sort==='dur'?baseEst(t):''}
 document.addEventListener('pointermove',function(e){if(!drag||e.pointerId!==drag.pid)return;drag.cy=e.clientY;dragUpdate();e.preventDefault()},{passive:false});
 function dragUpdate(){
   var d=drag,dy=d.cy+window.scrollY-d.y0,me=d.rects[d.idx],center=me.top+dy+me.h/2,to=d.idx;
@@ -1544,7 +1560,7 @@ function guideHTML(){
   var g=[
     ['Getting around','<p>Five tabs run along the bottom: Today, To do, Money, Calendar and Patterns. The + button adds something to the tab you are on. Settings is at the top right.</p><p>The app works offline. Your data lives on this device unless you sign in to sync it.</p>'],
     ['Today','<p>A plan for the day built from your to dos and your regular schedule. Start, pause and finish a timer on a task. Lifebrained learns how long a task usually takes from your timed history. You can change your day start and end times and your breaks.</p>'],
-    ['To do','<p>Add tasks with a due date and an estimate in minutes. Break a task into sub-tasks, give it a category or project, filter the list, select several at once, and drag to reorder. To skip one without doing it, open it and tap Skip: a repeating one moves to its next date, and skipped ones are listed under Skipped in Logs, not counted as done.</p>'],
+    ['To do','<p>Add tasks with a due date and an estimate in minutes. Break a task into sub-tasks, give it a category or project, filter the list, select several at once, and drag to reorder. <b>Then by</b>, under Sort, orders the ties: with Due date then Manual, drag to dos within a day. To skip one without doing it, open it and tap Skip: a repeating one moves to its next date, and skipped ones are listed under Skipped in Logs, not counted as done.</p>'],
     ['Money','<p><b>Accounts:</b> a balance is what you set it to, plus everything you log after that. Log income, expenses and transfers as they happen.</p><p><b>Bills:</b> unpaid bills count toward your planned total until you mark them paid. To pay the next one early or late, set <b>Pay on</b> in the bill: only that one moves, for the overdue question and Plans, and the date clears once it is paid. <b>Expected income:</b> you confirm each paycheck when it arrives; nothing is assumed.</p><p><b>Planned purchases</b> do not count as spending until you mark them spent. <b>Debts:</b> payments you log lower the debt and count as spending. <b>Goals</b> track money you set aside or an account balance.</p>'],
     ['Calendar','<p>Add events and tap one to edit it. Use the regular schedule for things that repeat every week, like work or class. A repeating to do shows on every day it comes back, marked Repeats; tap it to edit the to do.</p>'],
     ['Patterns','<p>See where your money and time go. Pick Spending, Time or To dos done, a period (week, month, 3 months or year) and whether to group by category or project. Use ‹ and › to step through earlier periods.</p><p>The tiles show the total, the change from the period before and the average. Tap a column in the chart to see its amount. Tap a category or project in the list to show only it in the chart; tap it again to show all. With projects, › opens a project\'s sub-projects, and the path above the tiles takes you back. Spending counts money out only. To dos you clear from Logs drop out of these charts.</p>'],
@@ -2417,6 +2433,7 @@ document.addEventListener('change',function(e){
   var tg=e.target,id=tg.id;
   if(id==='f-import'){if(tg.files&&tg.files[0])readBackup(tg.files[0]);return}
   if(tg.dataset&&tg.dataset.change==='sort'){ui.sort=tg.value;saveUI();render();return}
+  if(tg.dataset&&tg.dataset.change==='sort2'){ui.sort2=tg.value;saveUI();render();return}
   if(tg.dataset&&tg.dataset.change==='weekStart'){var w=parseInt(tg.value,10);state.settings.weekStart=w>=0&&w<=6?w:0;PSEL=null;commit();return}
   if(tg.dataset&&tg.dataset.change==='pby'){ui.pat.by=tg.value==='proj'?'proj':'cat';ui.pat.focus=null;ui.pat.parent=null;PSEL=null;saveUI();render();return}
   if(tg.dataset&&tg.dataset.change==='logSort'){ui.logSort=tg.value;saveUI();render();return}

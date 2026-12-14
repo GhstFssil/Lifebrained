@@ -39,4 +39,28 @@ h.run(process.argv[2],async t=>{
     t.ok('no console errors ('+scheme+')',!page.errors.length,page.errors.join(' | '));
     await page.ctx.close();
   }
+  /* 4: Then by, a second ordering; with Due date then Manual, dragging stays within a day */
+  const day=h.addDays(today,-2),later=h.addDays(today,-1);
+  const st2={tasks:[
+    {id:'a',title:'Cherry',due:day,order:1},
+    {id:'b',title:'Apple',due:day,order:2},
+    {id:'c',title:'Banana',due:later,order:3}]};
+  for(const scheme of ['light','dark']){
+    const page=await t.open(st2,{tab:'tasks',scheme,ui:{tf:'open',sort:'due'}});
+    const titles=()=>page.$$eval('#view li[data-id] .tbtn',l=>l.map(x=>x.textContent).join());
+    await page.selectOption('#f-sort2','az');
+    t.ok('Then by A to Z orders a day, days stay in date order ('+scheme+')',await titles()==='Apple,Cherry,Banana',await titles());
+    await page.selectOption('#f-sort2','manual');
+    t.ok('Then by Manual keeps your order ('+scheme+')',await titles()==='Cherry,Apple,Banana',await titles());
+    /* drag the first row far past the bottom: it ends last in its day, not after the next day */
+    const g=await page.locator('li[data-id="a"] .grip').boundingBox();
+    await page.mouse.move(g.x+g.width/2,g.y+g.height/2);await page.mouse.down();
+    await page.mouse.move(g.x+g.width/2,g.y+400,{steps:8});await page.mouse.up();
+    const s=await t.saved(page,s=>s.tasks.find(x=>x.id==='a').order===2);
+    t.ok('drag reorders within the day only ('+scheme+')',!!s&&s.tasks.find(x=>x.id==='b').order===1&&s.tasks.find(x=>x.id==='c').order===3&&await titles()==='Apple,Cherry,Banana',await titles());
+    await page.selectOption('#f-sort','manual');
+    t.ok('no Then by under Manual sort ('+scheme+')',!(await page.$('#f-sort2')));
+    t.ok('no console errors with Then by ('+scheme+')',!page.errors.length,page.errors.join(' | '));
+    await page.ctx.close();
+  }
 });
