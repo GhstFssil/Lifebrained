@@ -124,3 +124,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-13 20:00 | Nightly-perf-etc | perf-etc: slice 4 (style.css, index.html): removed unused .mv rule, scroll measured clean; report sweep-reports/2026-12-13-2000-perf-etc.md; 4 min, efficiency 88
 - 2026-12-14 13:46 | Nightly-backlog | Then by: a second to do ordering under Sort; Due date then Manual drags within a day (Ricky's answer to R261210)
 - 2026-12-14 13:48 | Nightly-backlog | Packing view in To do: reusable sets, trips built from sets plus extras, checklists by luggage (Ricky's answer to R261129)
+- 2026-12-14 13:48 | Nightly-backlog | backlog: built Then by sorting and the Packing view; report sweep-reports/2026-12-14-1345-backlog.md; 3 min, efficiency 90
