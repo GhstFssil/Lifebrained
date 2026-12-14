@@ -108,3 +108,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-13 02:17 | Nightly-backlog | backlog: built lazy Logs groups and the ARCHITECTURE.md done-count list; 3 items moved to questions; report sweep-reports/2026-12-13-0215-backlog.md; 2 min, efficiency 88
 - 2026-12-13 03:01 | Nightly-perf-etc | perf-etc: reviewed slice 3 (app.js sheets, save, undo, events, boot), nothing built; report sweep-reports/2026-12-13-0300-perf-etc.md; 1 min, efficiency 86
 - 2026-12-13 10:10 | v8.4 | Published with the Docs page's Publish button (Gh_stF_ssil): next, Nightly-backlog, Nightly-perf-etc; version 8.2 to 8.4; 2 parked BACKLOG entries deleted; no SQL change
+- 2026-12-13 18:52 | Nightly-backlog | backlog: built tools/perf.js, the redraw-timing note in SWEEP-PERF-ETC.md, and a bill's Pay on date; report sweep-reports/2026-12-13-1845-backlog.md; 9 min, efficiency 82
