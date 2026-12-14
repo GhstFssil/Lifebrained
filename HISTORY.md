@@ -109,3 +109,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-13 03:01 | Nightly-perf-etc | perf-etc: reviewed slice 3 (app.js sheets, save, undo, events, boot), nothing built; report sweep-reports/2026-12-13-0300-perf-etc.md; 1 min, efficiency 86
 - 2026-12-13 10:10 | v8.4 | Published with the Docs page's Publish button (Gh_stF_ssil): next, Nightly-backlog, Nightly-perf-etc; version 8.2 to 8.4; 2 parked BACKLOG entries deleted; no SQL change
 - 2026-12-13 18:50 | Nightly-backlog | backlog: tools/perf.js, the perf sweep's big-state measuring and before/after comparison kept as one tool with a frozen clock (Ricky's yes, efficiency C261212)
+- 2026-12-13 18:50 | Nightly-backlog | backlog: SWEEP-PERF-ETC.md says how to time a redraw (click inside page.evaluate; a tick saves about 1.7 s later) (Ricky's yes, efficiency C261212)
