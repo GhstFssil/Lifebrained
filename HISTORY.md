@@ -113,3 +113,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-13 23:46 | main (docs) | docs: applied Ricky's answers (2026-12-13 23:45 run): HANDOFF version and publishes
 - 2026-12-14 11:44 | main (backlog editor) | BACKLOG: Nightly Sweep Questions: 2 answers (Gh_stF_ssil)
 - 2026-12-14 12:00 | main (docs) | SWEEPS.md: every sweep but the backlog tags its BACKLOG.md entries and completes its own and assigned ones before its own work (Ricky)
+- 2026-12-14 12:00 | main (docs) | HANDOFF.md: the sweeps' new own-entries-first rule
