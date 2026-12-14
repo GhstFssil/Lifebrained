@@ -1,5 +1,5 @@
 # Handoff
-Last updated 2026-12-11 21:52 (docs: branch sweeps give their minutes and efficiency in HISTORY.md; the docs benchmark scores every sweep's efficiency in DOCS-SCORECARD.md; before that, docs: sweep run times, efficiency scores and Nightly Sweep Questions; before that, docs: performance & etc. sweep and economy reading added to the sweeps; before that, backlog sweeps fall back to a test sweep).
+Last updated 2026-12-13 23:45 (docs: Ricky's answers to the docs benchmark applied).
 
 ## Goal
 Lifebrained: one phone-first place for to dos, money and calendar, synced per person through Supabase accounts. Never assume for Ricky (bills paid / income received only when he confirms).
@@ -11,7 +11,7 @@ Lifebrained: one phone-first place for to dos, money and calendar, synced per pe
 - 2026-12-01: backlog reviewed (nothing stale); docs cleaned up. The merged `edit-entries` branch is deleted.
 - 2026-12-06: BACKLOG entries use the `(XYYMMDD)` code (CLAUDE.md, Ricky approved).
 - 2026-12-07: CLAUDE.md docs rules (Ricky, docs benchmark): the two task bullets merged into one; HANDOFF no longer counts BACKLOG entries; "Last updated" gives the Chicago date and time; rule limit 25 +/- 3 (22 to 28).
-
+- 2026-12-12: 7.2 published (`Nightly-backlog` and `Nightly-perf-etc` merged), then 8 (the service worker revalidates with the server so Safari shows new deploys), then 8.2; 2026-12-13: 8.4 (nightly merges).
 ## In progress
 - Nothing running. Tavern server Part A done 2026-12-08 (Ricky: data check good). Old Lifebrained project (`dngwnqnrqbhmwqwdvrkk`) stays as the rollback until Ricky retires it. Part B (home server) is tracked in Tavern-Manager.
 
@@ -29,7 +29,7 @@ Lifebrained: one phone-first place for to dos, money and calendar, synced per pe
 2. Ricky, when he chooses: retire the old project.
 
 ## Gotchas
-- Version is 7; the next release makes it 8.
+- Version is 8.4 (cache `lifebrained-v12`); the next whole release makes it 9.
 - Supabase project is shared with BSH: its Authentication > URL Configuration must list https://lifebrained.theunassumingtavern.dev under Redirect URLs, or password-reset emails land on BSH's site.
 - Done counts come from to dos still in the list: "Clear finished" removes them from the count (logged time stays).
 - Real Supabase sign-in, sync and backup restore verified; the two-device conflict prompt is untested.
