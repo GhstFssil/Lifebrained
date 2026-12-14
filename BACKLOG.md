@@ -13,12 +13,10 @@ _none_
 
 ## Built on Nightly-backlog (not yet published)
 - [x] (C261213) backlog: Planned Pay Date for bills (R261210): optional Pay on date in the bill's sheet for the next unpaid one, used by the overdue question and Plans, cleared once paid; tests/money.js
+- [x] (C261213) backlog: Sub-orders for to dos (R261210): a Then by picker under Sort, dragging within a day for Manual; tests/todos.js
+- [x] (C261213) backlog: Vacation Packing Checklist (R261129): To do > Packing, sets, trips and checklists by luggage; tests/todos.js
 
 ## Nightly Sweep Questions
-- [ ] (C261213) backlog: Sub-orders for to dos (R261210): a second ordering, e.g. Date then custom; Q: should it be a "Then by" picker beside Sort (Due date already breaks same-day ties by your Manual order), and with Due date then Manual, can you drag to dos within a day?; Rec: yes, a "Then by" picker, dragging within a day for Manual (60%); app.js SORTS and the to do list's sort (~lines 1180-1210); asked 2026-12-13
-  - A (Ricky, 2026-12-13): yes, a "Then by" picker, dragging within a day for Manual
-- [ ] (C261213) backlog: Vacation Packing Checklist (R261129): editable titled standard sets, per-trip extras, a section per piece of luggage; Q: where should it live and how should it look?; Rec: a "Packing" view in the To do tab: your sets listed and edited there, a trip built by ticking sets plus extra items, shown as checklists grouped by luggage (55%); app.js new view, normalize() (additive new array); asked 2026-12-13
-  - A (Ricky, 2026-12-13): a "Packing" view in the To do tab: your sets listed and edited there, a trip built by ticking sets plus extra items, shown as checklists grouped by luggage
 - [ ] (C261213) perf-etc: Efficiency: fold the slice 3 timings (open, save, delete and undo a to do on the big state; sweep-reports/2026-12-13-0300-perf-etc/m3.js) into the approved tools/perf.js, so slice 3 is one command; Q: make it?; Rec: yes (80%); tools/perf.js (to be built), SWEEP-PERF-ETC.md Slices
   - A (Ricky, 2026-12-13): yes
 - [ ] (C261213) perf-etc: index.html loads Google Fonts before first paint and sw.js doesn't cache them (slow first screen, system fonts offline); Q: self-host Inter and Space Grotesk (woff2, OFL licence) and cache them in sw.js?; Rec: yes (60%); index.html head, sw.js file list
