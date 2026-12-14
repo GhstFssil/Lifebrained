@@ -2,7 +2,7 @@
    Usage: const h=require('./helpers'); h.run(root, async (t)=>{ ... t.ok(name, cond) ... }) */
 const http=require('http'),fs=require('fs'),path=require('path');
 const {chromium}=require('playwright');
-const TYPES={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json','.json':'application/json'};
+const TYPES={'.woff2':'font/woff2','.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json','.json':'application/json'};
 function serve(root){
   return new Promise(res=>{
     const s=http.createServer((q,r)=>{
