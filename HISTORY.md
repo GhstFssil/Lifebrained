@@ -116,3 +116,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-14 12:00 | main (docs) | HANDOFF.md: the sweeps' new own-entries-first rule
 - 2026-12-14 12:02 | main (docs) | sweep types on untagged BACKLOG.md entries (Ricky); SWEEPS.md, own entries first: the search finds split entries, Watch sections left alone
 - 2026-12-14 12:06 | main (docs) | backlog sweep: unassigned entries first, then its own oldest first; other sweeps' entries left to them (Ricky)
+- 2026-12-14 13:11 | main (docs) | BACKLOG.md: removed the answered efficiency entry on the backlog sweep building other sweeps' efficiency entries; overridden by the new ownership rule (Ricky)
