@@ -24,5 +24,6 @@ _none_
 - [ ] (C261214) perf-etc: the CNAME file is left over from GitHub Pages, which no longer hosts the app; Q: delete it?; Rec: yes (55%); CNAME
 - [ ] (C261214) perf-etc: Efficiency: write tests/sql.sh so the database check is one command; Q: make it?; Rec: yes (75%); tests/sql.sh, SWEEP-TESTS.md sql area
 - [ ] (C261214) perf-etc: Efficiency: keep the app starts with empty, damaged and very old saved data as a test; Q: make it?; Rec: yes (60%); tests/, slice 5 edge starts
+- [ ] (C261214) docs: [fact] The Dials tab moved from the Docs page to Sweeps/Trends (Tavern landing v14.1): "Docs page, Dials tab" -> "Sweeps/Trends page, Dials tab" (SWEEPS.md, Dials; SWEEP-DIALS.md, intro); Q: make it?; Rec: yes (90%); SWEEPS.md, SWEEP-DIALS.md
 ## Watch (untested)
 _none_
