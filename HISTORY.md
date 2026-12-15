@@ -121,3 +121,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-14 15:07 | Nightly-perf-etc | perf-etc: two answered entries built (self-hosted fonts, tools/perf.js tasks) and slice 5 reviewed; report sweep-reports/2026-12-14-1500-perf-etc.md; 7 min, efficiency 80
 - 2026-12-14 20:08 | main (Docs page) | Dials: edits:perf-etc any to 2, edits:tests 3 to 2, questions 3 to 2 (Gh_stF_ssil)
 - 2026-12-14 23:49 | main (docs) | docs: 1 docs question(s) added to BACKLOG.md (2026-12-14 23:45 run)
+- 2026-12-15 07:30 | Nightly-backlog | backlog: nothing built; asked notes added; report sweep-reports/2026-12-15-0730-backlog.md; 1 min, efficiency 90
