@@ -123,3 +123,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-14 23:49 | main (docs) | docs: 1 docs question(s) added to BACKLOG.md (2026-12-14 23:45 run)
 - 2026-12-15 07:30 | Nightly-backlog | backlog: nothing built; asked notes added; report sweep-reports/2026-12-15-0730-backlog.md; 1 min, efficiency 90
 - 2026-12-15 07:30 | Nightly-tests | tests: todos area, added a supertask test; report sweep-reports/2026-12-15-0730-tests.md; 3 min, efficiency 88
+- 2026-12-15 08:45 | Nightly-perf-etc | perf-etc: slice 1 (app.js 1-850) measured, nothing to change; report sweep-reports/2026-12-15-0845-perf-etc.md; 0 min, efficiency 92
