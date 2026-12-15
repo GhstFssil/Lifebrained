@@ -5,8 +5,8 @@
 ## Files
 - `index.html`: shell; loads `vendor/supabase.js`, `config.js`, `app.js`; registers `sw.js`.
 - `app.js`: all logic, plain JS (~2,400 lines). Sections are marked `/* ---------- name ---------- */`; search for those markers instead of reading the file whole. Order: helpers, state (`normalize()`), account & sync (Supabase), categories/projects/accounts, money & bills, expected income, overdue questions, schedule, to dos (supertasks), timers, filters, view pieces, Today, To do, Money, Calendar, render, Pattern View, drag-reorder, sheet (all forms), Pattern View data, toast/undo, events, boot.
-- `style.css`: theme colors as CSS variables, light and dark. The text font loads from Google Fonts when online and falls back to the system font offline.
-- `sw.js`: network-first service worker for the app's own files; `CACHE` name changes each version.
+- `style.css`: theme colors as CSS variables, light and dark. Inter and Space Grotesk are self-hosted in `fonts/` (OFL licences beside them).
+- `sw.js`: service worker for the app's own files (network first; fonts cache first, so a changed font needs a new file name); `CACHE` name changes each version.
 - `config.js`: `window.LB_CONFIG` with Supabase URL and publishable key.
 - `supabase-setup.sql`: tables, row-level security, grants (safe to re-run).
 - `vendor/supabase.js`: supabase-js 2.45.4 browser build (MIT, see `vendor/supabase-LICENSE.txt`). `vendor/591.supabase.js` is a lazy chunk that `supabase.js` loads by name (a `ws` stub for runtimes without WebSocket); keep it next to `supabase.js`.

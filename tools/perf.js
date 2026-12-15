@@ -1,6 +1,7 @@
 /* Performance tools for the perf-etc sweep (SWEEP-PERF-ETC.md). Never real data: the state is built here.
    node tools/perf.js measure <app>        per tab: boot time, view nodes, top app.js functions (CPU profile);
                                            then, for one to do ticked on the To do tab (done after 1 s, saved 350 ms later): click time, writes, added nodes
+   node tools/perf.js tasks <app>          To do tab on the big state: new and edit sheet, save, tick, delete and undo, stringify (ms, medians)
    node tools/perf.js same <new> <old>     the same screens (html and pixels), saved data and errors after one
                                            toggle, tab by tab, light and dark; env TB=today,tasks  SC=light  to narrow
    require('./tools/perf.js').big()        the big state alone
@@ -67,6 +68,31 @@ async function measure(t){
   console.log('ACTION',r);
   t.ok('no errors',p.errors.length===0,p.errors.join('|'));
 }
+async function tasks(t){
+  const p=await page(t.browser,t.base,big(),'tasks','light');
+  const r=await p.evaluate(()=>{
+    const out={},med=a=>a.sort((x,y)=>x-y)[a.length>>1].toFixed(1)+'ms';
+    const el=s=>document.querySelector(s),clk=s=>el(s).click();
+    const time=(n,fn,after)=>{const a=[];for(let i=0;i<n;i++){const go=fn();if(!go)return 'missing';const t0=performance.now();go();a.push(performance.now()-t0);if(after)after()}return med(a)};
+    const close=()=>clk('[data-act="closeSheet"]'),edit=()=>el('#view [data-act="editTask"]');
+    out.newSheet=time(7,()=>()=>clk('[data-act="add"]'),close);
+    clk('[data-act="add"]');out.newSheetNodes=document.querySelectorAll('#sheet *').length;close();
+    out.editSheet=time(7,()=>{const b=edit();return b&&(()=>b.click())},close);
+    out.save=time(5,()=>{edit().click();const f=el('#sheet-form');return f&&(()=>f.requestSubmit())});
+    out.tick=time(5,()=>{const b=el('#view [data-act="toggleTask"]');return b&&(()=>b.click())});
+    clk('[data-act="tfilter"][data-f="open"]');
+    const del=[],undo=[];
+    for(let i=0;i<3;i++){edit().click();let t0=performance.now();clk('[data-act="sheetDel"]');del.push(performance.now()-t0);
+      const u=el('[data-act="undo"]');if(!u)break;t0=performance.now();u.click();undo.push(performance.now()-t0)}
+    out.del=del.length?med(del):'missing';out.undo=undo.length?med(undo):'missing';
+    const st=JSON.parse(localStorage.getItem('life-app-state-v1'));const t0=performance.now();for(let i=0;i<5;i++)JSON.stringify(st);
+    out.stringify=((performance.now()-t0)/5).toFixed(1)+'ms';
+    return out;
+  });
+  console.log('TASKS',JSON.stringify(r));
+  t.ok('every step ran',!Object.values(r).includes('missing'));
+  t.ok('no errors',!p.errors.length,p.errors.join('|'));
+}
 async function shots(t,base,st){
   const out=[];
   for(const scheme of (process.env.SC||'light,dark').split(','))for(const tab of (process.env.TB||'today,tasks,money,calendar,patterns').split(',')){
@@ -88,7 +114,8 @@ async function same(t,old){
 if(require.main===module){
   const [cmd,app,old]=process.argv.slice(2);
   if(cmd==='measure'&&app)h.run(app,measure);
+  else if(cmd==='tasks'&&app)h.run(app,tasks);
   else if(cmd==='same'&&app&&old)h.run(app,t=>same(t,old));
-  else{console.log('usage: node tools/perf.js measure <app> | same <new> <old>');process.exit(2)}
+  else{console.log('usage: node tools/perf.js measure <app> | tasks <app> | same <new> <old>');process.exit(2)}
 }
 module.exports={big,NOW};
