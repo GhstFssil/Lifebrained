@@ -1,4 +1,4 @@
-Next slice: 1
+Next slice: 2
 
 ## Tests added by nights
 - tests/offline.js, every file sw.js caches exists, nothing loads from outside, offline start with both fonts (2026-12-14-1500-perf-etc)
@@ -9,3 +9,4 @@ Next slice: 1
 - 2026-12-13-0300-perf-etc: 1 min, efficiency 86
 - 2026-12-13-2000-perf-etc: 4 min, efficiency 88
 - 2026-12-14-1500-perf-etc: 7 min, efficiency 80
+- 2026-12-15-0845-perf-etc: 0 min, efficiency 92
