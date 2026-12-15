@@ -90,4 +90,23 @@ h.run(process.argv[2],async t=>{
     t.ok('no console errors in Packing ('+scheme+')',!page.errors.length,page.errors.join(' | '));
     await page.ctx.close();
   }
+  /* 6: a supertask finishes when its last subtask is checked; a repeating one brings fresh subtasks */
+  for(const scheme of ['light','dark']){
+    const st3={tasks:[
+      {id:'p',title:'Spring clean',due:today,repeat:{unit:'day',n:7},order:1},
+      {id:'k1',title:'Windows',due:'',parentId:'p',order:1},
+      {id:'k2',title:'Floors',due:'',parentId:'p',order:2}]};
+    const page=await t.open(st3,{tab:'tasks',scheme,ui:{tf:'open'}});
+    await page.click('[data-act="toggleTask"][data-id="k1"]');
+    let s=await t.saved(page,s=>s.tasks.find(x=>x.id==='k1').done);
+    t.ok('one subtask done leaves the supertask open ('+scheme+')',!!s&&!s.tasks.find(x=>x.id==='p').done);
+    await page.click('[data-act="toggleTask"][data-id="k2"]');
+    s=await t.saved(page,s=>s.tasks.find(x=>x.id==='p').done);
+    const nx=s&&s.tasks.find(x=>x.id==='p').spawned&&s.tasks.find(x=>x.id===s.tasks.find(y=>y.id==='p').spawned);
+    const fresh=nx?s.tasks.filter(x=>x.parentId===nx.id&&!x.done).map(x=>x.title).sort().join():'';
+    t.ok('last subtask done finishes the supertask ('+scheme+')',!!s&&s.tasks.find(x=>x.id==='p').done);
+    t.ok('repeating supertask brings fresh subtasks on its next date ('+scheme+')',!!nx&&nx.due===h.addDays(today,7)&&fresh==='Floors,Windows',JSON.stringify(nx)+fresh);
+    t.ok('no console errors with supertasks ('+scheme+')',!page.errors.length,page.errors.join(' | '));
+    await page.ctx.close();
+  }
 });

@@ -135,3 +135,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-14 15:05 | Nightly-perf-etc | perf-etc: tools/perf.js tasks times the To do tab's sheets, save, tick, delete and undo, so slice 3 is one command (Ricky's yes, C261213)
 - 2026-12-14 15:07 | Nightly-perf-etc | perf-etc: two answered entries built (self-hosted fonts, tools/perf.js tasks) and slice 5 reviewed; report sweep-reports/2026-12-14-1500-perf-etc.md; 7 min, efficiency 80
 - 2026-12-15 07:30 | Nightly-backlog | backlog: nothing built (no items left); report sweep-reports/2026-12-15-0730-backlog.md
+- 2026-12-15 07:30 | Nightly-tests | tests: todos area, added a supertask test; report sweep-reports/2026-12-15-0730-tests.md; 3 min, efficiency 88
