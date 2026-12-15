@@ -2,7 +2,7 @@
    Usage: const h=require('./helpers'); h.run(root, async (t)=>{ ... t.ok(name, cond) ... }) */
 const http=require('http'),fs=require('fs'),path=require('path');
 const {chromium}=require('playwright');
-const TYPES={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json','.json':'application/json'};
+const TYPES={'.woff2':'font/woff2','.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json','.json':'application/json'};
 function serve(root){
   return new Promise(res=>{
     const s=http.createServer((q,r)=>{
@@ -25,7 +25,7 @@ async function open(browser,base,st,o){
   page.errors=[];
   page.on('pageerror',e=>page.errors.push(String(e)));
   page.on('console',m=>{if(m.type()==='error')page.errors.push(m.text())});
-  /* outside requests (web fonts) get an empty answer: the tests never leave the machine */
+  /* outside requests get an empty answer: the tests never leave the machine */
   await page.route(u=>!u.href.startsWith(base),r=>r.fulfill({status:200,contentType:'text/css',body:''}));
   await page.addInitScript(([s,tab,ui])=>{if(!sessionStorage.getItem('seeded')){localStorage.setItem('life-app-state-v1',JSON.stringify(s));if(tab)localStorage.setItem('life-app-tab',tab);if(ui)localStorage.setItem('lifebrained-ui',JSON.stringify(ui));sessionStorage.setItem('seeded','1')}},[st,o.tab||'',o.ui||null]);
   await page.goto(base+'/index.html');

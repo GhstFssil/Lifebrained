@@ -1,6 +1,6 @@
 # Lifebrained
 
-To dos with timers, repeats, categories, projects and a day plan; money across accounts with bills, planned expenses, expected income, debts and goals; and a calendar with regular and multi-day events. A static, installable PWA: no build step; optional sync through the Tavern account.
+To dos with timers, repeats, categories, projects and a day plan; money across accounts with bills, planned expenses, expected income, debts and goals; packing lists for trips; and a calendar with regular and multi-day events. A static, installable PWA: no build step; optional sync through the Tavern account.
 
 ## Deploy (home server)
 Ricky's home server serves the `main` branch (Caddy, put online by a Cloudflare Tunnel) at https://lifebrained.theunassumingtavern.dev. Pushing `main` to the server's repo publishes it. Each release's zip (in `/srv/releases/lifebrained/` on the server) is an archive copy.
