@@ -108,6 +108,10 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-13 02:17 | Nightly-backlog | backlog: built lazy Logs groups and the ARCHITECTURE.md done-count list; 3 items moved to questions; report sweep-reports/2026-12-13-0215-backlog.md; 2 min, efficiency 88
 - 2026-12-13 03:01 | Nightly-perf-etc | perf-etc: reviewed slice 3 (app.js sheets, save, undo, events, boot), nothing built; report sweep-reports/2026-12-13-0300-perf-etc.md; 1 min, efficiency 86
 - 2026-12-13 10:10 | v8.4 | Published with the Docs page's Publish button (Gh_stF_ssil): next, Nightly-backlog, Nightly-perf-etc; version 8.2 to 8.4; 2 parked BACKLOG entries deleted; no SQL change
+- 2026-12-13 18:50 | Nightly-backlog | backlog: tools/perf.js, the perf sweep's big-state measuring and before/after comparison kept as one tool with a frozen clock (Ricky's yes, efficiency C261212)
+- 2026-12-13 18:50 | Nightly-backlog | backlog: SWEEP-PERF-ETC.md says how to time a redraw (click inside page.evaluate; a tick saves about 1.7 s later) (Ricky's yes, efficiency C261212)
+- 2026-12-13 18:52 | Nightly-backlog | backlog: bills get an optional Pay on date in their sheet: moves the next unpaid one early or late for the overdue question and Plans only, cleared once paid (Ricky's yes, R261210)
+- 2026-12-13 18:52 | Nightly-backlog | backlog: built tools/perf.js, the redraw-timing note in SWEEP-PERF-ETC.md, and a bill's Pay on date; report sweep-reports/2026-12-13-1845-backlog.md; 9 min, efficiency 82
 - 2026-12-13 18:52 | Nightly-backlog | backlog: built tools/perf.js, the redraw-timing note in SWEEP-PERF-ETC.md, and a bill's Pay on date; report sweep-reports/2026-12-13-1845-backlog.md; 9 min, efficiency 82
 - 2026-12-13 20:00 | Nightly-perf-etc | perf-etc: slice 4 (style.css, index.html): removed unused .mv rule, scroll measured clean; report sweep-reports/2026-12-13-2000-perf-etc.md; 4 min, efficiency 88
 - 2026-12-13 23:46 | main (docs) | docs: applied Ricky's answers (2026-12-13 23:45 run): HANDOFF version and publishes
@@ -117,6 +121,10 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-14 12:02 | main (docs) | sweep types on untagged BACKLOG.md entries (Ricky); SWEEPS.md, own entries first: the search finds split entries, Watch sections left alone
 - 2026-12-14 12:06 | main (docs) | backlog sweep: unassigned entries first, then its own oldest first; other sweeps' entries left to them (Ricky)
 - 2026-12-14 13:11 | main (docs) | BACKLOG.md: removed the answered efficiency entry on the backlog sweep building other sweeps' efficiency entries; overridden by the new ownership rule (Ricky)
+- 2026-12-13 20:00 | Nightly-perf-etc | perf-etc: slice 4 (style.css, index.html): removed unused .mv rule, scroll measured clean; report sweep-reports/2026-12-13-2000-perf-etc.md; 4 min, efficiency 88
+- 2026-12-14 13:46 | Nightly-backlog | Then by: a second to do ordering under Sort; Due date then Manual drags within a day (Ricky's answer to R261210)
+- 2026-12-14 13:48 | Nightly-backlog | Packing view in To do: reusable sets, trips built from sets plus extras, checklists by luggage (Ricky's answer to R261129)
+- 2026-12-14 13:48 | Nightly-backlog | backlog: built Then by sorting and the Packing view; report sweep-reports/2026-12-14-1345-backlog.md; 3 min, efficiency 90
 - 2026-12-14 13:48 | Nightly-backlog | backlog: built Then by sorting and the Packing view; report sweep-reports/2026-12-14-1345-backlog.md; 3 min, efficiency 90
 - 2026-12-14 15:07 | Nightly-perf-etc | perf-etc: two answered entries built (self-hosted fonts, tools/perf.js tasks) and slice 5 reviewed; report sweep-reports/2026-12-14-1500-perf-etc.md; 7 min, efficiency 80
 - 2026-12-14 20:08 | main (Docs page) | Dials: edits:perf-etc any to 2, edits:tests 3 to 2, questions 3 to 2 (Gh_stF_ssil)
@@ -125,3 +133,7 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-15 07:30 | Nightly-tests | tests: todos area, added a supertask test; report sweep-reports/2026-12-15-0730-tests.md; 3 min, efficiency 88
 - 2026-12-15 08:45 | Nightly-perf-etc | perf-etc: slice 1 (app.js 1-850) measured, nothing to change; report sweep-reports/2026-12-15-0845-perf-etc.md; 0 min, efficiency 92
 - 2026-12-15 09:17 | main (backlog editor) | BACKLOG: Nightly Sweep Questions: 6 answers (Gh_stF_ssil)
+- 2026-12-14 15:05 | Nightly-perf-etc | perf-etc: Inter and Space Grotesk self-hosted in fonts/ and cached by sw.js (fonts cache first; only good responses are cached), so the first screen no longer waits on Google and looks the same offline (Ricky's yes, C261213); tests/offline.js
+- 2026-12-14 15:05 | Nightly-perf-etc | perf-etc: tools/perf.js tasks times the To do tab's sheets, save, tick, delete and undo, so slice 3 is one command (Ricky's yes, C261213)
+- 2026-12-14 15:07 | Nightly-perf-etc | perf-etc: two answered entries built (self-hosted fonts, tools/perf.js tasks) and slice 5 reviewed; report sweep-reports/2026-12-14-1500-perf-etc.md; 7 min, efficiency 80
+- 2026-12-15 07:30 | Nightly-backlog | backlog: nothing built (no items left); report sweep-reports/2026-12-15-0730-backlog.md

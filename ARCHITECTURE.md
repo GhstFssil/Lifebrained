@@ -5,8 +5,8 @@
 ## Files
 - `index.html`: shell; loads `vendor/supabase.js`, `config.js`, `app.js`; registers `sw.js`.
 - `app.js`: all logic, plain JS (~2,400 lines). Sections are marked `/* ---------- name ---------- */`; search for those markers instead of reading the file whole. Order: helpers, state (`normalize()`), account & sync (Supabase), categories/projects/accounts, money & bills, expected income, overdue questions, schedule, to dos (supertasks), timers, filters, view pieces, Today, To do, Money, Calendar, render, Pattern View, drag-reorder, sheet (all forms), Pattern View data, toast/undo, events, boot.
-- `style.css`: theme colors as CSS variables, light and dark. The text font loads from Google Fonts when online and falls back to the system font offline.
-- `sw.js`: network-first service worker for the app's own files; `CACHE` name changes each version.
+- `style.css`: theme colors as CSS variables, light and dark. Inter and Space Grotesk are self-hosted in `fonts/` (OFL licences beside them).
+- `sw.js`: service worker for the app's own files (network first; fonts cache first, so a changed font needs a new file name); `CACHE` name changes each version.
 - `config.js`: `window.LB_CONFIG` with Supabase URL and publishable key.
 - `supabase-setup.sql`: tables, row-level security, grants (safe to re-run).
 - `vendor/supabase.js`: supabase-js 2.45.4 browser build (MIT, see `vendor/supabase-LICENSE.txt`). `vendor/591.supabase.js` is a lazy chunk that `supabase.js` loads by name (a `ws` stub for runtimes without WebSocket); keep it next to `supabase.js`.
@@ -14,8 +14,11 @@
 
 ## Data
 - All data is one JSON `state` object in localStorage key `life-app-state-v1`. Never rename it. `normalize()` upgrades older data; upgrades must be additive.
+- Packing (To do > Packing): `packSets` `[{id,title,items:[{id,name,bag}]}]` are reusable lists; `trips` `[{id,title,items:[…,done]}]` hold their own copies, so editing a set never changes a trip. A new saved list goes in `empty()`, `ARR`, `meaningful()` and the `clearExamples` action.
+- To do sorting is per device (`lifebrained-ui`: `sort`, `sort2` = Then by). `sort2` orders ties on `sort`; `manual` there gives drag handles, and a drag moves a to do only among those with the same day (Due date) or length (Duration), or within its group (Category, Project).
 - A skipped to do is `done` with `skipped: true` (Skip in its edit sheet): no time logged, a repeating one spawns its next as usual, Logs lists it under Skipped, and Completed, Pattern View and the done counts leave it out.
 - Where done to dos are counted (check these when a to do's finished state changes): `viewLogs` (Completed and Skipped lists), `patRecs` (Pattern View's "To dos done"), `trackSub` (category/project done counts), `taskCore` (a row's "Done"/"Skipped" line and a supertask's "n of m done"), `completeOne`/`reopenTask` (a supertask finishes when all its subtasks are done), and the open-only filters on `KIDS` (`topDue`, `baseEst`, `taskEstMin`).
+- A bill's optional `payOn` `{ym, date}` (Pay on, in its sheet) moves one unpaid occurrence (key `ym`) to `date`: `withPayOn` applies it in `overdueBills` (the ask) and `billOccTo` (Plans) only; the schedule, Bills lists and calendar keep the due date; `payBill` clears it.
 - Logs groups that start closed draw their rows only when opened: `details()` takes the body as a function and keeps it in `LAZY` until the toggle listener fills it.
 - Other keys: `life-app-tab`, `lifebrained-ui`, `lifebrained-sync` (sync meta), `lifebrained-supabase` (URL/key entered in-app), `lifebrained-auth` (Supabase session), `lifebrained-kept-copy` (the device copy kept before another account's data replaces it).
 - Saved data belongs to the site's address, so keep serving it at https://lifebrained.theunassumingtavern.dev.
