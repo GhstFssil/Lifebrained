@@ -139,3 +139,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-15 07:30 | Nightly-backlog | backlog: nothing built (no items left); report sweep-reports/2026-12-15-0730-backlog.md
 - 2026-12-15 07:30 | Nightly-tests | tests: todos area, added a supertask test; report sweep-reports/2026-12-15-0730-tests.md; 3 min, efficiency 88
 - 2026-12-15 08:45 | Nightly-perf-etc | perf-etc: slice 1 (app.js 1-850) measured, nothing to change; report sweep-reports/2026-12-15-0845-perf-etc.md; 0 min, efficiency 92
+- 2026-12-15 11:37 | v8.5 | Published with the Docs page's Publish button (Gh_stF_ssil): next, Nightly-backlog, Nightly-perf-etc; version 8.4 to 8.5; 5 parked BACKLOG entries deleted; no SQL change
