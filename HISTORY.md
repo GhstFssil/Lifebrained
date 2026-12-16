@@ -145,3 +145,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-15 20:03 | main (docs) | docs: 1 question for Ricky in BACKLOG.md (HANDOFF.md behind a publish); benchmark 2026-12-15 20:00
 - 2026-12-15 21:03 | main (backlog editor) | BACKLOG: Nightly Sweep Questions: 1 answer (Gh_stF_ssil)
 - 2026-12-15 22:00 | main (docs) | sweep rules: the backlog sweep turns each answered question into an open task and moves it from the questions section to Planned (Ricky)
+- 2026-12-15 22:07 | main (docs) | rules (Ricky): sweeps also check Planned and Built before asking; the other-session check no longer goes by file age; docs benchmark applies recommended answers and no-branch questions go to BACKLOG.md where those rules apply
