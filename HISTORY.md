@@ -150,3 +150,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-15 22:17 | main (Docs page) | Dials: backlog 3 to 2, edits:perf-etc 2 to 3, edits:tests 2 to 3, efficiency 2 to 1 (Gh_stF_ssil)
 - 2026-12-16 10:40 | Nightly-backlog | backlog: nothing built (every entry is another sweep's); report sweep-reports/2026-12-16-1040-backlog.md; 0 min, efficiency 80
 - 2026-12-16 10:40 | Nightly-tests | tests: money area, three tests added (expected income, bill Paid box, transfer); report sweep-reports/2026-12-16-1040-tests.md; 6 min, efficiency 78
+- 2026-12-16 12:03 | Nightly-perf-etc | perf-etc: unreadable saved data kept, saved app opens on server errors, CNAME deleted, slice 2 measured; report sweep-reports/2026-12-16-1200-perf-etc.md; 4 min, efficiency 82
