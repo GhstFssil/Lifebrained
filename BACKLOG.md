@@ -24,7 +24,5 @@ _none_
   - A (Ricky, 2026-12-15): yes
 - [ ] (C261214) perf-etc: Efficiency: keep the app starts with empty, damaged and very old saved data as a test; Q: make it?; Rec: yes (60%); tests/, slice 5 edge starts; asked 2026-12-15
   - A (Ricky, 2026-12-15): yes
-- [ ] (C261214) docs: [fact] The Dials tab moved from the Docs page to Sweeps/Trends (Tavern landing v14.1): "Docs page, Dials tab" -> "Sweeps/Trends page, Dials tab" (SWEEPS.md, Dials; SWEEP-DIALS.md, intro); Q: make it?; Rec: yes (90%); SWEEPS.md, SWEEP-DIALS.md; asked 2026-12-15
-  - A (Ricky, 2026-12-15): yes
 ## Watch (untested)
 _none_
