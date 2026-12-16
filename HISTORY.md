@@ -141,3 +141,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-15 08:45 | Nightly-perf-etc | perf-etc: slice 1 (app.js 1-850) measured, nothing to change; report sweep-reports/2026-12-15-0845-perf-etc.md; 0 min, efficiency 92
 - 2026-12-15 11:37 | v8.5 | Published with the Docs page's Publish button (Gh_stF_ssil): next, Nightly-backlog, Nightly-perf-etc; version 8.4 to 8.5; 5 parked BACKLOG entries deleted; no SQL change
 - 2026-12-15 18:48 | main (docs) | SWEEPS.md: every sweep report and message gives both usage readings, weekly and five-hour / 12 (Ricky)
+- 2026-12-15 20:00 | main (docs) | docs: applied Ricky's answers (2026-12-15 20:00): SWEEPS.md and SWEEP-DIALS.md say the Dials tab is on Sweeps/Trends
