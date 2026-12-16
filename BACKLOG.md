@@ -25,5 +25,6 @@ _none_
 - [ ] (C261214) perf-etc: Efficiency: keep the app starts with empty, damaged and very old saved data as a test; Q: make it?; Rec: yes (60%); tests/, slice 5 edge starts; asked 2026-12-15
   - A (Ricky, 2026-12-15): yes
 - [ ] (C261215) docs: [fact] HANDOFF.md misses v8.5: at the end of the first Done bullet add "2026-12-15 11:37: v8.5 published with the Publish button (`next`, `Nightly-backlog`, `Nightly-perf-etc`)."; in Gotchas "Version is 8.4 (cache `lifebrained-v12`)" -> "Version is 8.5 (cache `lifebrained-v13`)"; keep it under 40 lines; update "Last updated"; Q: make it?; Rec: yes (85%); HANDOFF.md, Done, Gotchas
+  - A (Ricky, 2026-12-15): yes
 ## Watch (untested)
 _none_
