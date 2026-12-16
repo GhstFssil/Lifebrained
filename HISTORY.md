@@ -152,3 +152,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-16 10:40 | Nightly-tests | tests: money area, three tests added (expected income, bill Paid box, transfer); report sweep-reports/2026-12-16-1040-tests.md; 6 min, efficiency 78
 - 2026-12-16 12:02 | Nightly-perf-etc | Saved data that can't be read is kept as a copy with a notice, not replaced by the examples; a signed-in device takes the account's copy (so a damaged save is never lost or uploaded)
 - 2026-12-16 12:02 | Nightly-perf-etc | The saved app now opens on server errors (5xx) too, not only on a lost connection
+- 2026-12-16 12:02 | Nightly-perf-etc | Deleted the CNAME file left over from GitHub Pages (Ricky's yes)
