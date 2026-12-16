@@ -11,5 +11,7 @@ self.addEventListener('fetch', (e) => {
   if (new URL(e.request.url).origin !== self.location.origin) return;
   const net = () => fetch(e.request, { cache: 'no-cache' }).then((res) => { const copy = res.clone(); if (res.ok) caches.open(CACHE).then((c) => c.put(e.request, copy)); return res; });
   if (e.request.url.endsWith('.woff2')) { e.respondWith(caches.match(e.request).then((r) => r || net())); return; }
-  e.respondWith(net().catch(() => caches.match(e.request).then((r) => r || caches.match('./index.html'))));
+  // a server error (5xx, e.g. the tunnel's error page) opens the saved copy too; with none saved, the error shows
+  const saved = (res) => caches.match(e.request).then((r) => r || (e.request.mode === 'navigate' ? caches.match('./index.html') : null)).then((r) => r || res);
+  e.respondWith(net().then((res) => res.status < 500 ? res : saved(res), () => caches.match(e.request).then((r) => r || caches.match('./index.html'))));
 });

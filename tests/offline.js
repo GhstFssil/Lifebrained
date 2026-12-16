@@ -1,4 +1,5 @@
-/* sw.js and the shell: every cached file exists, the app loads nothing from outside, and it starts offline with its own fonts.
+/* sw.js and the shell: every cached file exists, the app loads nothing from outside, and it starts offline with its own fonts,
+   and on a server error.
    node tests/offline.js . */
 const path=require('path'),fs=require('fs');
 const h=require('./helpers.js');
@@ -20,6 +21,10 @@ h.run(root,async t=>{
     const fonts=await page.evaluate(async()=>{await document.fonts.load('600 16px Inter');await document.fonts.load('700 30px "Space Grotesk"');return [...document.fonts].filter(f=>f.status==='loaded').map(f=>f.family.replace(/"/g,''))});
     t.ok(scheme+': starts offline with both fonts',fonts.includes('Inter')&&fonts.includes('Space Grotesk'),fonts.join(','));
     t.ok(scheme+': no errors',!errors.length,errors.join('|'));
+    await ctx.setOffline(false);t.srv.down=true;
+    await page.goto(t.base+'/?from=home');
+    t.ok(scheme+': opens the saved app on a server error',await page.waitForSelector('#view *',{timeout:5000}).then(()=>true,()=>false));
+    t.srv.down=false;
     await ctx.close();
   }
 });
