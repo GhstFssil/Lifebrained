@@ -1,5 +1,5 @@
 # Handoff
-Last updated 2026-12-15 22:00 (sweep rules: answered questions become Planned tasks).
+Last updated 2026-12-15 22:07 (rules: no repeat questions, session check, sweep doc fixes).
 
 ## Goal
 Lifebrained: one phone-first place for to dos, money and calendar, synced per person through Supabase accounts. Never assume for Ricky (bills paid / income received only when he confirms).
