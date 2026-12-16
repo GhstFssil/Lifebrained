@@ -130,8 +130,22 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-14 20:08 | main (Docs page) | Dials: edits:perf-etc any to 2, edits:tests 3 to 2, questions 3 to 2 (Gh_stF_ssil)
 - 2026-12-14 23:49 | main (docs) | docs: 1 docs question(s) added to BACKLOG.md (2026-12-14 23:45 run)
 - 2026-12-15 07:30 | Nightly-backlog | backlog: nothing built; asked notes added; report sweep-reports/2026-12-15-0730-backlog.md; 1 min, efficiency 90
+- 2026-12-15 07:30 | Nightly-tests | tests: todos area, added a supertask test; report sweep-reports/2026-12-15-0730-tests.md; 3 min, efficiency 88
+- 2026-12-15 08:45 | Nightly-perf-etc | perf-etc: slice 1 (app.js 1-850) measured, nothing to change; report sweep-reports/2026-12-15-0845-perf-etc.md; 0 min, efficiency 92
+- 2026-12-15 09:17 | main (backlog editor) | BACKLOG: Nightly Sweep Questions: 6 answers (Gh_stF_ssil)
 - 2026-12-14 15:05 | Nightly-perf-etc | perf-etc: Inter and Space Grotesk self-hosted in fonts/ and cached by sw.js (fonts cache first; only good responses are cached), so the first screen no longer waits on Google and looks the same offline (Ricky's yes, C261213); tests/offline.js
 - 2026-12-14 15:05 | Nightly-perf-etc | perf-etc: tools/perf.js tasks times the To do tab's sheets, save, tick, delete and undo, so slice 3 is one command (Ricky's yes, C261213)
 - 2026-12-14 15:07 | Nightly-perf-etc | perf-etc: two answered entries built (self-hosted fonts, tools/perf.js tasks) and slice 5 reviewed; report sweep-reports/2026-12-14-1500-perf-etc.md; 7 min, efficiency 80
 - 2026-12-15 07:30 | Nightly-backlog | backlog: nothing built (no items left); report sweep-reports/2026-12-15-0730-backlog.md
 - 2026-12-15 07:30 | Nightly-tests | tests: todos area, added a supertask test; report sweep-reports/2026-12-15-0730-tests.md; 3 min, efficiency 88
+- 2026-12-15 08:45 | Nightly-perf-etc | perf-etc: slice 1 (app.js 1-850) measured, nothing to change; report sweep-reports/2026-12-15-0845-perf-etc.md; 0 min, efficiency 92
+- 2026-12-15 11:37 | v8.5 | Published with the Docs page's Publish button (Gh_stF_ssil): next, Nightly-backlog, Nightly-perf-etc; version 8.4 to 8.5; 5 parked BACKLOG entries deleted; no SQL change
+- 2026-12-15 18:48 | main (docs) | SWEEPS.md: every sweep report and message gives both usage readings, weekly and five-hour / 12 (Ricky)
+- 2026-12-15 20:00 | main (docs) | docs: applied Ricky's answers (2026-12-15 20:00): SWEEPS.md and SWEEP-DIALS.md say the Dials tab is on Sweeps/Trends
+- 2026-12-15 20:03 | main (docs) | docs: 1 question for Ricky in BACKLOG.md (HANDOFF.md behind a publish); benchmark 2026-12-15 20:00
+- 2026-12-15 21:03 | main (backlog editor) | BACKLOG: Nightly Sweep Questions: 1 answer (Gh_stF_ssil)
+- 2026-12-15 22:00 | main (docs) | sweep rules: the backlog sweep turns each answered question into an open task and moves it from the questions section to Planned (Ricky)
+- 2026-12-15 22:07 | main (docs) | rules (Ricky): sweeps also check Planned and Built before asking; the other-session check no longer goes by file age; docs benchmark applies recommended answers and no-branch questions go to BACKLOG.md where those rules apply
+- 2026-12-15 22:11 | main (docs) | CLAUDE.md: delete stale information when updating HANDOFF.md (Ricky)
+- 2026-12-15 22:17 | main (Docs page) | Dials: backlog 3 to 2, edits:perf-etc 2 to 3, edits:tests 2 to 3, efficiency 2 to 1 (Gh_stF_ssil)
+- 2026-12-16 10:40 | Nightly-backlog | backlog: nothing built (every entry is another sweep's); report sweep-reports/2026-12-16-1040-backlog.md; 0 min, efficiency 80

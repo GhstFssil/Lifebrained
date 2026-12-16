@@ -1,5 +1,5 @@
 # Handoff
-Last updated 2026-12-14 12:06 (docs: the backlog sweep's new order; other sweeps' entries left to them).
+Last updated 2026-12-15 22:11 (rules: delete stale handoff information).
 
 ## Goal
 Lifebrained: one phone-first place for to dos, money and calendar, synced per person through Supabase accounts. Never assume for Ricky (bills paid / income received only when he confirms).
