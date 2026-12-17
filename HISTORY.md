@@ -159,3 +159,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-16 12:02 | Nightly-perf-etc | Deleted the CNAME file left over from GitHub Pages (Ricky's yes)
 - 2026-12-16 12:03 | Nightly-perf-etc | perf-etc: unreadable saved data kept, saved app opens on server errors, CNAME deleted, slice 2 measured; report sweep-reports/2026-12-16-1200-perf-etc.md; 4 min, efficiency 82
 - 2026-12-16 18:35 | v8.6 | Published with the Docs page's Publish button (Gh_stF_ssil): next, Nightly-backlog, Nightly-perf-etc; version 8.5 to 8.6; 3 parked BACKLOG entries deleted; no SQL change
+- 2026-12-16 19:55 | main | docs: sweeps run no tests; the test watcher (tools/server/test-watcher in tavern-manager) runs them: SWEEPS.md Testing rules and The test watcher (Tests:/Fixes-test: lines), sweep files' test mentions (Ricky: watchdog plan step 2)
