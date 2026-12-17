@@ -19,7 +19,7 @@ _none_
 
 ## Nightly Sweep Questions
 - [ ] (C261216) perf-etc: the notice for unreadable saved data says a copy was kept, but you can't get at it from the app; Q: add a button there to download it?; Rec: yes (60%); app.js setAside, render banner (on Nightly-perf-etc)
-  - A (Ricky, 2026-12-16): No
+  - A (Ricky, 2026-12-16): Yes
 - [ ] (C261216) perf-etc: Efficiency: move the stand-in account server of the new start test into the shared test helpers, so later sync tests don't rewrite it; Q: make it?; Rec: yes (60%); tests/starts.js MOCK, tests/helpers.js
   - A (Ricky, 2026-12-16): yes
 - [ ] (C261215) docs: [fact] HANDOFF.md misses v8.5: at the end of the first Done bullet add "2026-12-15 11:37: v8.5 published with the Publish button (`next`, `Nightly-backlog`, `Nightly-perf-etc`)."; in Gotchas "Version is 8.4 (cache `lifebrained-v12`)" -> "Version is 8.5 (cache `lifebrained-v13`)"; keep it under 40 lines; update "Last updated"; Q: make it?; Rec: yes (85%); HANDOFF.md, Done, Gotchas
