@@ -158,3 +158,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-16 12:02 | Nightly-perf-etc | The saved app now opens on server errors (5xx) too, not only on a lost connection
 - 2026-12-16 12:02 | Nightly-perf-etc | Deleted the CNAME file left over from GitHub Pages (Ricky's yes)
 - 2026-12-16 12:03 | Nightly-perf-etc | perf-etc: unreadable saved data kept, saved app opens on server errors, CNAME deleted, slice 2 measured; report sweep-reports/2026-12-16-1200-perf-etc.md; 4 min, efficiency 82
+- 2026-12-16 18:35 | v8.6 | Published with the Docs page's Publish button (Gh_stF_ssil): next, Nightly-backlog, Nightly-perf-etc; version 8.5 to 8.6; 3 parked BACKLOG entries deleted; no SQL change

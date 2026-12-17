@@ -16,9 +16,6 @@ _none_
 - [ ] (C261214) perf-etc: Efficiency: keep the app starts with empty, damaged and very old saved data as a test; tests/, slice 5 edge starts; answered 2026-12-15
 
 ## Built on Nightly-backlog (not yet published)
-- [x] (C261214) perf-etc: keep a copy of saved data that can't be read and show a notice, instead of showing the example data and overwriting it (from reading the code, not tried); on Nightly-perf-etc
-- [x] (C261214) perf-etc: open the saved app on server errors too, not only on a lost connection; on Nightly-perf-etc
-- [x] (C261214) perf-etc: delete the CNAME file left over from GitHub Pages; on Nightly-perf-etc
 
 ## Nightly Sweep Questions
 - [ ] (C261216) perf-etc: the notice for unreadable saved data says a copy was kept, but you can't get at it from the app; Q: add a button there to download it?; Rec: yes (60%); app.js setAside, render banner (on Nightly-perf-etc)
