@@ -20,7 +20,7 @@
 - Where done to dos are counted (check these when a to do's finished state changes): `viewLogs` (Completed and Skipped lists), `patRecs` (Pattern View's "To dos done"), `trackSub` (category/project done counts), `taskCore` (a row's "Done"/"Skipped" line and a supertask's "n of m done"), `completeOne`/`reopenTask` (a supertask finishes when all its subtasks are done), and the open-only filters on `KIDS` (`topDue`, `baseEst`, `taskEstMin`).
 - A bill's optional `payOn` `{ym, date}` (Pay on, in its sheet) moves one unpaid occurrence (key `ym`) to `date`: `withPayOn` applies it in `overdueBills` (the ask) and `billOccTo` (Plans) only; the schedule, Bills lists and calendar keep the due date; `payBill` clears it.
 - Logs groups that start closed draw their rows only when opened: `details()` takes the body as a function and keeps it in `LAZY` until the toggle listener fills it.
-- Other keys: `life-app-tab`, `lifebrained-ui`, `lifebrained-sync` (sync meta), `lifebrained-supabase` (URL/key entered in-app), `lifebrained-auth` (Supabase session), `lifebrained-kept-copy` (the device copy kept before another account's data replaces it).
+- Other keys: `life-app-tab`, `lifebrained-ui`, `lifebrained-sync` (sync meta), `lifebrained-supabase` (URL/key entered in-app), `lifebrained-auth` (Supabase session), `lifebrained-kept-copy` (the device copy kept before another account’s data replaces it), `lifebrained-unreadable-copy` (a saved state that could not be read, kept as it was).
 - Saved data belongs to the site's address, so keep serving it at https://lifebrained.theunassumingtavern.dev.
 
 ## Backend (Supabase)

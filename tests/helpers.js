@@ -6,6 +6,7 @@ const TYPES={'.woff2':'font/woff2','.html':'text/html','.js':'text/javascript','
 function serve(root){
   return new Promise(res=>{
     const s=http.createServer((q,r)=>{
+      if(s.down)return r.writeHead(502,{'Content-Type':'text/html'}).end('bad gateway'); /* t.srv.down=true: every request fails */
       let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';
       const f=path.join(root,path.normalize(p));
       if(!f.startsWith(path.resolve(root)))return r.writeHead(403).end();
@@ -47,7 +48,7 @@ async function run(root,fn){
   const srv=await serve(root),base='http://127.0.0.1:'+srv.address().port;
   const browser=await chromium.launch();
   let fails=0;
-  const t={base,browser,ymd,addDays,saved,open:(st,o)=>open(browser,base,st,o),
+  const t={base,srv,browser,ymd,addDays,saved,open:(st,o)=>open(browser,base,st,o),
     ok(name,cond,info){if(cond)console.log('PASS '+name);else{fails++;console.log('FAIL '+name+(info?' ('+info+')':''))}}};
   try{await fn(t)}catch(e){fails++;console.log('FAIL crashed: '+(e&&e.stack||e))}
   await browser.close();srv.close();

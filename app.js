@@ -226,12 +226,20 @@ if(!ui.flt||typeof ui.flt!=='object')ui.flt=emptyFlt();
 ['due','dur','cat','proj'].forEach(function(k){if(!Array.isArray(ui.flt[k]))ui.flt[k]=[]});
 function saveUI(){try{localStorage.setItem(LSUI,JSON.stringify(ui))}catch(e){}}
 
-function loadLocal(){try{var r=localStorage.getItem(LS);return r?normalize(JSON.parse(r)):null}catch(e){return null}}
+var LSBAD='lifebrained-unreadable-copy',BAD='',HELD=false;
+function loadLocal(){var r;try{r=localStorage.getItem(LS);return r?normalize(JSON.parse(r)):null}catch(e){return r?setAside(r):null}}
+/* saved data that can't be read: keep a copy and start empty, never on the examples; if no copy fits, leave it untouched */
+function setAside(r){
+  MIGRATED=false;
+  try{localStorage.setItem(LSBAD,r);BAD='Your saved data on this device could not be read. A copy of it has been kept.'}
+  catch(e){HELD=true;BAD='Your saved data on this device could not be read. It has been left as it is, so changes made now are not saved on this device.'}
+  return empty();
+}
 var localSaving=false,localErr=false;
 function setStatus(t){var el=$('#status');if(el)el.textContent=t}
 function persist(){localSaving=true;updateStatus();clearTimeout(saveTimer);saveTimer=setTimeout(flush,350)}
-function flush(){clearTimeout(saveTimer);try{localStorage.setItem(LS,JSON.stringify(state));localErr=false}catch(e){localErr=true}localSaving=false;markDirty();updateStatus()}
-function saveLocalOnly(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
+function flush(){clearTimeout(saveTimer);try{if(HELD)throw 0;localStorage.setItem(LS,JSON.stringify(state));localErr=false}catch(e){localErr=true}localSaving=false;markDirty();updateStatus()}
+function saveLocalOnly(){if(HELD)return;try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
 function commit(){persist();render()}
 
 /* ---------- account & sync (Supabase) ----------
@@ -1450,7 +1458,7 @@ function render(){
     $('#h-title').textContent={tasks:'To do',money:'Money',calendar:'Calendar',patterns:'Patterns'}[tab];
     $('#h-sub').textContent=tab==='tasks'?state.tasks.filter(function(x){return !x.done&&!isSuper(x)}).length+' open':tab==='money'?dfmt({month:'long',year:'numeric'}).format(t):tab==='patterns'?patRange(ui.pat.per,ui.pat.off).label:'';
   }
-  $('#banner').innerHTML=state.examples?'<div class="note"><span>These are example entries so you can see how it works.</span><button data-act="clearExamples">Clear them</button></div>':'';
+  $('#banner').innerHTML=BAD?'<div class="note"><span>'+BAD+'</span></div>':state.examples?'<div class="note"><span>These are example entries so you can see how it works.</span><button data-act="clearExamples">Clear them</button></div>':'';
   var v={today:viewToday,tasks:viewTasks,money:viewMoney,calendar:viewCalendar,patterns:viewPatterns}[tab]();
   $('.fab').style.display=tab==='patterns'||(tab==='tasks'&&ui.tf==='pack')?'none':'';
   $('#view').innerHTML=v;
@@ -2539,6 +2547,8 @@ function boot(){
   try{var t=localStorage.getItem(LSTAB);if(t&&{today:1,tasks:1,money:1,calendar:1,patterns:1}[t])tab=t}catch(e){}
   if(ui.tf==='done')ui.tf='logs';
   state=loadLocal()||sample();
+  /* nothing readable here: a signed-in device takes the account's copy instead of uploading the empty one */
+  if(BAD&&SY.meta.userId){SY.meta.rev=0;SY.meta.dirty=false;SY.meta.unsynced=false;saveSyncMeta()}
   render();updateStatus();
   if(MIGRATED){MIGRATED=false;persist()}
   initSync();
