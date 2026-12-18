@@ -56,4 +56,13 @@ async function run(root,fn){
   console.log(fails?'FAILED '+fails:'ALL PASS');
   process.exit(fails?1:0);
 }
-module.exports={run,ymd,addDays,saved};
+/* stand-in vendor/supabase.js script */
+/* stands in for vendor/supabase.js: one signed-in user with one saved row; writes are counted */
+const MOCK=`window.supabase={createClient:function(){var user={id:'u1',email:'a@b.test'};
+  function q(tbl){var op='select',sent,o={select:function(){return o},eq:function(){return o},order:function(){return o},limit:function(){return o},delete:function(){return o},in:function(){return o},
+    insert:function(v){op='insert';sent=v;return o},update:function(v){op='update';sent=v;return o},
+    maybeSingle:function(){return o},then:function(a,b){if(tbl==='lifebrained_state'&&op!=='select')(window.__writes=window.__writes||[]).push(JSON.stringify(sent.data));
+      var data=tbl==='lifebrained_state'?(op==='select'?{rev:4,updated_at:'2026-01-01T00:00:00Z',data:{tasks:[{id:'r1',title:'From the account',order:1}]}}:[{rev:5}]):[];
+      return Promise.resolve({data:data,error:null}).then(a,b)}};return o}
+  return {from:q,auth:{onAuthStateChange:function(cb){setTimeout(function(){cb('INITIAL_SESSION',{user:user})},50)},getSession:function(){return Promise.resolve({data:{session:{user:user}}})}}}}};`;
+module.exports={MOCK,run,ymd,addDays,saved};

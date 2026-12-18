@@ -167,3 +167,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-17 18:45 | Nightly-perf-etc | perf-etc: download button on unreadable-data notice, MOCK moved to test helpers, slice 3 measured (nothing hot); report sweep-reports/2026-12-17-1845-perf-etc.md; 0 min, efficiency 88
 - 2026-12-17 18:30 | Nightly-backlog | tests/sql.sh added; saved() helper tolerates a throwing check
 - 2026-12-17 18:30 | Nightly-backlog | backlog: built tests/sql.sh and a saved() helper fix; report sweep-reports/2026-12-17-1830-backlog.md; 0 min, efficiency 85
+- 2026-12-17 18:45 | Nightly-perf-etc | perf-etc: download button on unreadable-data notice, MOCK moved to test helpers, slice 3 measured (nothing hot); report sweep-reports/2026-12-17-1845-perf-etc.md; 0 min, efficiency 88
