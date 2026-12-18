@@ -12,11 +12,10 @@ _none logged yet_
 _none_
 
 ## Planned
-- [ ] (C261216) perf-etc: add a button on the unreadable-saved-data notice to download the kept copy; app.js setAside, render banner (on Nightly-perf-etc); answered 2026-12-16
-- [ ] (C261216) perf-etc: Efficiency: move the stand-in account server (MOCK) of the start test into the shared test helpers, so later sync tests don't rewrite it; tests/starts.js MOCK, tests/helpers.js; answered 2026-12-16
-- [ ] (C261214) perf-etc: Efficiency: keep the app starts with empty, damaged and very old saved data as a test; tests/, slice 5 edge starts; answered 2026-12-15
 
 ## Built on Nightly-backlog (not yet published)
+- [x] (C261216) perf-etc: add a button on the unreadable-saved-data notice to download the kept copy; on Nightly-perf-etc
+- [x] (C261216) perf-etc: Efficiency: move the stand-in account server (MOCK) into the shared test helpers; on Nightly-perf-etc
 - [x] (C261214) perf-etc: Efficiency: write tests/sql.sh so the database check is one command; tests/sql.sh (written, not yet run)
 - [x] (C261216) tests: Efficiency: the test helper that waits for a save treats a check that errors as not saved yet; tests/helpers.js saved
 
