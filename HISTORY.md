@@ -150,7 +150,17 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-15 22:17 | main (Docs page) | Dials: backlog 3 to 2, edits:perf-etc 2 to 3, edits:tests 2 to 3, efficiency 2 to 1 (Gh_stF_ssil)
 - 2026-12-16 10:40 | Nightly-backlog | backlog: nothing built (every entry is another sweep's); report sweep-reports/2026-12-16-1040-backlog.md; 0 min, efficiency 80
 - 2026-12-16 10:40 | Nightly-tests | tests: money area, three tests added (expected income, bill Paid box, transfer); report sweep-reports/2026-12-16-1040-tests.md; 6 min, efficiency 78
+- 2026-12-16 12:03 | Nightly-perf-etc | perf-etc: unreadable saved data kept, saved app opens on server errors, CNAME deleted, slice 2 measured; report sweep-reports/2026-12-16-1200-perf-etc.md; 4 min, efficiency 82
+- 2026-12-16 12:03 | main (docs) | backlog sweep: with no unassigned or own entry to build, it takes other sweeps' open tasks, oldest first, before the test sweep (Ricky)
+- 2026-12-16 12:30 | main (docs) | SWEEPS.md: the usage line says when a run is on credits (Ricky)
+- 2026-12-16 13:06 | main | docs: sweeps use the helper /srv/sweeps/sweep for setup, close and asked dates (SWEEPS.md, The sweep helper; SWEEP-BACKLOG.md)
 - 2026-12-16 12:02 | Nightly-perf-etc | Saved data that can't be read is kept as a copy with a notice, not replaced by the examples; a signed-in device takes the account's copy (so a damaged save is never lost or uploaded)
 - 2026-12-16 12:02 | Nightly-perf-etc | The saved app now opens on server errors (5xx) too, not only on a lost connection
 - 2026-12-16 12:02 | Nightly-perf-etc | Deleted the CNAME file left over from GitHub Pages (Ricky's yes)
 - 2026-12-16 12:03 | Nightly-perf-etc | perf-etc: unreadable saved data kept, saved app opens on server errors, CNAME deleted, slice 2 measured; report sweep-reports/2026-12-16-1200-perf-etc.md; 4 min, efficiency 82
+- 2026-12-16 18:35 | v8.6 | Published with the Docs page's Publish button (Gh_stF_ssil): next, Nightly-backlog, Nightly-perf-etc; version 8.5 to 8.6; 3 parked BACKLOG entries deleted; no SQL change
+- 2026-12-16 19:55 | main | docs: sweeps run no tests; the test watcher (tools/server/test-watcher in tavern-manager) runs them: SWEEPS.md Testing rules and The test watcher (Tests:/Fixes-test: lines), sweep files' test mentions (Ricky: watchdog plan step 2)
+- 2026-12-16 21:15 | main | docs: SWEEP-BACKLOG.md, a backlog night that built fewer items than the backlog dial goes on to other sweeps' tasks, not only after a night that built nothing (Ricky)
+- 2026-12-16 22:10 | main (backlog editor) | BACKLOG: Nightly Sweep Questions: 4 answers (Gh_stF_ssil)
+- 2026-12-16 22:11 | main (backlog editor) | BACKLOG: Nightly Sweep Questions: 1 answer (Gh_stF_ssil)
+- 2026-12-17 18:30 | Nightly-backlog | backlog: built tests/sql.sh and a saved() helper fix; report sweep-reports/2026-12-17-1830-backlog.md; 0 min, efficiency 85
