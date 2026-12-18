@@ -14,10 +14,6 @@ _none_
 ## Planned
 
 ## Built on Nightly-backlog (not yet published)
-- [x] (C261216) perf-etc: add a button on the unreadable-saved-data notice to download the kept copy; on Nightly-perf-etc
-- [x] (C261216) perf-etc: Efficiency: move the stand-in account server (MOCK) into the shared test helpers; on Nightly-perf-etc
-- [x] (C261214) perf-etc: Efficiency: write tests/sql.sh so the database check is one command; tests/sql.sh (written, not yet run)
-- [x] (C261216) tests: Efficiency: the test helper that waits for a save treats a check that errors as not saved yet; tests/helpers.js saved
 
 ## Nightly Sweep Questions
 - [ ] (C261215) docs: [fact] HANDOFF.md misses v8.5: at the end of the first Done bullet add "2026-12-15 11:37: v8.5 published with the Publish button (`next`, `Nightly-backlog`, `Nightly-perf-etc`)."; in Gotchas "Version is 8.4 (cache `lifebrained-v12`)" -> "Version is 8.5 (cache `lifebrained-v13`)"; keep it under 40 lines; update "Last updated"; Q: make it?; Rec: yes (85%); HANDOFF.md, Done, Gotchas

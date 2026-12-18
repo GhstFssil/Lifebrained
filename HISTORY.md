@@ -168,3 +168,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-17 18:30 | Nightly-backlog | tests/sql.sh added; saved() helper tolerates a throwing check
 - 2026-12-17 18:30 | Nightly-backlog | backlog: built tests/sql.sh and a saved() helper fix; report sweep-reports/2026-12-17-1830-backlog.md; 0 min, efficiency 85
 - 2026-12-17 18:45 | Nightly-perf-etc | perf-etc: download button on unreadable-data notice, MOCK moved to test helpers, slice 3 measured (nothing hot); report sweep-reports/2026-12-17-1845-perf-etc.md; 0 min, efficiency 88
+- 2026-12-18 09:11 | v8.7 | Published with the Docs page's Publish button (Gh_stF_ssil): next, Nightly-backlog, Nightly-perf-etc; version 8.6 to 8.7; 4 parked BACKLOG entries deleted; no SQL change
