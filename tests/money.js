@@ -1,5 +1,10 @@
 /* Money area: accounts, bills, income, Plans, Overview. Run: node tests/money.js <app folder> */
 const h=require('./helpers');
+/* the amounts on Money › Accounts, by account id */
+async function balances(page){
+  await page.click('[data-act="msub"][data-s="accounts"]');
+  return page.evaluate(()=>{const o={};document.querySelectorAll('[data-act="editAcct"]').forEach(b=>{o[b.dataset.id]=Number(b.closest('li').querySelector('.amt').textContent.replace(/[^0-9.-]/g,''))});return o});
+}
 h.run(process.argv[2],async t=>{
   const st={accounts:[{id:'a-card',name:'Card',start:100,startAt:0}],settings:{defaultAcct:'a-card'}};
   for(const scheme of ['light','dark']){
@@ -43,6 +48,43 @@ h.run(process.argv[2],async t=>{
     await p.click(await p.waitForSelector('#sheet button[type="submit"]')&&'#sheet button[type="submit"]');
     t.ok('paying it clears Pay on ('+scheme+')',!!await t.saved(p,s=>s.bills[0].paid[due]&&!s.bills[0].payOn));
     t.ok('no console errors, Pay on paid ('+scheme+')',!p.errors.length,p.errors.join(' | '));
+    await p.ctx.close();
+    /* 3: expected income is asked about, and counts only once confirmed, at the amount that arrived */
+    const inc={id:'i-pay',name:'Pay',freq:'mdays',mdays:[new Date().getDate()],from:td,splits:[{acct:'a-card',amount:500}],received:{}};
+    p=await t.open(Object.assign({},st,{incomes:[inc]}),{tab:'money',scheme});
+    t.ok('expected income is asked about ('+scheme+')',/Did you receive Pay/.test(await (await p.waitForSelector('#m-title')).textContent()));
+    await p.click('#modal [data-act="askNo"]');
+    const b0=await balances(p);
+    t.ok('unconfirmed income is not counted ('+scheme+')',b0['a-card']===100,JSON.stringify(b0));
+    await p.click('#incbar [data-act="incConfirm"]');
+    await p.fill('#modal .m-sp','480');await p.click('#modal [data-act="incYes"]');
+    const s2=await t.saved(p,s=>s.txns&&s.txns.length===1),b1=await balances(p);
+    t.ok('confirmed income adds what arrived ('+scheme+')',s2&&s2.txns[0].type==='in'&&s2.txns[0].amount===480&&s2.incomes[0].received[td].length===1&&b1['a-card']===580,JSON.stringify(b1));
+    t.ok('no console errors, income ('+scheme+')',!p.errors.length,p.errors.join(' | '));
+    await p.ctx.close();
+    /* 4: a bill's Paid box: paying takes it from the account, unchecking puts it back */
+    p=await t.open(Object.assign({},st,{bills:[Object.assign(bill(),{start:td,day:Number(td.slice(8))})]}),{tab:'money',scheme,ui:{msub:'plans'}});
+    const box='[data-act="payBill"][data-id="b-gym"][data-ym="'+td+'"]';
+    await p.click(box);await p.click('#sheet button[type="submit"]');
+    const s3=await t.saved(p,s=>s.bills[0].paid[td]),b2=await balances(p);
+    t.ok('paying a bill takes it from the account ('+scheme+')',s3&&s3.txns.length===1&&b2['a-card']===70,JSON.stringify(b2));
+    await p.click('[data-act="msub"][data-s="plans"]');await p.click(box);
+    const s4=await t.saved(p,s=>!s.bills[0].paid[td]),b3=await balances(p);
+    t.ok('marking it unpaid removes the expense ('+scheme+')',s4&&!s4.txns.length&&b3['a-card']===100,JSON.stringify(b3));
+    t.ok('no console errors, paid box ('+scheme+')',!p.errors.length,p.errors.join(' | '));
+    await p.ctx.close();
+    /* 5: a transfer moves money between accounts and is neither income nor spending */
+    p=await t.open(Object.assign({},st,{accounts:[...st.accounts,{id:'a-sav',name:'Savings',start:50,startAt:0}]}),{tab:'money',scheme,ui:{msub:'accounts'}});
+    await p.click('[data-act="addKind"][data-type="xfer"]');
+    await p.fill('#sheet [name="amount"]','40');
+    await p.selectOption('#f-acct','a-card');await p.selectOption('#f-to','a-sav');
+    await p.click('#sheet button[type="submit"]');
+    const s5=await t.saved(p,s=>s.txns&&s.txns.length===1),b4=await balances(p);
+    t.ok('a transfer moves money between accounts ('+scheme+')',s5&&s5.txns[0].type==='xfer'&&b4['a-card']===60&&b4['a-sav']===90,JSON.stringify(b4));
+    await p.click('[data-act="msub"][data-s="overview"]');
+    const two=await p.textContent('.sum .two');
+    t.ok('a transfer is not income or spending ('+scheme+')',(two.match(/\$0(\.00)?/g)||[]).length===2,two);
+    t.ok('no console errors, transfer ('+scheme+')',!p.errors.length,p.errors.join(' | '));
     await p.ctx.close();
   }
 });
