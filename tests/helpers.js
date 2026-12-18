@@ -34,11 +34,12 @@ async function open(browser,base,st,o){
   page.ctx=ctx;
   return page;
 }
-/* wait (up to 3 s) for the app's save: resolves to the saved state once check(state) is true, or null */
+/* wait (up to 3 s) for the app's save: resolves to the saved state once check(state) is true (a check that throws counts as not yet), or null */
 async function saved(page,check){
   for(let i=0;i<30;i++){
     const s=JSON.parse(await page.evaluate(()=>localStorage.getItem('life-app-state-v1'))||'null');
-    if(s&&check(s))return s;
+    let ok=false;try{ok=!!s&&!!check(s)}catch(e){}
+    if(ok)return s;
     await page.waitForTimeout(100);
   }
   return null;

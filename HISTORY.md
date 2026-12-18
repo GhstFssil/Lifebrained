@@ -163,3 +163,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-16 21:15 | main | docs: SWEEP-BACKLOG.md, a backlog night that built fewer items than the backlog dial goes on to other sweeps' tasks, not only after a night that built nothing (Ricky)
 - 2026-12-16 22:10 | main (backlog editor) | BACKLOG: Nightly Sweep Questions: 4 answers (Gh_stF_ssil)
 - 2026-12-16 22:11 | main (backlog editor) | BACKLOG: Nightly Sweep Questions: 1 answer (Gh_stF_ssil)
+- 2026-12-17 18:30 | Nightly-backlog | tests/sql.sh added; saved() helper tolerates a throwing check
