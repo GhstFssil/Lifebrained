@@ -15,7 +15,7 @@ timeout 115 node tests/calendar.js . | grep -E "FAIL|^ALL"
 | calendar | calendar view, events, regular events | `tests/calendar.js` |
 | patterns | Pattern View | `tests/patterns.js` (not yet) |
 | settings | settings, week start, backups, user guide, sign-in and sync (mock Supabase) | `tests/settings.js` (not yet) |
-| sql | `supabase-setup.sql` loaded twice into a throwaway database | `tests/sql.sh` (not yet) |
+| sql | `supabase-setup.sql` loaded twice into a throwaway database | `tests/sql.sh` (`sudo sh tests/sql.sh`) |
 
 ## Files
 - `helpers.js`: the static server, `open(state, {tab, scheme, ui})` (a page with saved state, and `ui` the UI state such as `{msub:'accounts'}` or `{tf:'logs'}`, seeded in localStorage; console errors collected in `page.errors`), `saved(page, check)` (waits up to 3 s for the app's save, gives the saved state or null), `ok(name, cond)`.
