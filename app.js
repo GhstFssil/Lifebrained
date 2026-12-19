@@ -1,7 +1,7 @@
 (function(){
 "use strict";
 var DEFAULT_CATS=[['Food',400],['Transport',120],['School',150],['Fun',100],['Health',60],['Bills',0],['Other',100]];
-var APP_VERSION='8.6';
+var APP_VERSION='8.7';
 var LS='life-app-state-v1', LSTAB='life-app-tab', LSUI='lifebrained-ui';
 var MIGRATED=false;
 var DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -1458,7 +1458,7 @@ function render(){
     $('#h-title').textContent={tasks:'To do',money:'Money',calendar:'Calendar',patterns:'Patterns'}[tab];
     $('#h-sub').textContent=tab==='tasks'?state.tasks.filter(function(x){return !x.done&&!isSuper(x)}).length+' open':tab==='money'?dfmt({month:'long',year:'numeric'}).format(t):tab==='patterns'?patRange(ui.pat.per,ui.pat.off).label:'';
   }
-  $('#banner').innerHTML=BAD?'<div class="note"><span>'+BAD+'</span></div>':state.examples?'<div class="note"><span>These are example entries so you can see how it works.</span><button data-act="clearExamples">Clear them</button></div>':'';
+  $('#banner').innerHTML=BAD?'<div class="note"><span>'+BAD+'</span><button data-act="saveBad">Download it</button></div>':state.examples?'<div class="note"><span>These are example entries so you can see how it works.</span><button data-act="clearExamples">Clear them</button></div>':'';
   var v={today:viewToday,tasks:viewTasks,money:viewMoney,calendar:viewCalendar,patterns:viewPatterns}[tab]();
   $('.fab').style.display=tab==='patterns'||(tab==='tasks'&&ui.tf==='pack')?'none':'';
   $('#view').innerHTML=v;
@@ -2461,6 +2461,7 @@ document.addEventListener('click',function(e){
   if(a==='calnext'){calM++;if(calM>11){calM=0;calY++}render();return}
   if(a==='calday'){calSel=d.date;render();return}
   if(a==='undo'){if(undoJSON){state=normalize(JSON.parse(undoJSON));undoJSON=null;$('#toast').hidden=true;commit()}return}
+  if(a==='saveBad'){try{var raw=localStorage.getItem(HELD?LS:LSBAD)||'',u=URL.createObjectURL(new Blob([raw],{type:'text/plain'})),l=document.createElement('a');l.href=u;l.download='lifebrained-unreadable-'+todayStr()+'.txt';document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},10000)}catch(e){showToast('The copy could not be saved.',false)}return}
   if(a==='clearExamples'){var fresh=empty();fresh.settings=state.settings;fresh.settings.defaultAcct='a-main';fresh.dayHours=state.dayHours;fresh.packSets=state.packSets;fresh.trips=state.trips;state=fresh;commit();return}
   if(a==='toggleTask'){
     var t=byId(state.tasks,id);if(!t)return;
