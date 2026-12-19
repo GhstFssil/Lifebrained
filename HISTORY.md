@@ -173,3 +173,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-18 09:20 | main (docs) | docs: docs benchmark: applied Ricky's yes on HANDOFF (8.5 and 8.7)
 - 2026-12-18 20:48 | Nightly-backlog | backlog: nothing built (backlog empty); report sweep-reports/2026-12-18-2048-backlog.md; 3 min, efficiency 92
 - 2026-12-18 20:48 | Nightly-tests | tests: calendar area: 3 tests added to tests/calendar.js, no failures; report sweep-reports/2026-12-18-2048-tests.md; 8 min, efficiency 85
+- 2026-12-18 21:36 | Nightly-perf-etc | perf-etc: reviewed slice 4 (style.css, index.html), nothing built; report sweep-reports/2026-12-18-2136-perf-etc.md; 0 min, efficiency 90
