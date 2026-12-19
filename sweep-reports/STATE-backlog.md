@@ -6,6 +6,7 @@
 - tests/money.js, a bill's Pay on date: not asked about before it, set and cleared in the sheet for the next unpaid one, cleared once paid (2026-12-13-1845-backlog)
 - tests/todos.js, Then by: the second ordering; Due date then Manual drags only within a day (2026-12-14-1345-backlog)
 - tests/todos.js, Packing: sets, a trip from them plus extras, ticks kept, delete and Undo, old data kept (2026-12-14-1345-backlog)
+- tests/sql.sh, supabase-setup.sql loads twice into a throwaway database; each person reads, adds and changes only their own rows, backups can be removed by their owner only, signed-out visitors are shut out (2026-12-17 18:30-backlog)
 
 ## Time and efficiency by nights
 - 2026-12-12-backlog: 5 min, efficiency 85
