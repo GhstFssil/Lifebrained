@@ -171,3 +171,4 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-18 09:11 | v8.7 | Published with the Docs page's Publish button (Gh_stF_ssil): next, Nightly-backlog, Nightly-perf-etc; version 8.6 to 8.7; 4 parked BACKLOG entries deleted; no SQL change
 - 2026-12-18 09:20 | main | docs benchmark: Ricky's answer applied: HANDOFF.md names 8.5 and 8.7 and the live version and cache (8.7, `lifebrained-v15`); entry removed
 - 2026-12-18 09:20 | main (docs) | docs: docs benchmark: applied Ricky's yes on HANDOFF (8.5 and 8.7)
+- 2026-12-18 20:48 | Nightly-backlog | backlog: nothing built (backlog empty); report sweep-reports/2026-12-18-2048-backlog.md; 3 min, efficiency 92
