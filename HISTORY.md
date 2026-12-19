@@ -163,6 +163,13 @@ Add a line with `echo '- ...' >> HISTORY.md`.
 - 2026-12-16 21:15 | main | docs: SWEEP-BACKLOG.md, a backlog night that built fewer items than the backlog dial goes on to other sweeps' tasks, not only after a night that built nothing (Ricky)
 - 2026-12-16 22:10 | main (backlog editor) | BACKLOG: Nightly Sweep Questions: 4 answers (Gh_stF_ssil)
 - 2026-12-16 22:11 | main (backlog editor) | BACKLOG: Nightly Sweep Questions: 1 answer (Gh_stF_ssil)
+- 2026-12-17 18:30 | Nightly-backlog | backlog: built tests/sql.sh and a saved() helper fix; report sweep-reports/2026-12-17-1830-backlog.md; 0 min, efficiency 85
+- 2026-12-17 18:45 | Nightly-perf-etc | perf-etc: download button on unreadable-data notice, MOCK moved to test helpers, slice 3 measured (nothing hot); report sweep-reports/2026-12-17-1845-perf-etc.md; 0 min, efficiency 88
 - 2026-12-17 18:30 | Nightly-backlog | tests/sql.sh added; saved() helper tolerates a throwing check
 - 2026-12-17 18:30 | Nightly-backlog | backlog: built tests/sql.sh and a saved() helper fix; report sweep-reports/2026-12-17-1830-backlog.md; 0 min, efficiency 85
 - 2026-12-17 18:45 | Nightly-perf-etc | perf-etc: download button on unreadable-data notice, MOCK moved to test helpers, slice 3 measured (nothing hot); report sweep-reports/2026-12-17-1845-perf-etc.md; 0 min, efficiency 88
+- 2026-12-18 09:11 | v8.7 | Published with the Docs page's Publish button (Gh_stF_ssil): next, Nightly-backlog, Nightly-perf-etc; version 8.6 to 8.7; 4 parked BACKLOG entries deleted; no SQL change
+- 2026-12-18 09:20 | main | docs benchmark: Ricky's answer applied: HANDOFF.md names 8.5 and 8.7 and the live version and cache (8.7, `lifebrained-v15`); entry removed
+- 2026-12-18 09:20 | main (docs) | docs: docs benchmark: applied Ricky's yes on HANDOFF (8.5 and 8.7)
+- 2026-12-18 20:48 | Nightly-backlog | backlog: nothing built (backlog empty); report sweep-reports/2026-12-18-2048-backlog.md; 3 min, efficiency 92
+- 2026-12-18 20:48 | Nightly-tests | tests: calendar area: 3 tests added to tests/calendar.js, no failures; report sweep-reports/2026-12-18-2048-tests.md; 8 min, efficiency 85
